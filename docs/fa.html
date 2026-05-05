@@ -2,10 +2,13 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="pl" xml:lang="pl"><head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.26">
+<meta name="generator" content="quarto-1.9.37">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 <title>Analiza czynnikowa – Wielowymiarowa analiza danych</title>
 <style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
 div.columns{display: flex; gap: min(4vw, 1.5em);}
@@ -56,7 +59,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 div.csl-bib-body { }
 div.csl-entry {
   clear: both;
-  margin-bottom: 0em;
 }
 .hanging-indent div.csl-entry {
   margin-left:2em;
@@ -86,19 +88,18 @@ div.csl-indent {
 <link href="./images/cover.png" rel="icon" type="image/png">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-b758ccaa5987ceb1b75504551e579abf.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-d0ae9245876894da5ac7e18953ecc5cc.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-6b8c1b7f874bdd152064db223e7d36ae.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-7becdd8e1b79f26ea566d6ea537c1a09.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-6b8c1b7f874bdd152064db223e7d36ae.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-86779a32853f5e778d9d5dc660ec6189.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-312cec54e7a238c86a02554e82c47513.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-86779a32853f5e778d9d5dc660ec6189.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><script id="quarto-search-options" type="application/json">{
@@ -127,7 +128,7 @@ div.csl-indent {
     "search-submit-button-title": "Zatwierdź",
     "search-label": "Szukaj"
   }
-}</script><script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script><script type="text/javascript">
+}</script><script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script><script type="text/javascript">
 const typesetMath = (el) => {
   if (window.MathJax) {
     // MathJax Typeset
@@ -436,7 +437,7 @@ window.Quarto = {
   <ul class="collapse">
 <li><a href="#metoda-najwi%C4%99kszej-wiarygodno%C5%9Bci-ang.-maximum-likelihood-ml-lawley1940" id="toc-metoda-największej-wiarygodności-ang.-maximum-likelihood-ml-lawley1940" class="nav-link" data-scroll-target="#metoda-najwi%C4%99kszej-wiarygodno%C5%9Bci-ang.-maximum-likelihood-ml-lawley1940">Metoda największej wiarygodności (ang. <em>Maximum Likelihood, ML</em>) <span class="citation" data-cites="lawley1940">(Lawley 1940)</span></a></li>
   <li><a href="#metoda-osi-g%C5%82%C3%B3wnych-ang.-principal-axis-factoring-paf-grieder2020" id="toc-metoda-osi-głównych-ang.-principal-axis-factoring-paf-grieder2020" class="nav-link" data-scroll-target="#metoda-osi-g%C5%82%C3%B3wnych-ang.-principal-axis-factoring-paf-grieder2020">Metoda osi głównych (ang. <em>Principal Axis Factoring, PAF</em>) <span class="citation" data-cites="grieder2020">(Grieder i Steiner 2020)</span></a></li>
-  <li><a href="#metoda-sk%C5%82adowych-g%C5%82%C3%B3wnych-ang.-principal-component-method-wang2008" id="toc-metoda-składowych-głównych-ang.-principal-component-method-wang2008" class="nav-link" data-scroll-target="#metoda-sk%C5%82adowych-g%C5%82%C3%B3wnych-ang.-principal-component-method-wang2008">Metoda składowych głównych (ang. <em>Principal Component Method</em>) <span class="citation" data-cites="wang2008">(Wang i in. 2008)</span></a></li>
+  <li><a href="#metoda-sk%C5%82adowych-g%C5%82%C3%B3wnych-ang.-principal-component-method-wang2008" id="toc-metoda-składowych-głównych-ang.-principal-component-method-wang2008" class="nav-link" data-scroll-target="#metoda-sk%C5%82adowych-g%C5%82%C3%B3wnych-ang.-principal-component-method-wang2008">Metoda składowych głównych (ang. <em>Principal Component Method</em>) <span class="citation" data-cites="wang2008">(Wang et al. 2008)</span></a></li>
   <li><a href="#metoda-minimalizacji-reszt-ang.-minres-harman1966" id="toc-metoda-minimalizacji-reszt-ang.-minres-harman1966" class="nav-link" data-scroll-target="#metoda-minimalizacji-reszt-ang.-minres-harman1966">Metoda minimalizacji reszt (ang. <em>MINRES</em>) <span class="citation" data-cites="harman1966">(Harman i Jones 1966)</span></a></li>
   <li><a href="#metoda-uog%C3%B3lnionych-najmniejszych-kwadrat%C3%B3w-ang.-generalized-least-squares-gls-j%C3%B6reskog1972" id="toc-metoda-uogólnionych-najmniejszych-kwadratów-ang.-generalized-least-squares-gls-jöreskog1972" class="nav-link" data-scroll-target="#metoda-uog%C3%B3lnionych-najmniejszych-kwadrat%C3%B3w-ang.-generalized-least-squares-gls-j%C3%B6reskog1972">Metoda uogólnionych najmniejszych kwadratów (ang. <em>Generalized Least Squares, GLS</em>) <span class="citation" data-cites="jöreskog1972">(Jöreskog i Goldberger 1972)</span></a></li>
   </ul>
@@ -489,7 +490,7 @@ window.Quarto = {
 <div class="no-row-height column-margin column-container"><div id="fn1"><p><sup>1</sup>&nbsp;Analiza głównych składowych (PCA, <em>Principal Component Analysis</em>) to technika redukcji wymiarowości, która przekształca oryginalne zmienne w nowe, nieskorelowane zmienne (składowe), maksymalizując wariancję. Ta metoda zostanie przedstawiona w następnych rozdziałach.</p></div></div><p>Można wyróżnić dwa podstawowe podejścia do analizy czynnikowej. <strong>Eksploracyjna analiza czynnikowa (EFA, <em>Exploratory Factor Analysis</em>)</strong> jest stosowana, gdy badacz nie ma wcześniej zdefiniowanych hipotez co do liczby czynników czy struktury powiązań między nimi. Jej celem jest odkrycie potencjalnych układów zależności i zidentyfikowanie liczby czynników najlepiej opisujących dane. <strong>Konfirmacyjna analiza czynnikowa (CFA, <em>Confirmatory Factor Analysis</em>)</strong> jest natomiast podejściem dedukcyjnym – badacz z góry formułuje model teoretyczny (np. że pewne zmienne mierzą „pamięć roboczą”, a inne „myślenie abstrakcyjne”) i testuje jego zgodność z danymi empirycznymi. CFA jest szczególnie istotna w kontekście walidacji narzędzi badawczych, np. kwestionariuszy psychologicznych, i stanowi fundament bardziej zaawansowanych modeli strukturalnych (SEM).</p>
 <p>Historia analizy czynnikowej sięga początków XX wieku i jest ściśle związana z psychometrią. Jej pionierem był Charles Spearman, który w 1904 roku zaproponował model jednoczynnikowy, interpretując zmienne poznawcze jako przejawy ogólnego czynnika inteligencji. W kolejnych dekadach metoda była rozwijana przez psychologów, takich jak Thurstone, który wprowadził koncepcję wieloczynnikową oraz przez statystyków, którzy rozwijali formalne podstawy estymacji czynników i rotacji macierzy ładunków. W latach 60. i 70. analiza czynnikowa stała się jedną z najczęściej stosowanych metod w badaniach psychologicznych i społecznych, a wraz z rozwojem informatyki zyskała na popularności także w ekonomii, biologii czy medycynie. Dziś analiza czynnikowa jest narzędziem interdyscyplinarnym, stosowanym zarówno do eksploracji struktur danych, jak i do testowania teorii opartych na zmiennych latentnych.</p>
 <section id="eksploracyjna-analiza-czynnikowa" class="level2"><h2 class="anchored" data-anchor-id="eksploracyjna-analiza-czynnikowa">Eksploracyjna analiza czynnikowa</h2>
-<p>Formalna postać modelu eksploracyjnej analizy czynnikowej (EFA) zakłada, że zmienne obserwowalne <span class="math inline">\(\mathbf{x} = (x_1, x_2, \ldots, x_p)^\top\)</span> można wyrazić jako kombinację liniową czynników latentnych oraz składników specyficznych. Model przyjmuje postać <span class="citation" data-cites="introduc2020">(<a href="references.html#ref-introduc2020" role="doc-biblioref"><span>„Introduction to Factor Analysis”</span> 2020</a>)</span>:</p>
+<p>Formalna postać modelu eksploracyjnej analizy czynnikowej (EFA) zakłada, że zmienne obserwowalne <span class="math inline">\(\mathbf{x} = (x_1, x_2, \ldots, x_p)^\top\)</span> można wyrazić jako kombinację liniową czynników latentnych oraz składników specyficznych. Model przyjmuje postać <span class="citation" data-cites="introduc2020">(<a href="references.html#ref-introduc2020" role="doc-biblioref"><em>Introduction to Factor Analysis</em> 2020</a>)</span>:</p>
 <p><span class="math display">\[
 \mathbf{x} = \boldsymbol{\mu} + \Lambda \mathbf{f} + \boldsymbol{\epsilon},
 \]</span></p>
@@ -731,7 +732,7 @@ h_j^2=\frac{r_{jj'}r_{jj''}}{r_{j'j''}}, \quad j\ne j' \ne j''
 <strong>Mniejsza przydatność przy małych próbach</strong> – ponieważ metoda nie opiera się na pełnym modelu statystycznym, jej własności są mniej stabilne przy niewielkich licznościach obserwacji. Wyniki mogą być wówczas silnie zależne od przypadkowych fluktuacji w danych.</li>
 <li>
 <strong>Brak testów statystycznych dopasowania modelu</strong> – w odróżnieniu od metody ML, PAF nie pozwala na formalne testowanie hipotez o liczbie czynników czy jakości dopasowania modelu do danych.</li>
-</ul></section></section><section id="metoda-składowych-głównych-ang.-principal-component-method-wang2008" class="level3 page-columns page-full"><h3 class="anchored" data-anchor-id="metoda-składowych-głównych-ang.-principal-component-method-wang2008">Metoda składowych głównych (ang. <em>Principal Component Method</em>) <span class="citation" data-cites="wang2008">(<a href="references.html#ref-wang2008" role="doc-biblioref">Wang i in. 2008</a>)</span>
+</ul></section></section><section id="metoda-składowych-głównych-ang.-principal-component-method-wang2008" class="level3 page-columns page-full"><h3 class="anchored" data-anchor-id="metoda-składowych-głównych-ang.-principal-component-method-wang2008">Metoda składowych głównych (ang. <em>Principal Component Method</em>) <span class="citation" data-cites="wang2008">(<a href="references.html#ref-wang2008" role="doc-biblioref">Wang et al. 2008</a>)</span>
 </h3>
 <p>Metoda składowych głównych należy do klasy metod wspólnotowych, czyli takich, które zakładają klasyczny model czynnikowy</p>
 <p><span class="math display">\[
@@ -858,7 +859,7 @@ Adnotacja
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Istnieją również inne metody estymacji ładunków czynnikowych, jak metody bayesowskie <span class="citation" data-cites="lu2016">(<a href="references.html#ref-lu2016" role="doc-biblioref">Lu, Chow, i Loken 2016</a>)</span>, czy metody z regularyzacją LASSO ale nie są one częścią tego opracowania <span class="citation" data-cites="jacobucci2018">(<a href="references.html#ref-jacobucci2018" role="doc-biblioref">Jacobucci i Grimm 2018</a>)</span>.</p>
+<p>Istnieją również inne metody estymacji ładunków czynnikowych, jak metody bayesowskie <span class="citation" data-cites="lu2016">(<a href="references.html#ref-lu2016" role="doc-biblioref">Lu et al. 2016</a>)</span>, czy metody z regularyzacją LASSO ale nie są one częścią tego opracowania <span class="citation" data-cites="jacobucci2018">(<a href="references.html#ref-jacobucci2018" role="doc-biblioref">Jacobucci i Grimm 2018</a>)</span>.</p>
 </div>
 </div>
 </section></section></section><section id="oceny-dopasowania-modelu-i-kryteria-doboru-liczby-czynników" class="level2"><h2 class="anchored" data-anchor-id="oceny-dopasowania-modelu-i-kryteria-doboru-liczby-czynników">Oceny dopasowania modelu i kryteria doboru liczby czynników</h2>
@@ -1372,23 +1373,23 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
 <details open="" class="code-fold"><summary>Kod</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">model_parameters</span><span class="op">(</span><span class="va">fa_model</span>, sort <span class="op">=</span> <span class="cn">TRUE</span>, threshold <span class="op">=</span> <span class="st">"max"</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span> </span>
 <span>  <span class="fu"><a href="https://easystats.github.io/insight/reference/display.html">print_html</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Kopiuj do schowka" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
-<div id="uofxgkuzsv" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#uofxgkuzsv table {
+<div id="vuoyfhbwnp" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#vuoyfhbwnp table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#uofxgkuzsv thead, #uofxgkuzsv tbody, #uofxgkuzsv tfoot, #uofxgkuzsv tr, #uofxgkuzsv td, #uofxgkuzsv th {
+#vuoyfhbwnp thead, #vuoyfhbwnp tbody, #vuoyfhbwnp tfoot, #vuoyfhbwnp tr, #vuoyfhbwnp td, #vuoyfhbwnp th {
   border-style: none;
 }
 
-#uofxgkuzsv p {
+#vuoyfhbwnp p {
   margin: 0;
   padding: 0;
 }
 
-#uofxgkuzsv .gt_table {
+#vuoyfhbwnp .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1414,12 +1415,12 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   border-left-color: #D3D3D3;
 }
 
-#uofxgkuzsv .gt_caption {
+#vuoyfhbwnp .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#uofxgkuzsv .gt_title {
+#vuoyfhbwnp .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1431,7 +1432,7 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   border-bottom-width: 0;
 }
 
-#uofxgkuzsv .gt_subtitle {
+#vuoyfhbwnp .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1443,7 +1444,7 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   border-top-width: 0;
 }
 
-#uofxgkuzsv .gt_heading {
+#vuoyfhbwnp .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1455,13 +1456,13 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   border-right-color: #D3D3D3;
 }
 
-#uofxgkuzsv .gt_bottom_border {
+#vuoyfhbwnp .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#uofxgkuzsv .gt_col_headings {
+#vuoyfhbwnp .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1476,7 +1477,7 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   border-right-color: #D3D3D3;
 }
 
-#uofxgkuzsv .gt_col_heading {
+#vuoyfhbwnp .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1496,7 +1497,7 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   overflow-x: hidden;
 }
 
-#uofxgkuzsv .gt_column_spanner_outer {
+#vuoyfhbwnp .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1508,15 +1509,15 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   padding-right: 4px;
 }
 
-#uofxgkuzsv .gt_column_spanner_outer:first-child {
+#vuoyfhbwnp .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#uofxgkuzsv .gt_column_spanner_outer:last-child {
+#vuoyfhbwnp .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#uofxgkuzsv .gt_column_spanner {
+#vuoyfhbwnp .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1528,11 +1529,11 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   width: 100%;
 }
 
-#uofxgkuzsv .gt_spanner_row {
+#vuoyfhbwnp .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#uofxgkuzsv .gt_group_heading {
+#vuoyfhbwnp .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1558,7 +1559,7 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   text-align: left;
 }
 
-#uofxgkuzsv .gt_empty_group_heading {
+#vuoyfhbwnp .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1573,15 +1574,15 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   vertical-align: middle;
 }
 
-#uofxgkuzsv .gt_from_md > :first-child {
+#vuoyfhbwnp .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#uofxgkuzsv .gt_from_md > :last-child {
+#vuoyfhbwnp .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#uofxgkuzsv .gt_row {
+#vuoyfhbwnp .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1600,7 +1601,7 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   overflow-x: hidden;
 }
 
-#uofxgkuzsv .gt_stub {
+#vuoyfhbwnp .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1613,7 +1614,7 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   padding-right: 5px;
 }
 
-#uofxgkuzsv .gt_stub_row_group {
+#vuoyfhbwnp .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1627,15 +1628,15 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   vertical-align: top;
 }
 
-#uofxgkuzsv .gt_row_group_first td {
+#vuoyfhbwnp .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#uofxgkuzsv .gt_row_group_first th {
+#vuoyfhbwnp .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#uofxgkuzsv .gt_summary_row {
+#vuoyfhbwnp .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1645,16 +1646,16 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   padding-right: 5px;
 }
 
-#uofxgkuzsv .gt_first_summary_row {
+#vuoyfhbwnp .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#uofxgkuzsv .gt_first_summary_row.thick {
+#vuoyfhbwnp .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#uofxgkuzsv .gt_last_summary_row {
+#vuoyfhbwnp .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1664,7 +1665,7 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   border-bottom-color: #D3D3D3;
 }
 
-#uofxgkuzsv .gt_grand_summary_row {
+#vuoyfhbwnp .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1674,7 +1675,7 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   padding-right: 5px;
 }
 
-#uofxgkuzsv .gt_first_grand_summary_row {
+#vuoyfhbwnp .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1684,7 +1685,7 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   border-top-color: #D3D3D3;
 }
 
-#uofxgkuzsv .gt_last_grand_summary_row_top {
+#vuoyfhbwnp .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1694,11 +1695,11 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   border-bottom-color: #D3D3D3;
 }
 
-#uofxgkuzsv .gt_striped {
+#vuoyfhbwnp .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#uofxgkuzsv .gt_table_body {
+#vuoyfhbwnp .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1707,7 +1708,7 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   border-bottom-color: #D3D3D3;
 }
 
-#uofxgkuzsv .gt_footnotes {
+#vuoyfhbwnp .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1721,7 +1722,7 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   border-right-color: #D3D3D3;
 }
 
-#uofxgkuzsv .gt_footnote {
+#vuoyfhbwnp .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1730,7 +1731,7 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   padding-right: 5px;
 }
 
-#uofxgkuzsv .gt_sourcenotes {
+#vuoyfhbwnp .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1744,7 +1745,7 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   border-right-color: #D3D3D3;
 }
 
-#uofxgkuzsv .gt_sourcenote {
+#vuoyfhbwnp .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1752,72 +1753,72 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   padding-right: 5px;
 }
 
-#uofxgkuzsv .gt_left {
+#vuoyfhbwnp .gt_left {
   text-align: left;
 }
 
-#uofxgkuzsv .gt_center {
+#vuoyfhbwnp .gt_center {
   text-align: center;
 }
 
-#uofxgkuzsv .gt_right {
+#vuoyfhbwnp .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#uofxgkuzsv .gt_font_normal {
+#vuoyfhbwnp .gt_font_normal {
   font-weight: normal;
 }
 
-#uofxgkuzsv .gt_font_bold {
+#vuoyfhbwnp .gt_font_bold {
   font-weight: bold;
 }
 
-#uofxgkuzsv .gt_font_italic {
+#vuoyfhbwnp .gt_font_italic {
   font-style: italic;
 }
 
-#uofxgkuzsv .gt_super {
+#vuoyfhbwnp .gt_super {
   font-size: 65%;
 }
 
-#uofxgkuzsv .gt_footnote_marks {
+#vuoyfhbwnp .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#uofxgkuzsv .gt_asterisk {
+#vuoyfhbwnp .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#uofxgkuzsv .gt_indent_1 {
+#vuoyfhbwnp .gt_indent_1 {
   text-indent: 5px;
 }
 
-#uofxgkuzsv .gt_indent_2 {
+#vuoyfhbwnp .gt_indent_2 {
   text-indent: 10px;
 }
 
-#uofxgkuzsv .gt_indent_3 {
+#vuoyfhbwnp .gt_indent_3 {
   text-indent: 15px;
 }
 
-#uofxgkuzsv .gt_indent_4 {
+#vuoyfhbwnp .gt_indent_4 {
   text-indent: 20px;
 }
 
-#uofxgkuzsv .gt_indent_5 {
+#vuoyfhbwnp .gt_indent_5 {
   text-indent: 25px;
 }
 
-#uofxgkuzsv .katex-display {
+#vuoyfhbwnp .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#uofxgkuzsv div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#vuoyfhbwnp div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -2078,23 +2079,23 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
 <span><span class="fu">model_parameters</span><span class="op">(</span><span class="va">fa_model_5</span>, sort <span class="op">=</span> <span class="cn">TRUE</span>, threshold <span class="op">=</span> <span class="st">"max"</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span> </span>
 <span>  <span class="fu"><a href="https://easystats.github.io/insight/reference/display.html">print_html</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Kopiuj do schowka" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
-<div id="zwbdmxtmva" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#zwbdmxtmva table {
+<div id="wkvwbswxbj" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#wkvwbswxbj table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#zwbdmxtmva thead, #zwbdmxtmva tbody, #zwbdmxtmva tfoot, #zwbdmxtmva tr, #zwbdmxtmva td, #zwbdmxtmva th {
+#wkvwbswxbj thead, #wkvwbswxbj tbody, #wkvwbswxbj tfoot, #wkvwbswxbj tr, #wkvwbswxbj td, #wkvwbswxbj th {
   border-style: none;
 }
 
-#zwbdmxtmva p {
+#wkvwbswxbj p {
   margin: 0;
   padding: 0;
 }
 
-#zwbdmxtmva .gt_table {
+#wkvwbswxbj .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -2120,12 +2121,12 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   border-left-color: #D3D3D3;
 }
 
-#zwbdmxtmva .gt_caption {
+#wkvwbswxbj .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#zwbdmxtmva .gt_title {
+#wkvwbswxbj .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -2137,7 +2138,7 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   border-bottom-width: 0;
 }
 
-#zwbdmxtmva .gt_subtitle {
+#wkvwbswxbj .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -2149,7 +2150,7 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   border-top-width: 0;
 }
 
-#zwbdmxtmva .gt_heading {
+#wkvwbswxbj .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -2161,13 +2162,13 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   border-right-color: #D3D3D3;
 }
 
-#zwbdmxtmva .gt_bottom_border {
+#wkvwbswxbj .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#zwbdmxtmva .gt_col_headings {
+#wkvwbswxbj .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2182,7 +2183,7 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   border-right-color: #D3D3D3;
 }
 
-#zwbdmxtmva .gt_col_heading {
+#wkvwbswxbj .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2202,7 +2203,7 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   overflow-x: hidden;
 }
 
-#zwbdmxtmva .gt_column_spanner_outer {
+#wkvwbswxbj .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2214,15 +2215,15 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   padding-right: 4px;
 }
 
-#zwbdmxtmva .gt_column_spanner_outer:first-child {
+#wkvwbswxbj .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#zwbdmxtmva .gt_column_spanner_outer:last-child {
+#wkvwbswxbj .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#zwbdmxtmva .gt_column_spanner {
+#wkvwbswxbj .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -2234,11 +2235,11 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   width: 100%;
 }
 
-#zwbdmxtmva .gt_spanner_row {
+#wkvwbswxbj .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#zwbdmxtmva .gt_group_heading {
+#wkvwbswxbj .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2264,7 +2265,7 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   text-align: left;
 }
 
-#zwbdmxtmva .gt_empty_group_heading {
+#wkvwbswxbj .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -2279,15 +2280,15 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   vertical-align: middle;
 }
 
-#zwbdmxtmva .gt_from_md > :first-child {
+#wkvwbswxbj .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#zwbdmxtmva .gt_from_md > :last-child {
+#wkvwbswxbj .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#zwbdmxtmva .gt_row {
+#wkvwbswxbj .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2306,7 +2307,7 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   overflow-x: hidden;
 }
 
-#zwbdmxtmva .gt_stub {
+#wkvwbswxbj .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2319,7 +2320,7 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   padding-right: 5px;
 }
 
-#zwbdmxtmva .gt_stub_row_group {
+#wkvwbswxbj .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2333,15 +2334,15 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   vertical-align: top;
 }
 
-#zwbdmxtmva .gt_row_group_first td {
+#wkvwbswxbj .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#zwbdmxtmva .gt_row_group_first th {
+#wkvwbswxbj .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#zwbdmxtmva .gt_summary_row {
+#wkvwbswxbj .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2351,16 +2352,16 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   padding-right: 5px;
 }
 
-#zwbdmxtmva .gt_first_summary_row {
+#wkvwbswxbj .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#zwbdmxtmva .gt_first_summary_row.thick {
+#wkvwbswxbj .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#zwbdmxtmva .gt_last_summary_row {
+#wkvwbswxbj .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2370,7 +2371,7 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   border-bottom-color: #D3D3D3;
 }
 
-#zwbdmxtmva .gt_grand_summary_row {
+#wkvwbswxbj .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2380,7 +2381,7 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   padding-right: 5px;
 }
 
-#zwbdmxtmva .gt_first_grand_summary_row {
+#wkvwbswxbj .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2390,7 +2391,7 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   border-top-color: #D3D3D3;
 }
 
-#zwbdmxtmva .gt_last_grand_summary_row_top {
+#wkvwbswxbj .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2400,11 +2401,11 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   border-bottom-color: #D3D3D3;
 }
 
-#zwbdmxtmva .gt_striped {
+#wkvwbswxbj .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#zwbdmxtmva .gt_table_body {
+#wkvwbswxbj .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2413,7 +2414,7 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   border-bottom-color: #D3D3D3;
 }
 
-#zwbdmxtmva .gt_footnotes {
+#wkvwbswxbj .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2427,7 +2428,7 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   border-right-color: #D3D3D3;
 }
 
-#zwbdmxtmva .gt_footnote {
+#wkvwbswxbj .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -2436,7 +2437,7 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   padding-right: 5px;
 }
 
-#zwbdmxtmva .gt_sourcenotes {
+#wkvwbswxbj .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2450,7 +2451,7 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   border-right-color: #D3D3D3;
 }
 
-#zwbdmxtmva .gt_sourcenote {
+#wkvwbswxbj .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -2458,72 +2459,72 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   padding-right: 5px;
 }
 
-#zwbdmxtmva .gt_left {
+#wkvwbswxbj .gt_left {
   text-align: left;
 }
 
-#zwbdmxtmva .gt_center {
+#wkvwbswxbj .gt_center {
   text-align: center;
 }
 
-#zwbdmxtmva .gt_right {
+#wkvwbswxbj .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#zwbdmxtmva .gt_font_normal {
+#wkvwbswxbj .gt_font_normal {
   font-weight: normal;
 }
 
-#zwbdmxtmva .gt_font_bold {
+#wkvwbswxbj .gt_font_bold {
   font-weight: bold;
 }
 
-#zwbdmxtmva .gt_font_italic {
+#wkvwbswxbj .gt_font_italic {
   font-style: italic;
 }
 
-#zwbdmxtmva .gt_super {
+#wkvwbswxbj .gt_super {
   font-size: 65%;
 }
 
-#zwbdmxtmva .gt_footnote_marks {
+#wkvwbswxbj .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#zwbdmxtmva .gt_asterisk {
+#wkvwbswxbj .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#zwbdmxtmva .gt_indent_1 {
+#wkvwbswxbj .gt_indent_1 {
   text-indent: 5px;
 }
 
-#zwbdmxtmva .gt_indent_2 {
+#wkvwbswxbj .gt_indent_2 {
   text-indent: 10px;
 }
 
-#zwbdmxtmva .gt_indent_3 {
+#wkvwbswxbj .gt_indent_3 {
   text-indent: 15px;
 }
 
-#zwbdmxtmva .gt_indent_4 {
+#wkvwbswxbj .gt_indent_4 {
   text-indent: 20px;
 }
 
-#zwbdmxtmva .gt_indent_5 {
+#wkvwbswxbj .gt_indent_5 {
   text-indent: 25px;
 }
 
-#zwbdmxtmva .katex-display {
+#wkvwbswxbj .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#zwbdmxtmva div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#wkvwbswxbj div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -2810,7 +2811,7 @@ Wskazówka
 <p>Na temat konfirmacyjnej analizy czynnikowej (CFA) zostanie poświęcony kolejny rozdział.</p>
 
 
-<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list" style="display: none">
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
 <div id="ref-bartlett1951" class="csl-entry" role="listitem">
 Bartlett, M. S. 1951. <span>„The Effect of Standardization on a χ 2 Approximation in Factor Analysis”</span>. <em>Biometrika</em> 38 (3/4): 337. <a href="https://doi.org/10.2307/2332580">https://doi.org/10.2307/2332580</a>.
 </div>
@@ -2821,7 +2822,7 @@ Cattell, Raymond B. 1966. <span>„The Scree Test For The Number Of Factors”</
 Everitt, B. S., i A. Yates. 1989. <span>„Multivariate Exploratory Data Analysis: A Perspective on Exploratory Factor Analysis.”</span> <em>Biometrics</em> 45 (1): 342. <a href="https://doi.org/10.2307/2532065">https://doi.org/10.2307/2532065</a>.
 </div>
 <div id="ref-grieder2020" class="csl-entry" role="listitem">
-Grieder, Silvia, i Markus D. Steiner. 2020. <span>„Algorithmic Jingle Jungle: A Comparison of Implementations of Principal Axis Factoring and Promax Rotation in R and SPSS”</span>. <a href="http://dx.doi.org/10.31234/osf.io/7hwrm">http://dx.doi.org/10.31234/osf.io/7hwrm</a>.
+Grieder, Silvia, i Markus D. Steiner. 2020. <em>Algorithmic Jingle Jungle: A Comparison of Implementations of Principal Axis Factoring and Promax Rotation in R and SPSS</em>. <a href="http://dx.doi.org/10.31234/osf.io/7hwrm">http://dx.doi.org/10.31234/osf.io/7hwrm</a>.
 </div>
 <div id="ref-harman1966" class="csl-entry" role="listitem">
 Harman, Harry H., i Wayne H. Jones. 1966. <span>„Factor Analysis by Minimizing Residuals (Minres)”</span>. <em>Psychometrika</em> 31 (3): 351–68. <a href="https://doi.org/10.1007/bf02289468">https://doi.org/10.1007/bf02289468</a>.
@@ -2833,10 +2834,10 @@ Hendrickson, Alan E., i Paul Owen White. 1964. <span>„PROMAX: A QUICK METHOD F
 Horn, John L. 1965. <span>„A Rationale and Test for the Number of Factors in Factor Analysis”</span>. <em>Psychometrika</em> 30 (2): 179–85. <a href="https://doi.org/10.1007/bf02289447">https://doi.org/10.1007/bf02289447</a>.
 </div>
 <div id="ref-horn1969" class="csl-entry" role="listitem">
-———. 1969. <span>„Harry H. Harman Modern Factor Analysis (Second Edition, Revised). Chicago and London: University of Chicago Press, 1967. Pp. Xx + 474. <span>$</span>12.50”</span>. <em>Psychometrika</em> 34 (1): 134–38. <a href="https://doi.org/10.1017/s0033312300004580">https://doi.org/10.1017/s0033312300004580</a>.
+Horn, John L. 1969. <span>„Harry H. Harman Modern Factor Analysis (Second Edition, Revised). Chicago and London: University of Chicago Press, 1967. Pp. Xx + 474. <span>$</span>12.50”</span>. <em>Psychometrika</em> 34 (1): 134–38. <a href="https://doi.org/10.1017/s0033312300004580">https://doi.org/10.1017/s0033312300004580</a>.
 </div>
 <div id="ref-introduc2020" class="csl-entry" role="listitem">
-<span>„Introduction to Factor Analysis”</span>. 2020. W, 1–12. SAGE Publications, Inc. <a href="https://doi.org/10.4135/9781544339900.n4">https://doi.org/10.4135/9781544339900.n4</a>.
+<em>Introduction to Factor Analysis</em>. 2020. SAGE Publications, Inc. <a href="https://doi.org/10.4135/9781544339900.n4">https://doi.org/10.4135/9781544339900.n4</a>.
 </div>
 <div id="ref-jacobucci2018" class="csl-entry" role="listitem">
 Jacobucci, Ross, i Kevin J. Grimm. 2018. <span>„Comparison of Frequentist and Bayesian Regularization in Structural Equation Modeling”</span>. <em>Structural Equation Modeling: A Multidisciplinary Journal</em> 25 (4): 639–49. <a href="https://doi.org/10.1080/10705511.2017.1410822">https://doi.org/10.1080/10705511.2017.1410822</a>.
@@ -2851,7 +2852,7 @@ Jöreskog, Karl G., i Arthur S. Goldberger. 1972. <span>„Factor Analysis by Ge
 Kaiser, Henry F. 1958. <span>„The Varimax Criterion for Analytic Rotation in Factor Analysis”</span>. <em>Psychometrika</em> 23 (3): 187–200. <a href="https://doi.org/10.1007/bf02289233">https://doi.org/10.1007/bf02289233</a>.
 </div>
 <div id="ref-kaiser1970" class="csl-entry" role="listitem">
-———. 1970. <span>„A Second Generation Little Jiffy”</span>. <em>Psychometrika</em> 35 (4): 401–15. <a href="https://doi.org/10.1007/bf02291817">https://doi.org/10.1007/bf02291817</a>.
+Kaiser, Henry F. 1970. <span>„A Second Generation Little Jiffy”</span>. <em>Psychometrika</em> 35 (4): 401–15. <a href="https://doi.org/10.1007/bf02291817">https://doi.org/10.1007/bf02291817</a>.
 </div>
 <div id="ref-kiers1994" class="csl-entry" role="listitem">
 Kiers, Henk A. L. 1994. <span>„Simplimax: Oblique Rotation to an Optimal Target with Simple Structure”</span>. <em>Psychometrika</em> 59 (4): 567–79. <a href="https://doi.org/10.1007/bf02294392">https://doi.org/10.1007/bf02294392</a>.
