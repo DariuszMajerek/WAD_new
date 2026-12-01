@@ -434,98 +434,112 @@ W przeciwieństwie do MINRES (gdzie wszystkie reszty traktowane są jednakowo), 
 Istnieją również inne metody estymacji ładunków czynnikowych, jak metody bayesowskie [@lu2016], czy metody z regularyzacją LASSO ale nie są one częścią tego opracowania [@jacobucci2018].
 :::
 
-## Oceny dopasowania modelu i kryteria doboru liczby czynników
+## Dobór liczby czynników i ocena dopasowania modelu
 
-Ocena dopasowania modelu EFA opiera się na kilku uzupełniających się perspektywach: globalnym dopasowaniu implikowanej macierzy kowariancji do macierzy empirycznej, analizie reszt korelacyjnych, doborze liczby czynników, stabilności rozwiązania oraz jakości lokalnej (ładunki i zasoby zmienności wspólnej). Poniżej przedstawiam najważniejsze procedury wraz z ich interpretacją oraz typowymi pułapkami.
+Po wyborze metody estymacji pozostają dwa powiązane pytania: ile czynników wyodrębnić oraz czy model o danej liczbie czynników dostatecznie dobrze odtwarza macierz korelacji $\mathbf{R}$. Kryteria doboru liczby czynników (Kaiser, osypisko, analiza równoległa, MAP) opierają się głównie na wartościach własnych i można je stosować przed estymacją modelu. Miary dopasowania (test $\chi^2$, RMSEA, TLI, kryteria informacyjne, reszty) wymagają oszacowania modelu z $m$ czynnikami, a porównując je dla kolejnych $m$, również wspierają decyzję o liczbie czynników. W praktyce żadne kryterium nie jest rozstrzygające samodzielnie, dlatego zestawia się kilka z nich.
 
-### Proporcja wyjaśnionej wariancji przez czynniki
+### Kryteria doboru liczby czynników
 
-Proporcja wariancji wyjaśnionej przez model czynnikowy, czyli stosunek sumy wariancji wspólnej do całkowitej wariancji wszystkich zmiennych, stanowi podstawową miarę jakości dopasowania. W przypadku standaryzowanych zmiennych całkowita wariancja wynosi $p$, więc proporcja wariancji wyjaśniona przez model składający się z $m$ czynników ma postać $$
-\text{Proporcja wyjaśnionej wariancji} = \frac{\operatorname{tr}(\Lambda_m\Lambda_m^\top)}{\operatorname{tr}(S)}=\frac{\sum_{j=1}^p h_j^2}{p}.
-$$Wyższe wartości (np. powyżej $0,6$) wskazują na dobrą reprezentację zmiennych przez czynniki, natomiast niskie wartości (np. poniżej $0,4$) sugerują, że model nie uchwytuje istotnej części struktury danych. Jednak sama proporcja nie uwzględnia liczby czynników ani złożoności modelu, dlatego powinna być interpretowana w kontekście innych wskaźników dopasowania.
+#### Kryterium Kaisera [@kaiser1960]
 
-### Test chi-kwadrat
+Zatrzymujemy tyle czynników, ile wartości własnych macierzy korelacji $\mathbf{R}$ przekracza $1$. Uzasadnienie jest takie, że czynnik powinien wyjaśniać więcej wariancji niż pojedyncza standaryzowana zmienna.
 
-W metodzie ML został przedstawiony test dopasowania oparty na *maximum likelihood*. Przy założeniu normalności wielowymiarowej i zidentyfikowanym modelu postaci $$
-\Sigma=\Lambda\Lambda^\top + \Psi
-$$ testujemy hipotezę $H_0$: model $\Sigma = \Lambda\Lambda^\top + \Psi$ jest poprawnie wyspecyfikowany w populacji. Statystyka $\chi^2$ rośnie wraz z pogarszającym się dopasowaniem (niestety duże próby sprzyjają odrzucaniu nawet dobrze dopasowanych modeli, a naruszenia normalności mogą zawyżać lub zaniżać wynik).
+-   Zalety: prostota, dostępne w każdym programie.
+-   Wady: systematycznie przeszacowuje liczbę czynników przy dużej liczbie zmiennych, a próg $1$ jest arbitralny (wartości $1{,}01$ i $0{,}99$ traktowane są zupełnie inaczej). Obecnie nie zaleca się stosowania go jako jedynego kryterium.
 
-### Wskaźnik RMSEA
+#### Wykres osypiska [@cattell1966]
 
-Wskaźnik *root mean square error of approximation* (*RMSEA*) mierzy błąd aproksymacji na jednostkę stopnia swobody i można go interpretować jako „błąd w populacji”, nie tylko w próbie. Definiujemy go jako $$
-\mathrm{RMSEA}=\sqrt{\max\left\{\frac{\chi^2-df}{df(n-1)},0\right\}},
-$$ a ocenę uzupełniamy o przedział ufności oparty na niecentralnym rozkładzie chi-kwadrat. Wartości rzędu $0,05-0,08$ tradycyjnie uznawane są za akceptowalne, traktując progi orientacyjnie: wzrost liczby zmiennych i stopni swobody sprzyja niższym RMSEA, natomiast małe próby destabilizują oszacowanie.
-
-### Analiza reszt
-
-Analiza reszt macierzy korelacji stanowi podstawową kontrolę lokalnego dopasowania, niezależnie od sposobu estymacji. Wyznaczamy reszty $r_{ij}-\hat r_{ij}$ i przeglądamy rozkład wartości bezwzględnych, a dokładnie odsetek przekraczających praktyczne progi (np. $0,05$ lub $0,1$). Wskaźniki zbiorcze, takie jak *RMSR* (*root mean square residual*) oraz *SRMR* (*standardized RMSR*), agregują wielkość reszt poza diagonalą - mniejsze wartości świadczą o lepszym dopasowaniu. Mapa ciepła reszt ułatwia wykrywanie klastrów niedopasowania sugerujących brakujący czynnik lub zbyt małą liczbę czynników.
-
-### Kryteria informacyjne
-
-Kryteria informacyjne, takie jak *AIC* i *BIC*, służą do porównywania modeli o różnej liczbie czynników, karząc nadmierną złożoność. Definiujemy je przez logarytm funkcji wiarygodności i liczbę parametrów. *BIC* silniej faworyzuje prostsze modele przy dużych próbach. Bardzo ważne jest aby używać tych metod do porównywania modeli otrzymanych tą samą metodą.
-
-### Inne wskaźniki dopasowania
-
-Wskaźniki „globalne” starszej generacji, takie jak *GFI* i *AGFI* (*goodness of fit index*, *adjusted GFI*), oceniają proporcję wariancji/kowariancji wyjaśnionej przez model. Są wrażliwe na rozmiar próby i liczbę zmiennych, skłonne do optymizmu w dużych modelach i do pesymizmu przy małej liczbie stopni swobody. Możemy je traktować pomocniczo, kładąc większy nacisk na RMSEA oraz analizę reszt.
-
-Analiza wartości własnych macierzy reszt uzupełnia powyższe podejścia. Po wyodrębnieniu $m$ czynników obliczamy resztową macierz korelacji $\mathbf{R}-\hat{\mathbf{R}}$ i zbadać jej wartości własne. Duże dodatnie wartości własne sygnalizują pozostawioną wspólną wariancję (niedomiar czynników) lub struktury lokalne.
-
-Jakość lokalną rozwiązania ocenia się przez zasoby zmienności wspólnej i swoistej. $$
-h_j^2=\sum_{k=1}^{m}\lambda_{jk}^{2}
-$$ mierzą część wariancji zmiennej $x_j$ wyjaśnioną przez czynniki, bardzo niskie $h_j^2$ wskazują słabą reprezentację zmiennej, natomiast bardzo wysokie — wraz z ryzykiem ujemnych $\Psi_j$ (przypadki Haywooda) — mogą sygnalizować dopasowanie wymuszone lub niewłaściwą liczebność czynników. Sumy kwadratów ładunków per czynnik odzwierciedlają wyjaśnioną wspólną wariancję i służą do oceny równomierności wkładu czynników.
-
-W rozwiązaniach dopuszczających korelacje pomiędzy czynnikami dodatkowym aspektem dopasowania jest macierz korelacji czynników $\Phi$. Bardzo wysokie korelacje między czynnikami sugerują nadmiarowość i potencjalne przeparametryzowanie. Wówczas warto rozważyć redukcję liczby czynników lub alternatywne struktury.
-
-Najbardziej znane kryteria doboru liczby czynników to:
-
-### Kryterium wykresu osypiska (Scree plot, @cattell1966)
-
-Na osi poziomej odkładamy kolejne wartości własne, a na pionowej ich wielkość. Punktem granicznym jest miejsce, gdzie wykres „załamuje się” i przechodzi w „osypisko” – od tego miejsca czynniki interpretowane są jako szum.
+Na osi poziomej odkładamy numery kolejnych wartości własnych, a na pionowej ich wielkość. Zatrzymujemy czynniki leżące przed miejscem, w którym wykres „załamuje się” i przechodzi w płaskie „osypisko”, interpretowane jako szum.
 
 -   Zalety: wizualna intuicja, łatwe zastosowanie.
--   Wady: często subiektywność w określeniu miejsca „łokcia”, szczególnie gdy krzywa nie ma wyraźnego załamania.
+-   Wady: subiektywność w określeniu miejsca „łokcia”, szczególnie gdy krzywa nie ma wyraźnego załamania lub ma ich kilka.
 
-### Analiza równoległa (Parallel analysis, @horn1965)
+#### Analiza równoległa [@horn1965]
 
-Polega na porównaniu wartości własnych dla danych empirycznych z wartościami własnymi uzyskanymi dla danych losowych o tej samej strukturze (ta sama liczba zmiennych i obserwacji). Zatrzymuje się te czynniki, których wartości własne przewyższają np. 95. percentyl rozkładu wartości losowych.
+Wartości własne obliczone dla danych empirycznych porównujemy z wartościami własnymi macierzy korelacji danych losowych o tych samych wymiarach ($n$ obserwacji, $p$ zmiennych), ale pozbawionych struktury korelacyjnej. Zatrzymujemy te czynniki, których wartości własne przewyższają średnią lub 95. percentyl rozkładu wartości losowych. Można ją traktować jako kryterium Kaisera z progiem wyznaczonym empirycznie zamiast stałego $1$.
 
--   Zalety: jedna z najbardziej rekomendowanych metod, dobrze sprawdza się w praktyce.
--   Wady: wymaga procedur symulacyjnych, większej mocy obliczeniowej.
+-   Zalety: jedna z najbardziej rekomendowanych metod, dobrze sprawdza się w badaniach symulacyjnych.
+-   Wady: wymaga symulacji, a wynik może nieznacznie zależeć od liczby replikacji i przyjętego percentyla.
 
-### Kryterium MAP (Minimum Average Partial, @velicer1976)
+#### Kryterium MAP [@velicer1976]
 
-Opiera się na analizie korelacji cząstkowych. Stopniowo usuwa się kolejne czynniki, a następnie oblicza średnią wartość kwadratu korelacji cząstkowych. Liczba czynników odpowiadająca minimum tej wartości uznawana jest za optymalną.
+Z macierzy korelacji kolejno wyłączamy (partializujemy) pierwszą, dwie, trzy itd. składowe główne i za każdym razem obliczamy średni kwadrat korelacji cząstkowych pomiędzy zmiennymi. Dopóki wyłączana składowa reprezentuje wspólną zmienność, średnia maleje. Gdy zaczynamy usuwać zmienność swoistą, średnia rośnie. Liczba czynników odpowiadająca minimum tej średniej uznawana jest za optymalną.
 
--   Zalety: metoda oparta na minimalizacji resztowych zależności, obiektywna.
--   Wady: wrażliwa na naruszenia założeń modelu, mniej intuicyjna dla początkujących.
+-   Zalety: obiektywna reguła, dobrze wypada w badaniach symulacyjnych, często niedoszacowuje zamiast przeszacowywać.
+-   Wady: oparta na składowych głównych, a nie na modelu czynnikowym, mniej intuicyjna dla początkujących.
 
-### Testy statystyczne dopasowania (dla ML)
+#### Udział wyjaśnionej wariancji
 
-Przy estymacji metodą największej wiarygodności można zastosować test *chi-kwadrat* dla porównania modelu z $m$ czynnikami z modelem pełnym. Sprawdza się, czy macierz implikowana przez model różni się istotnie od empirycznej. Liczbę czynników dobiera się tak, aby model był jeszcze akceptowalny, ale nie przeparametryzowany.
-
--   Zalety: formalne podejście statystyczne.
--   Wady: silna wrażliwość na liczność próby i założenie normalności wielowymiarowej; w dużych próbach nawet dobre modele mogą być odrzucane.
-
-### Kryteria informacyjne (AIC, BIC, CAIC)
-
-Porównują modele o różnej liczbie czynników, równoważąc dopasowanie (log-wiarygodność) i złożoność (liczbę parametrów). Optymalna liczba czynników to ta, dla której wartość kryterium jest minimalna.
-
--   Zalety: uwzględniają karę za nadmierną złożoność, dobrze sprawdzają się w porównaniach.
--   Wady: wartości kryteriów są zależne od metody estymacji, więc porównywać można tylko modele oszacowane tą samą metodą.
-
-### Analiza reszt i spektrum wartości własnych macierzy reszt
-
-Po przyjęciu liczby czynników oblicza się macierz reszt korelacji $\mathbf{R}-\hat{\mathbf{R}}$ . Jeśli w resztach (poza przekątną) pozostają duże (co do wartości bezwzględnej) wartości własne, oznacza to, że nie wszystkie wspólne zależności zostały uchwycone i potrzebne są dodatkowe czynniki.
-
--   Zalety: pozwala ocenić niedopasowanie „lokalne” i strukturalne.
--   Wady: wymaga bardziej zaawansowanej interpretacji.
-
-### Udział wyjaśnionej wariancji
-
-W praktyce często wymaga się, aby całkowita wyjaśniona wariancja przekraczała określony próg (np. 50% w naukach społecznych). Dodatkowo analizuje się równomierność wkładu poszczególnych czynników.
+Udział wariancji wyjaśnionej przez $m$ czynników to stosunek sumy zasobów zmienności wspólnej do całkowitej wariancji zmiennych. Dla zmiennych standaryzowanych całkowita wariancja wynosi $p$, zatem $$
+\text{Udział wyjaśnionej wariancji} = \frac{\operatorname{tr}(\Lambda_m\Lambda_m^\top)}{\operatorname{tr}(\mathbf{R})}=\frac{\sum_{j=1}^p h_j^2}{p}.
+$$ Liczbę czynników dobiera się czasem tak, aby udział przekroczył umowny próg, w naukach społecznych zwykle $50$–$60\%$. Analizuje się także równomierność wkładu poszczególnych czynników (sumy kwadratów ładunków w kolumnach $\Lambda$).
 
 -   Zalety: intuicyjne i łatwe do raportowania.
--   Wady: arbitralne progi, zależne od liczby zmiennych i kontekstu.
+-   Wady: progi są arbitralne i zależą od dziedziny oraz liczby zmiennych. Miara nie uwzględnia złożoności modelu (rośnie z każdym dodanym czynnikiem) i opisuje ilość wyjaśnionej wariancji, a nie to, jak dobrze model odtwarza korelacje.
+
+### Ocena dopasowania modelu
+
+#### Test chi-kwadrat
+
+Przy estymacji metodą ML i założeniu normalności wielowymiarowej testujemy $$
+H_0:\ \Sigma=\Lambda\Lambda^\top+\Psi \quad\text{(model z } m \text{ czynnikami jest poprawny)}\qquad H_1:\ \Sigma \text{ dowolna}.
+$$ Statystyka testowa (z poprawką Bartletta) ma postać $$
+\chi^2=\left(n-1-\frac{2p+5}{6}-\frac{2m}{3}\right)\left[\ln|\hat\Sigma|-\ln|\mathbf{R}|+\operatorname{tr}(\mathbf{R}\hat\Sigma^{-1})-p\right]
+$$ i przy $H_0$ ma w przybliżeniu rozkład $\chi^2$ o $$
+df=\frac{(p-m)^2-(p+m)}{2}
+$$ stopniach swobody. Liczbę czynników można dobierać sekwencyjnie, zwiększając $m$ do momentu, w którym $H_0$ przestaje być odrzucana.
+
+-   Zalety: formalne podejście statystyczne.
+-   Wady: silna wrażliwość na liczność próby (w dużych próbach odrzucane są nawet modele dobrze dopasowane) i na naruszenia normalności. Dlatego test uzupełnia się opisowymi miarami dopasowania.
+
+#### Wskaźnik RMSEA [@steiger1980]
+
+Wskaźnik *root mean square error of approximation* mierzy błąd aproksymacji na jeden stopień swobody i można go interpretować jako niedopasowanie w populacji, a nie tylko w próbie: $$
+\mathrm{RMSEA}=\sqrt{\max\left\{\frac{\chi^2-df}{df\,(n-1)},\,0\right\}}.
+$$ Ocenę uzupełniamy o przedział ufności oparty na niecentralnym rozkładzie $\chi^2$. Orientacyjnie: poniżej $0{,}05$ dopasowanie bardzo dobre, $0{,}05$–$0{,}08$ akceptowalne, powyżej $0{,}10$ słabe. Progi należy traktować umownie: duża liczba stopni swobody sprzyja niskim wartościom, a małe próby destabilizują oszacowanie.
+
+#### Wskaźnik TLI [@tucker1973]
+
+Indeks Tuckera–Lewisa porównuje model z $m$ czynnikami z modelem zerowym (zmienne nieskorelowane, $\chi^2_0$, $df_0$), uwzględniając liczbę stopni swobody: $$
+\mathrm{TLI}=\frac{\chi^2_0/df_0-\chi^2_m/df_m}{\chi^2_0/df_0-1}.
+$$ Wartości powyżej $0{,}95$ uznaje się za dobre, powyżej $0{,}90$ za akceptowalne [@hu1999]. Wskaźnik może wychodzić poza przedział $[0,1]$.
+
+#### Kryteria informacyjne
+
+Kryteria informacyjne służą do porównywania modeli o różnej liczbie czynników, równoważąc dopasowanie i złożoność: $$
+\mathrm{AIC}=-2\ell+2k,\qquad \mathrm{BIC}=-2\ell+k\ln n,
+$$ gdzie $\ell$ to logarytm funkcji wiarygodności, a $k$ liczba swobodnych parametrów. W pakiecie `psych` stosowana jest równoważna (dla porównań) postać $\mathrm{BIC}=\chi^2-df\ln n$, a SABIC zastępuje $n$ przez $(n+2)/24$, co słabiej karze złożoność. Wybieramy model o najmniejszej wartości kryterium. BIC silniej faworyzuje prostsze modele, zwłaszcza przy dużych próbach.
+
+-   Zalety: jawna kara za złożoność, wygodne w porównaniach.
+-   Wady: wartości zależą od metody estymacji, więc porównywać można tylko modele oszacowane tą samą metodą na tych samych danych. Różne kryteria mogą wskazywać różne $m$.
+
+#### Analiza reszt
+
+Analiza reszt jest podstawową kontrolą lokalnego dopasowania, niezależnie od metody estymacji. Wyznaczamy macierz reszt $\mathbf{R}-\hat{\mathbf{R}}$ i przeglądamy rozkład wartości bezwzględnych reszt poza przekątną, w szczególności odsetek przekraczających praktyczne progi (np. $0{,}05$ lub $0{,}1$). Wskaźnik zbiorczy $$
+\mathrm{RMSR}=\sqrt{\frac{2}{p(p-1)}\sum_{i<j}\left(r_{ij}-\hat r_{ij}\right)^2}
+$$ (dla macierzy korelacji praktycznie tożsamy z SRMR) powinien być mały, orientacyjnie poniżej $0{,}05$–$0{,}08$. Mapa ciepła reszt ułatwia wykrycie skupisk niedopasowania, które sugerują pominięty czynnik. Uzupełnieniem są wartości własne macierzy reszt: duże dodatnie wartości wskazują, że w resztach pozostała wspólna zmienność i model ma zbyt mało czynników.
+
+#### Wskaźniki GFI i AGFI
+
+Starsze wskaźniki *goodness of fit index* i *adjusted GFI* mierzą proporcję wariancji i kowariancji odtworzonej przez model. Są wrażliwe na rozmiar próby i liczbę zmiennych, dlatego traktujemy je pomocniczo, kładąc większy nacisk na RMSEA, TLI i analizę reszt.
+
+### Jakość lokalna rozwiązania
+
+Poza dopasowaniem globalnym oceniamy, jak dobrze model reprezentuje poszczególne zmienne. Zasoby zmienności wspólnej $$
+h_j^2=\sum_{k=1}^{m}\lambda_{jk}^{2}
+$$ mierzą część wariancji zmiennej $x_j$ wyjaśnioną przez czynniki. Bardzo niskie $h_j^2$ wskazują zmienną słabo związaną z resztą zestawu. Wartości bliskie lub większe od $1$ (przypadki Haywooda, czyli $\psi_j\le 0$) sygnalizują problem z estymacją, zwykle zbyt dużą lub zbyt małą liczbę czynników albo zbyt małą próbę.
+
+::: callout-tip
+| Kryterium | Co wskazuje | W R (`psych`) |
+|---|---|---|
+| Kaiser | liczba $\lambda_k>1$ | `eigen(R)$values` |
+| Osypisko | „łokieć” wykresu wartości własnych | `scree()`, `fa.parallel()` |
+| Analiza równoległa | $\lambda_k$ powyżej wartości losowych | `fa.parallel()` |
+| MAP | minimum średniego kwadratu korelacji cząstkowych | `VSS()`, `nfactors()` |
+| $\chi^2$, RMSEA, TLI | dopasowanie modelu z $m$ czynnikami | `fa()` |
+| BIC, SABIC | kompromis dopasowanie–złożoność | `fa()`, `VSS()` |
+| RMSR, reszty | lokalne niedopasowanie | `fa()$residual`, `fa()$rms` |
+:::
 
 ## Rotacje czynników
 
@@ -576,6 +590,8 @@ Podstawowe rodzaje:
     $$ gdzie $\epsilon$ to mały parametr stabilizujący.
 
 -   Simplimax [@kiers1994] - uogólnienie kryteriów upraszczających jak *varimax* czy *quartimax*, które minimalizuje liczbę dużych i małych ładunków w macierzy, pozwalając użytkownikowi sterować liczbą „prostych” elementów.
+
+W rozwiązaniach skośnych warto także ocenić macierz korelacji czynników $\Phi$. Bardzo wysokie korelacje pomiędzy czynnikami sugerują ich nadmiarowość i możliwe przeparametryzowanie. Wówczas warto rozważyć mniejszą liczbę czynników lub strukturę hierarchiczną.
 
 ### Wybór rodzaju rotacji
 
@@ -634,40 +650,81 @@ Test sferyczności Bartletta dostarcza podstawowego potwierdzenia, że w zbiorze
 
 Miara adekwatności próby KMO (Kaiser–Meyer–Olkin) wskazuje, na ile obserwowane korelacje mogą być wyjaśnione przez czynniki wspólne w porównaniu z korelacjami cząstkowymi. Wynik ogólny KMO = 0.88 mieści się w przedziale uznawanym za „bardzo dobry” (powyżej 0.80). Oznacza to, że dane dobrze nadają się do analizy czynnikowej i możemy oczekiwać stabilnych, interpretowalnych rozwiązań. Wartości indywidualne dla poszczególnych zmiennych mieszczą się między 0.78 a 0.93, a więc wszystkie osiągają poziom „dobry” lub „bardzo dobry”. Najwyższe wartości, takie jak Deduction (0.93), ProblemReasoning (0.93) czy ArithmeticProblems (0.92), wskazują na wyjątkowo silną reprezentację tych testów w przestrzeni czynnikowej. Z kolei najniższe, jak PaperFormBoard (0.78), są nadal akceptowalne, ale sugerują nieco słabszą integrację tej zmiennej z pozostałymi. Całościowo zarówno wynik globalny, jak i rozkład wartości cząstkowych KMO jednoznacznie potwierdzają zasadność prowadzenia analizy czynnikowej na tym zbiorze danych.
 
+**Wybór liczby czynników.**
+
+Liczbę czynników ustalimy w dwóch krokach: najpierw zbierzemy wskazania różnych kryteriów, aby zawęzić zbiór kandydatów, a następnie porównamy modele kandydujące pod względem dopasowania i interpretowalności.
+
+**Kryteria oparte na wartościach własnych.**
+
 ```{r}
-# Parallel analysis
-fa.parallel(Harman74.cor$cov, n.obs = 145, fa = "fa")
+eig <- eigen(Harman74.cor$cov)$values
+round(eig[1:8], 2)
+sum(eig > 1)   # kryterium Kaisera
 ```
 
-Samo kryterium paralelne wskazuje na 4 czynniki, choć gdyby brać pod uwagę samo kryterium osypiska to rozwiązanie z 5 czynnikami też wydaje się być właściwe.
-
 ```{r}
-# Kryterium MAP
-VSS(Harman74.cor$cov, n.obs = 145, plot = F)
+fa.parallel(Harman74.cor$cov, n.obs = 145, fm = "ml", fa = "fa")
 ```
 
-| Wskaźnik | Interpretacja |
-|-------------------------|------------------------------------------------|
-| **vss1** | Dopasowanie Very Simple Structure przy założeniu jednego czynnika na zmienną; wyższe = lepsze. |
-| **vss2** | Dopasowanie VSS przy założeniu maksymalnie dwóch czynników na zmienną; wyższe = lepsze. |
-| **map** | Kryterium Velicera; minimum wskazuje optymalną liczbę czynników (eliminuje korelacje cząstkowe). |
-| **dof** | Stopnie swobody testu dopasowania chi-kwadrat. |
-| **chisq** | Wartość statystyki chi-kwadrat; niska w relacji do df sugeruje dobre dopasowanie. |
-| **prob** | Wartość p testu chi-kwadrat; wysoka oznacza brak podstaw do odrzucenia poprawnego dopasowania. |
-| **sqresid** | Suma kwadratów reszt (różnice R − R̂); niższe wartości = lepsze odwzorowanie danych. |
-| **fit** | Proporcja wyjaśnionej wariancji w macierzy korelacji; wyższe wartości = lepsze dopasowanie. |
-| **RMSEA** | Błąd aproksymacji w populacji; \< 0.05 bardzo dobre, 0.05–0.08 akceptowalne, \> 0.10 słabe. |
-| **BIC** | Kryterium informacyjne; niższe wartości = lepszy kompromis dopasowania i prostoty. |
-| **SABIC** | Wersja BIC korygowana o wielkość próby; lepsza przy mniejszych próbach. |
-| **complex** | Średnia liczba czynników na które ładują się zmienne; niższe = prostsza struktura. |
-| **eChisq** | Estymowana statystyka chi-kwadrat w alternatywnej estymacji; interpretacja analogiczna jak chisq. |
-| **SRMR** | Standardized Root Mean Square Residual; niski poziom (\< 0.08) wskazuje dobre dopasowanie. |
-| **eCRMS** | Estymowany błąd resztowy analogiczny do RMSEA; mniejsze wartości = lepsze dopasowanie. |
-| **eBIC** | Estymowana wersja kryterium BIC; niższe wartości = lepszy model. |
+Pierwsza wartość własna (`r round(eig[1], 2)`) wyraźnie dominuje, co wskazuje na silny czynnik ogólny, typowy dla testów zdolności. Kryterium Kaisera wskazuje `r sum(eig > 1)` czynników, ale wiadomo, że przy 24 zmiennych przeszacowuje ono ich liczbę. Wykres osypiska nie ma jednoznacznego „łokcia”: załamanie można dostrzec po 4. lub 5. wartości. Analiza równoległa, uznawana za najbardziej wiarygodne z tych kryteriów, wskazuje 4 czynniki.
 
-Kryterium MAP Velicera wskazuje, że minimalna wartość statystyki została osiągnięta przy czterech czynnikach (MAP = 0.017). Oznacza to, że w ujęciu tego kryterium, czynniki te najlepiej redukują korelacje cząstkowe między zmiennymi – czyli eliminują największą część wariancji niepowiązanej ze wspólną strukturą czynnikową. Innymi słowy, przy czterech czynnikach model najefektywniej odwzorowuje wspólne zależności bez pozostawiania nadmiernych reszt.
+**MAP i miary dopasowania dla kolejnych liczb czynników.**
 
-Warto jednak zauważyć, że różne kryteria sugerują odmienne liczby czynników. Kryterium BIC wskazuje na trzy czynniki jako najbardziej oczekiwane rozwiązanie, natomiast skorygowany BIC (SABIC) preferuje pięć czynników. Z kolei wskaźniki VSS (Very Simple Structure) sugerują jedno– lub dwuczynnikowe rozwiązania, maksymalizujące prostotę struktury. Ostateczna decyzja wymaga zatem kompromisu: MAP sugeruje cztery czynniki jako najpełniej oddające wspólną strukturę zmiennych, BIC preferuje trzy jako prostsze, a SABIC wskazuje na pięć. Interpretacja powinna uwzględniać nie tylko statystyki, lecz także sensowność teoretyczną i interpretowalność uzyskanych czynników w kontekście badanego materiału.
+```{r}
+vss_res <- VSS(Harman74.cor$cov, n = 8, n.obs = 145, fm = "ml", plot = FALSE)
+
+vss_res$vss.stats |>
+  transmute(m = 1:8, MAP = vss_res$map, chisq, df = dof, p = prob,
+            RMSEA, SRMR, BIC, SABIC) |>
+  knitr::kable(digits = 3)
+```
+
+Tabela zestawia dla $m = 1, \dots, 8$ kryterium MAP oraz miary dopasowania modelu ML (ich definicje omówiono w podrozdziale o ocenie dopasowania):
+
+-   **MAP** osiąga minimum przy 4 czynnikach (wartość przy 3 czynnikach jest bardzo zbliżona).
+-   **BIC** jest najmniejszy przy 3, a **SABIC**, który słabiej karze złożoność, przy 5 czynnikach.
+-   **Test $\chi^2$** odrzuca modele z 1–4 czynnikami na poziomie $\alpha = 0{,}05$ (dla $m = 4$: $p \approx 0{,}02$), a pierwszy nieodrzucony jest model 5-czynnikowy. Przy $n = 145$ i 186 stopniach swobody jest to jednak test bardzo surowy.
+-   **RMSEA** spada poniżej $0{,}05$ dopiero od $m = 4$ ($0{,}054$ przy trzech i $0{,}038$ przy czterech czynnikach), a dalsze czynniki poprawiają go już nieznacznie. **SRMR** jest poniżej $0{,}05$ już od $m = 3$, więc w tych danych słabo różnicuje modele kandydujące.
+
+Kryteria VSS pomijamy, bo zakładają, że każda zmienna ładuje tylko jeden (lub dwa) czynniki. Przy silnym czynniku ogólnym prowadzi to do rozwiązań 1–2-czynnikowych, które nie oddają struktury danych.
+
+| Kryterium | Wskazana liczba czynników |
+|---|:-:|
+| Kaiser ($\lambda > 1$) | `r sum(eig > 1)` |
+| Wykres osypiska | 4–5 |
+| Analiza równoległa | **4** |
+| MAP | **4** (3 bardzo blisko) |
+| BIC | 3 |
+| SABIC | 5 |
+| Test $\chi^2$ ($\alpha=0{,}05$) | 5 |
+| RMSEA $< 0{,}05$ | od **4** |
+
+Kryteria nie są zgodne, ale wyraźnie zawężają wybór do **3, 4 lub 5 czynników**. Dwa kryteria uznawane w literaturze za najbardziej trafne (analiza równoległa i MAP) wskazują 4. Rozstrzygnięcie przyniesie porównanie trzech modeli kandydujących.
+
+**Porównanie modeli kandydujących.**
+
+```{r}
+modele <- map(3:5, \(m) fa(Harman74.cor$cov, nfactors = m, n.obs = 145,
+                           fm = "ml", rotate = "varimax"))
+names(modele) <- paste0("m = ", 3:5)
+
+map_dfr(modele, \(f) tibble(
+  `wyj. wariancja` = sum(f$Vaccounted["Proportion Var", ]),
+  RMSEA = f$RMSEA[1], TLI = f$TLI, BIC = f$BIC),
+  .id = "model") |>
+  knitr::kable(digits = 3)
+```
+
+```{r}
+model_parameters(modele[["m = 3"]], sort = TRUE, threshold = "max") |> print_html()
+model_parameters(modele[["m = 5"]], sort = TRUE, threshold = "max") |> print_html()
+```
+
+-   **Model 5-czynnikowy** wyjaśnia 50% wariancji wobec 48% w modelu 4-czynnikowym, ale piąty czynnik tworzy praktycznie jedna zmienna (StraightCurvedCapitals, ładunek $0{,}56$) i wyjaśnia zaledwie 2,8% wariancji. Czynnik oparty na jednej zmiennej nie jest czynnikiem wspólnym, więc to objaw nadmiarowej liczby czynników. Nie powstaje też oczekiwany czynnik rozumowania: testy Deduction, ProblemReasoning i SeriesCompletion nadal ładują czynnik przestrzenny.
+-   **Model 3-czynnikowy** ma wyraźnie gorsze dopasowanie (RMSEA $0{,}054$, TLI $0{,}905$ wobec $0{,}951$, $\chi^2$ odrzucany z $p < 0{,}001$). Przede wszystkim znika w nim czynnik rozpoznawania: testy WordRecognition i NumberRecognition nie mają żadnego ładunku powyżej $0{,}3$, a FigureRecognition i ObjectNumber zostają rozproszone po czynnikach przestrzennym i numerycznym. Struktura traci więc wymiar, który w modelu 4-czynnikowym jest wyraźnie widoczny.
+-   **Model 4-czynnikowy** ma dopasowanie dobre (RMSEA $0{,}038$, TLI $0{,}951$), a każdy z czterech czynników ma co najmniej cztery wyraźne ładunki i jasną interpretację merytoryczną.
+
+**Decyzja:** przyjmujemy model z 4 czynnikami. Wskazują go dwa najbardziej wiarygodne kryteria (analiza równoległa i MAP). Jest to najmniejsza liczba czynników, przy której RMSEA i TLI osiągają dobre wartości. Daje też interpretowalną strukturę, której nie poprawia ani dodanie piątego czynnika (czynnik jednej zmiennej), ani usunięcie jednego (pogorszenie dopasowania). Odrzucenie modelu przez test $\chi^2$ odnotowujemy, ale przy 186 stopniach swobody i braku możliwości sprawdzenia normalności (dysponujemy jedynie macierzą korelacji) traktujemy je jako mniej istotne niż zgodny obraz pozostałych miar.
 
 ```{r}
 # Analiza czynnikowa
@@ -687,7 +744,7 @@ Trzeci czynnik (`ML3`) można interpretować jako zdolności wzrokowo-przestrzen
 
 Czwarty czynnik (`ML4`) wydaje się związany z rozpoznawaniem wzrokowym i pamięcią wzrokową. Największe ładunki dotyczą zmiennych takich jak `WordRecognition` (0.55), `NumberRecognition` (0.52), `FigureRecognition` (0.53) czy `ObjectNumber` (0.57). Sugeruje to wymiar rozpoznawania i szybkiego identyfikowania bodźców wzrokowych.
 
-Łącznie cztery czynniki wyjaśniają 48% wariancji całkowitej, co w psychometrii jest uznawane za wartość akceptowalną przy tego typu danych. Dopasowanie globalne modelu również jest dobre: RMSEA = 0.038 (z przedziałem ufności 0.016–0.056) wskazuje na bardzo dobre dopasowanie, a Tucker-Lewis Index wynosi 0.951, co również świadczy o wysokiej jakości modelu. Niskie wartości RMSR (0.04) oraz wysoka zgodność dopasowania poza przekątną (0.98) potwierdzają, że model trafnie odwzorowuje strukturę korelacji między zmiennymi.
+Łącznie cztery czynniki wyjaśniają 48% wariancji całkowitej, czyli nieco poniżej często przyjmowanego progu 50%, co przy 24 heterogenicznych testach zdolności można uznać za wartość akceptowalną. Dopasowanie globalne modelu również jest dobre: RMSEA = 0.038 (z przedziałem ufności 0.016–0.056) wskazuje na bardzo dobre dopasowanie, a Tucker-Lewis Index wynosi 0.951, co również świadczy o wysokiej jakości modelu. Niskie wartości RMSR (0.04) oraz wysoka zgodność dopasowania poza przekątną (0.98) potwierdzają, że model trafnie odwzorowuje strukturę korelacji między zmiennymi.
 
 Ostatecznie wyniki wskazują, że struktura czteroczynnikowa jest dobrze uzasadniona empirycznie i teoretycznie. Każdy czynnik odpowiada odmiennym zdolnościom poznawczym – werbalnym, numerycznym, przestrzennym i percepcyjno-pamięciowym – a ich interpretacje są zgodne z psychologicznymi ujęciami inteligencji wielowymiarowej.
 
@@ -746,16 +803,6 @@ Możemy też przedstawić model graficznie.
 fa.diagram(fa_model, marg = c(1,5,1,1), rsize = 2)
 ```
 
-Można spróbować estymować model z pięcioma czynnikami, co odpowiadałoby pierwotnemu rozpoznaniu obszarów.
-
-```{r}
-fa_model_5 <- fa(Harman74.cor$cov, nfactors = 5, n.obs = 145, 
-                 fm = "ml", rotate = "varimax")
-model_parameters(fa_model_5, sort = TRUE, threshold = "max") %>% 
-  print_html()
-```
-
-Choć wzrósł nieco poziom wyjaśnionej wariancji przez czynniki, to jednak rozwiązanie, w którym występują pojedyncze zmienne jako czynnik nie są pożądane. Dlatego pozostaniemy przy rozwiązaniu z czterema czynnikami.
 :::
 
 ::: callout-tip

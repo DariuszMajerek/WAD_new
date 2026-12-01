@@ -2,17 +2,20 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="pl" xml:lang="pl"><head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.37">
+<meta name="generator" content="quarto-1.10.19">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 <title>Metody redukcji wymiarowości – Wielowymiarowa analiza danych</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
 */
-code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -92,14 +95,14 @@ div.csl-indent {
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-d0ae9245876894da5ac7e18953ecc5cc.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-b626d73c4c936ccc3cb08be7d45d1df6.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-86779a32853f5e778d9d5dc660ec6189.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-312cec54e7a238c86a02554e82c47513.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-86779a32853f5e778d9d5dc660ec6189.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-6ac5a90e22f5b891e9b4dad798d642a5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-dec87ad703482d0f7288a9664086c51e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-6ac5a90e22f5b891e9b4dad798d642a5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><script id="quarto-search-options" type="application/json">{
@@ -128,7 +131,7 @@ div.csl-indent {
     "search-submit-button-title": "Zatwierdź",
     "search-label": "Szukaj"
   }
-}</script><script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script><script type="text/javascript">
+}</script><script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
 const typesetMath = (el) => {
   if (window.MathJax) {
     // MathJax Typeset
@@ -340,7 +343,7 @@ window.Quarto = {
       <a href="./">Wielowymiarowa analiza danych</a> 
         <div class="sidebar-tools-main tools-wide">
     <a href="https://github.com/DariuszMajerek/WAD_new" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
-    <a href="https://twitter.com/intent/tweet?url=%7Curl%7C" title="Twitter" class="quarto-navigation-tool px-1" aria-label="Twitter"><i class="bi bi-twitter"></i></a>
+    <a href="https://twitter.com/intent/tweet?url=|url|" title="Twitter" class="quarto-navigation-tool px-1" aria-label="Twitter"><i class="bi bi-twitter"></i></a>
   <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Przełącz tryb ciemny"><i class="bi"></i></a>
   <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Przełącz tryb czytnika">
   <div class="quarto-reader-toggle-btn">
@@ -696,7 +699,7 @@ window.Quarto = {
 <div id="exm-1" class="theorem example">
 <p><span class="theorem-title"><strong>Przykład 5.1 (PCA na danych irysów)</strong></span> &nbsp;</p>
 <div class="cell">
-<details open="" class="code-fold"><summary>Kod</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="http://www.sthda.com/english/rpkgs/factoextra">factoextra</a></span><span class="op">)</span></span>
+<details open="" class="code-fold"><summary>Kod</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/kassambara/factoextra">factoextra</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://easystats.github.io/easystats/">easystats</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://gt.rstudio.com">gt</a></span><span class="op">)</span></span>
 <span></span>
@@ -705,7 +708,7 @@ window.Quarto = {
 <span><span class="va">pca</span> <span class="op">&lt;-</span> <span class="fu">principal_components</span><span class="op">(</span><span class="va">iris</span>, n <span class="op">=</span> <span class="fl">4</span>, rotate <span class="op">=</span> <span class="st">"none"</span><span class="op">)</span> <span class="co"># domyślnie standaryzuje zmienne</span></span>
 <span></span>
 <span><span class="co"># Wykres osypiska</span></span>
-<span><span class="fu"><a href="https://rdrr.io/pkg/factoextra/man/eigenvalue.html">fviz_eig</a></span><span class="op">(</span><span class="va">pca_iris</span>, addlabels <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div><button title="Kopiuj do schowka" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="fu"><a href="https://rpkgs.datanovia.com/factoextra/reference/eigenvalue.html">fviz_eig</a></span><span class="op">(</span><span class="va">pca_iris</span>, addlabels <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div><button title="Kopiuj do schowka" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div>
 <figure class="figure"><p><a href="pca_files/figure-html/unnamed-chunk-2-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img src="pca_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid figure-img" width="672"></a></p>
@@ -777,7 +780,7 @@ Petal.Width   0.5648565 -0.06694199 -0.6342727  0.5235971</code></pre>
 <p>Druga składowa główna (<code>PC2</code>) ma inną strukturę ładunków. Jest zdominowana przede wszystkim przez silny ujemny współczynnik przy <code>Sepal.Width</code>, a wkład pozostałych zmiennych jest wyraźnie mniejszy. <code>PC2</code> opisuje więc głównie zróżnicowanie związane z szerokością działki kielicha i, w mniejszym stopniu, z jej długością. Ponieważ znak składowej jest konwencjonalny, najważniejsza jest tu interpretacja relatywna: obserwacje po przeciwnych stronach osi <code>PC2</code> różnią się przede wszystkim profilem cech działki kielicha, a nie rozmiarem płatków.</p>
 <p>Interpretując wspólnie obie składowe, można stwierdzić, że <code>PC1</code> opisuje przede wszystkim wymiar wielkościowy kwiatu, natomiast <code>PC2</code> różnicuje obiekty głównie pod względem cech działki kielicha. W przestrzeni <code>PC1–PC2</code> <code>setosa</code> jest wyraźnie oddzielona od pozostałych gatunków głównie wzdłuż <code>PC1</code>, zaś rozdzielenie <code>versicolor</code> i <code>virginica</code> wynika z łącznego układu obu osi, a nie wyłącznie z <code>PC2</code>. Dwie pierwsze składowe wyjaśniają łącznie około 95.8% całkowitej wariancji, dlatego dają bardzo dobrą, choć nie doskonałą, reprezentację danych w dwóch wymiarach. Na potrzeby wizualizacji możemy narysować wykres <em>biplot</em> łączący obiekty i zmienne w przestrzeni dwóch pierwszych składowych.</p>
 <div class="cell">
-<details open="" class="code-fold"><summary>Kod</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/pkg/factoextra/man/fviz_pca.html">fviz_pca_biplot</a></span><span class="op">(</span><span class="va">pca_iris</span>,</span>
+<details open="" class="code-fold"><summary>Kod</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rpkgs.datanovia.com/factoextra/reference/fviz_pca.html">fviz_pca_biplot</a></span><span class="op">(</span><span class="va">pca_iris</span>,</span>
 <span>    repel <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>    col.var <span class="op">=</span> <span class="st">"blue"</span>, <span class="co"># kolor zmiennych</span></span>
 <span>    col.ind <span class="op">=</span> <span class="va">iris</span><span class="op">$</span><span class="va">Species</span></span>
@@ -1020,19 +1023,87 @@ Korelacje pomiędzy składowymi Y (powinny być bliskie 0; niezależność jest 
 </div>
 <p>Po przykładzie łatwiej zobaczyć, co robi algorytm. Mieszanie przez macierz <span class="math inline">\(A\)</span> zmienia geometrię chmury punktów: źródła przestają być widoczne jako osobne osie. Whitening sprowadza chmurę do postaci o jednostkowej kowariancji, ale nie odzyskuje jeszcze źródeł. Ostatni krok ICA polega na takim obróceniu danych wybielonych, aby jednowymiarowe rzuty <span class="math inline">\(w^\top z_t\)</span> były jak najbardziej niegaussowskie. Ta zasada wynika z centralnego twierdzenia granicznego: suma niezależnych zmiennych jest zwykle bardziej zbliżona do rozkładu normalnego niż pojedyncze źródła. Jeśli zatem projekcja jest wyraźnie niegaussowska, to jest dobrym kandydatem na jedno ze źródeł.</p>
 <p>Niegaussowskość można mierzyć na kilka sposobów. Najprostsza jest kurtoza. Dla zmiennej <span class="math inline">\(y\)</span> o wariancji 1 definiujemy <span class="math display">\[\kappa(y)=\mathbb{E}(y^4)-3.\]</span> Dla rozkładu normalnego <span class="math inline">\(\kappa(y)=0\)</span>, natomiast wartości oddalone od zera wskazują na rozkład bardziej spiczasty, ciężkoogonowy albo przeciwnie: bardziej płaski od normalnego. Maksymalizacja <span class="math inline">\(|\kappa(w^\top z)|\)</span> jest intuicyjna, ale bywa wrażliwa na obserwacje odstające, ponieważ korzysta z czwartej potęgi.</p>
-<p>Częściej stosuje się negentropię (<em>negentropy</em>), czyli miarę odległości od normalności opartą na entropii: <span class="math display">\[J(y)=H(y_{\mathrm{gauss}})-H(y),\]</span> gdzie <span class="math inline">\(y_{\mathrm{gauss}}\)</span> jest zmienną normalną o tej samej wariancji co <span class="math inline">\(y\)</span>, a <span class="math inline">\(H\)</span> oznacza entropię. Rozkład normalny ma największą entropię wśród rozkładów o ustalonej wariancji, dlatego <span class="math inline">\(J(y)\geq 0\)</span> i <span class="math inline">\(J(y)=0\)</span> dla rozkładu normalnego. W praktyce nie liczy się entropii dokładnie, lecz stosuje aproksymację <span class="math display">\[J(y)\approx \left(\mathbb{E}G(y)-\mathbb{E}G(v)\right)^2,\qquad v\sim\mathcal{N}(0,1),\]</span> gdzie <span class="math inline">\(G\)</span> jest dobraną funkcją nieliniową. Typowe wybory to:</p>
+<p>Częściej stosuje się negentropię (<em>negentropy</em>), czyli miarę odległości od normalności opartą na entropii: <span class="math display">\[J(y)=H(y_{\mathrm{gauss}})-H(y),\]</span> gdzie <span class="math inline">\(y_{\mathrm{gauss}}\)</span> jest zmienną normalną o tej samej wariancji co <span class="math inline">\(y\)</span>, a <span class="math inline">\(H\)</span> oznacza entropię różniczkową. Rozkład normalny ma największą entropię wśród rozkładów o ustalonej wariancji, dlatego <span class="math inline">\(J(y)\geq 0\)</span> i <span class="math inline">\(J(y)=0\)</span> dla rozkładu normalnego. Dokładne obliczenie <span class="math inline">\(J(y)\)</span> wymagałoby jednak oszacowania gęstości <span class="math inline">\(y\)</span>, co jest kosztowne i niestabilne. W praktyce stosuje się aproksymację <span class="citation" data-cites="hyvarinen1998 hyvarinen2000">(<a href="references.html#ref-hyvarinen1998" role="doc-biblioref">Hyvärinen 1998</a>; <a href="references.html#ref-hyvarinen2000" role="doc-biblioref">Hyvärinen i Oja 2000</a>)</span> <span class="math display">\[J(y)\;\propto\;\left[\mathbb{E}\,G(y)-\mathbb{E}\,G(\nu)\right]^2,\qquad \nu\sim\mathcal{N}(0,1),\]</span> gdzie <span class="math inline">\(y\)</span> jest standaryzowane (<span class="math inline">\(\mathbb{E}\,y=0\)</span>, <span class="math inline">\(\operatorname{Var}(y)=1\)</span>, co po whiteningu zachodzi automatycznie), a <span class="math inline">\(G\)</span> jest dobraną funkcją nieliniową. Stała proporcjonalności nie ma znaczenia, bo interesuje nas tylko kierunek <span class="math inline">\(w\)</span>, który maksymalizuje <span class="math inline">\(J\)</span>.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Adnotacja</span>Skąd bierze się ta aproksymacja?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Szkic wyprowadzenia według <span class="citation" data-cites="hyvarinen1998">Hyvärinen (<a href="references.html#ref-hyvarinen1998" role="doc-biblioref">1998</a>)</span>. Niech <span class="math inline">\(\varphi\)</span> oznacza gęstość <span class="math inline">\(\mathcal{N}(0,1)\)</span>, a <span class="math inline">\(G_1,\dots,G_k\)</span> będą funkcjami ortonormalnymi względem <span class="math inline">\(\varphi\)</span> i ortogonalnymi do wielomianów stopnia co najwyżej 2: <span class="math display">\[\int \varphi(u)G_i(u)G_j(u)\,du=\delta_{ij},\qquad \int \varphi(u)G_i(u)\,u^r\,du=0,\quad r=0,1,2.\]</span></p>
+<ol type="1">
+<li><p><strong>Gęstość o maksymalnej entropii.</strong> O rozkładzie <span class="math inline">\(y\)</span> znamy tylko średnią 0, wariancję 1 i wartości <span class="math inline">\(\mathbb{E}\,G_i(y)\)</span>, <span class="math inline">\(i=1,\dots,k\)</span>. Spośród wszystkich gęstości spełniających te ograniczenia największą entropię ma gęstość postaci wykładniczej <span class="math inline">\(p_0(u)=A\exp\big(\kappa_1u+\kappa_2u^2+\sum_i a_iG_i(u)\big)\)</span>. Jeśli <span class="math inline">\(y\)</span> jest bliskie rozkładowi normalnemu, współczynniki <span class="math inline">\(a_i\)</span> są małe i można ją przybliżyć (rozwijając <span class="math inline">\(e^{x}\approx1+x\)</span>) przez <span class="math display">\[\hat p(u)=\varphi(u)\Big(1+\sum_{i=1}^{k}c_iG_i(u)\Big).\]</span> <strong>Skąd wartości <span class="math inline">\(c_i\)</span>?</strong> Gęstość <span class="math inline">\(\hat p\)</span> musi odtwarzać znane wartości oczekiwane. Z ortonormalności <span class="math display">\[\mathbb{E}_{\hat p}\,G_j=\int\varphi G_j\,du+\sum_i c_i\int\varphi G_iG_j\,du=0+c_j ,\]</span> więc warunek <span class="math inline">\(\mathbb{E}_{\hat p}\,G_j=\mathbb{E}\,G_j(y)\)</span> daje <span class="math inline">\(c_j=\mathbb{E}\,G_j(y)\)</span>. Z kolei dla zmiennej normalnej <span class="math inline">\(\mathbb{E}\,G_j(\nu)=\int\varphi G_j=0\)</span>, zatem <span class="math display">\[c_j=\mathbb{E}\,G_j(y)-\mathbb{E}\,G_j(\nu).\]</span> Współczynnik <span class="math inline">\(c_j\)</span> mierzy więc, o ile <span class="math inline">\(y\)</span> różni się od rozkładu normalnego „w kierunku” funkcji <span class="math inline">\(G_j\)</span>. (W oryginalnej pracy współczynniki te oznaczane są przez <span class="math inline">\(a_i\)</span>.)</p></li>
+<li>
+<p><strong>Rozwinięcie entropii.</strong> Wstawiamy <span class="math inline">\(\hat p=\varphi(1+\varepsilon)\)</span>, gdzie <span class="math inline">\(\varepsilon(u)=\sum_i c_iG_i(u)\)</span>, do definicji entropii różniczkowej <span class="math inline">\(H=-\int p\log p\)</span>. Ponieważ <span class="math inline">\(\log\hat p=\log\varphi+\log(1+\varepsilon)\)</span>, mamy <span class="math display">\[H(\hat p)=-\int\varphi(1+\varepsilon)\log\varphi\,du\;-\;\int\varphi(1+\varepsilon)\log(1+\varepsilon)\,du .\]</span> Dla małych <span class="math inline">\(\varepsilon\)</span> (rozkład bliski normalnemu) stosujemy rozwinięcie <span class="math inline">\(\log(1+\varepsilon)\approx\varepsilon-\tfrac12\varepsilon^2\)</span>, skąd <span class="math display">\[(1+\varepsilon)\log(1+\varepsilon)\approx(1+\varepsilon)\big(\varepsilon-\tfrac12\varepsilon^2\big)=\varepsilon+\tfrac12\varepsilon^2+O(\varepsilon^3).\]</span> Zatem <span class="math display">\[H(\hat p)\approx\underbrace{-\int\varphi\log\varphi\,du}_{(a)}\;\underbrace{-\int\varphi\,\varepsilon\log\varphi\,du}_{(b)}\;\underbrace{-\int\varphi\,\varepsilon\,du}_{(c)}\;\underbrace{-\tfrac12\int\varphi\,\varepsilon^2\,du}_{(d)} .\]</span> Rozważmy kolejne człony:</p>
 <ul>
 <li>
-<span class="math inline">\(G(u)=\frac{1}{a_1}\log\cosh(a_1u)\)</span>, często z <span class="math inline">\(a_1=1\)</span>, jako wybór uniwersalny i odporniejszy niż kurtoza,</li>
+<span class="math inline">\((a)=H(\nu)\)</span>, czyli entropia rozkładu <span class="math inline">\(\mathcal N(0,1)\)</span>.</li>
 <li>
-<span class="math inline">\(G(u)=-\exp(-u^2/2)\)</span> dla rozkładów o ciężkich ogonach,</li>
+<span class="math inline">\((b)=0\)</span>. Ponieważ <span class="math inline">\(\log\varphi(u)=-\tfrac12\log(2\pi)-\tfrac12u^2\)</span>, mamy <span class="math inline">\((b)=\tfrac12\log(2\pi)\sum_ic_i\int\varphi G_i+\tfrac12\sum_ic_i\int\varphi G_i\,u^2=0\)</span>, bo <span class="math inline">\(G_i\)</span> są ortogonalne do <span class="math inline">\(1\)</span> i do <span class="math inline">\(u^2\)</span>. To właśnie tu wykorzystujemy więzy średniej i wariancji: <span class="math inline">\(y\)</span> ma średnią 0 i wariancję 1 jak <span class="math inline">\(\nu\)</span>, więc w gęstości <span class="math inline">\(\hat p\)</span> nie ma poprawek przy <span class="math inline">\(u\)</span> i <span class="math inline">\(u^2\)</span>.</li>
 <li>
-<span class="math inline">\(G(u)=\frac{1}{4}u^4\)</span>, które prowadzi do kryterium bliskiego kurtozie.</li>
+<span class="math inline">\((c)=-\sum_ic_i\int\varphi G_i=0\)</span> z ortogonalności <span class="math inline">\(G_i\)</span> do stałej. Ten sam warunek gwarantuje, że <span class="math inline">\(\int\hat p=1\)</span>, czyli że <span class="math inline">\(\hat p\)</span> jest gęstością.</li>
+<li>
+<span class="math inline">\((d)\)</span>: z ortonormalności <span class="math inline">\(\int\varphi\,\varepsilon^2=\sum_{i,j}c_ic_j\int\varphi G_iG_j=\sum_ic_i^2\)</span>, więc <span class="math inline">\((d)=-\tfrac12\sum_ic_i^2\)</span>.</li>
 </ul>
-<p>Algorytm <em>FastICA</em> estymuje kierunki maksymalizujące wybraną miarę niegaussowskości. Dla jednej składowej, w przestrzeni po whiteningu, szukamy wektora <span class="math inline">\(w\)</span> o normie 1 i analizujemy projekcję <span class="math display">\[y_t=w^\top z_t.\]</span> Jeśli <span class="math inline">\(g=G'\)</span> oraz <span class="math inline">\(g'\)</span> oznacza pochodną <span class="math inline">\(g\)</span>, jedna iteracja stałego punktu ma postać <span class="math display">\[w \leftarrow \mathbb{E}\{z\,g(w^\top z)\}-\mathbb{E}\{g'(w^\top z)\}\,w,
+<p>Wszystkie człony liniowe w <span class="math inline">\(c_i\)</span> znikają, a pierwszy niezerowy człon jest kwadratowy. Otrzymujemy <span class="math display">\[H(y)\approx H(\nu)-\frac12\sum_{i=1}^{k}c_i^2 .\]</span> Ponieważ <span class="math inline">\(\sum_ic_i^2\ge0\)</span>, entropia <span class="math inline">\(y\)</span> jest mniejsza od entropii rozkładu normalnego, zgodnie z jego własnością maksymalnej entropii.</p>
+</li>
+<li><p><strong>Wynik: negentropia.</strong> Ponieważ <span class="math inline">\(y\)</span> ma wariancję 1, zmienna normalna o tej samej wariancji to <span class="math inline">\(\nu\sim\mathcal N(0,1)\)</span>, czyli <span class="math inline">\(H(y_{\mathrm{gauss}})=H(\nu)\)</span>. Podstawiając wynik kroku 2 i wartości <span class="math inline">\(c_i\)</span> z kroku 1: <span class="math display">\[J(y)=H(\nu)-H(y)\approx H(\nu)-\Big(H(\nu)-\frac12\sum_{i=1}^{k}c_i^2\Big)=\frac12\sum_{i=1}^{k}c_i^2=\frac12\sum_{i=1}^{k}\big[\mathbb{E}\,G_i(y)-\mathbb{E}\,G_i(\nu)\big]^2 .\]</span> Dla jednej funkcji (<span class="math inline">\(k=1\)</span>) daje to <span class="math inline">\(J(y)\approx\frac12\big[\mathbb{E}\,G_1(y)-\mathbb{E}\,G_1(\nu)\big]^2\)</span>, a po przejściu do dowolnej (nieortonormalnej) funkcji <span class="math inline">\(G\)</span> w kroku 4 <span class="math display">\[J(y)\;\propto\;\big[\mathbb{E}\,G(y)-\mathbb{E}\,G(\nu)\big]^2,\qquad \nu\sim\mathcal N(0,1).\]</span></p></li>
+<li><p><strong>Jedna dowolna funkcja <span class="math inline">\(G\)</span>.</strong> Praktycznie używane <span class="math inline">\(G\)</span> (np. <span class="math inline">\(\log\cosh\)</span>) nie są ortonormalne. Dla parzystej <span class="math inline">\(G\)</span> można jednak zdefiniować <span class="math inline">\(\tilde G(u)=\big(G(u)-\alpha-\beta u^2\big)/\gamma\)</span> ze stałymi dobranymi tak, aby <span class="math inline">\(\tilde G\)</span> spełniała powyższe warunki. Wówczas <span class="math display">\[\mathbb{E}\,\tilde G(y)-\mathbb{E}\,\tilde G(\nu)=\frac{\mathbb{E}\,G(y)-\mathbb{E}\,G(\nu)-\beta\big(\mathbb{E}\,y^2-1\big)}{\gamma}=\frac{\mathbb{E}\,G(y)-\mathbb{E}\,G(\nu)}{\gamma},\]</span> bo <span class="math inline">\(\mathbb{E}\,y^2=1\)</span>. Stąd <span class="math inline">\(J(y)\approx\frac{1}{2\gamma^2}\big[\mathbb{E}\,G(y)-\mathbb{E}\,G(\nu)\big]^2\)</span>, czyli wzór podany wyżej z dokładnością do stałej. Widać też, dlaczego standaryzacja <span class="math inline">\(y\)</span> jest konieczna: bez niej człon z <span class="math inline">\(\beta\)</span> nie znika.</p></li>
+</ol>
+<p><strong>Przykład: kurtoza jako szczególny przypadek.</strong> Dla <span class="math inline">\(G(u)=u^4\)</span> ortonormalizacja daje wielomian Hermite’a <span class="math inline">\(\tilde G(u)=(u^4-6u^2+3)/\sqrt{24}\)</span>. Ponieważ <span class="math inline">\(\mathbb{E}\,y^2=1\)</span>, mamy <span class="math inline">\(\mathbb{E}\,\tilde G(y)=(\mathbb{E}\,y^4-3)/\sqrt{24}=\kappa(y)/\sqrt{24}\)</span>, więc <span class="math display">\[J(y)\approx\frac{\kappa(y)^2}{48}.\]</span> Maksymalizacja <span class="math inline">\(|\kappa|\)</span> jest więc najprostszą wersją aproksymacji negentropii. Ma jednak tę wadę, że <span class="math inline">\(u^4\)</span> rośnie bardzo szybko, przez co pojedyncze obserwacje odstające dominują oszacowanie <span class="math inline">\(\mathbb{E}\,G(y)\)</span>.</p>
+</div>
+</div>
+<p>Funkcję <span class="math inline">\(G\)</span> wybiera się tak, aby rosła wolniej niż kwadratowo, co daje oszacowania odporne na obserwacje odstające. Typowe wybory to:</p>
+<ul>
+<li>
+<span class="math inline">\(G(u)=\frac{1}{a_1}\log\cosh(a_1u)\)</span>, często z <span class="math inline">\(a_1=1\)</span>: rośnie liniowo dla dużych <span class="math inline">\(|u|\)</span>, jest wyborem uniwersalnym i odporniejszym niż kurtoza,</li>
+<li>
+<span class="math inline">\(G(u)=-\exp(-u^2/2)\)</span>: jest ograniczona, więc najbardziej odporna, i dobrze sprawdza się dla rozkładów o ciężkich ogonach,</li>
+<li>
+<span class="math inline">\(G(u)=\frac{1}{4}u^4\)</span>: prowadzi do kryterium kurtozy (<span class="math inline">\(J\approx\kappa^2/48\)</span>), najszybsze obliczeniowo, ale wrażliwe na obserwacje odstające.</li>
+</ul>
+<p>Algorytm <em>FastICA</em> <span class="citation" data-cites="hyvarinen1999 hyvarinen2000">(<a href="references.html#ref-hyvarinen1999" role="doc-biblioref">Hyvärinen 1999</a>; <a href="references.html#ref-hyvarinen2000" role="doc-biblioref">Hyvärinen i Oja 2000</a>)</span> estymuje kierunki maksymalizujące aproksymację negentropii. Poniżej omawiamy kolejno wszystkie jego kroki.</p>
+<p><strong>Krok 1: punkt wyjścia po whiteningu.</strong> Pracujemy na danych wybielonych <span class="math inline">\(z_t=Vx_t^c\)</span>, dla których <span class="math inline">\(\operatorname{Cov}(z)=I\)</span>. Dla jednej składowej szukamy wektora <span class="math inline">\(w\)</span> i analizujemy projekcję <span class="math display">\[y_t=w^\top z_t .\]</span> Whitening ma tu dwie zalety. Po pierwsze <span class="math inline">\(\operatorname{Var}(w^\top z)=w^\top\operatorname{Cov}(z)\,w=\|w\|^2\)</span>, więc warunek <span class="math inline">\(\|w\|=1\)</span> automatycznie daje projekcję o wariancji 1, czego wymaga aproksymacja negentropii. Po drugie, jak pokazano wyżej, szukana macierz jest w tej przestrzeni ortogonalna, więc zamiast dowolnej macierzy szukamy tylko obrotu.</p>
+<p><strong>Krok 2: zadanie optymalizacji.</strong> Maksymalizujemy <span class="math inline">\(J(w)\propto\left[\mathbb{E}\,G(w^\top z)-\mathbb{E}\,G(\nu)\right]^2\)</span> przy warunku <span class="math inline">\(\|w\|=1\)</span>. Ponieważ <span class="math inline">\(\mathbb{E}\,G(\nu)\)</span> jest stałą, ekstrema <span class="math inline">\(J\)</span> na sferze jednostkowej leżą w punktach ekstremalnych funkcji <span class="math display">\[F(w)=\mathbb{E}\,G(w^\top z),\]</span> czyli w jej maksimach albo minimach, zależnie od tego, czy źródło ma rozkład bardziej czy mniej „spiczasty” niż normalny. Wystarczy więc znaleźć punkty stacjonarne <span class="math inline">\(F\)</span> na sferze.</p>
+<p><strong>Krok 3: warunek optimum (mnożnik Lagrange’a).</strong> Dla funkcji Lagrange’a <span class="math inline">\(\mathcal{L}(w,\beta)=\mathbb{E}\,G(w^\top z)-\frac{\beta}{2}\left(\|w\|^2-1\right)\)</span> warunek pierwszego rzędu ma postać (z <span class="math inline">\(g=G'\)</span>) <span class="math display">\[\Phi(w)=\mathbb{E}\{z\,g(w^\top z)\}-\beta w=0 .\]</span> Mnożąc to równanie lewostronnie przez <span class="math inline">\(w^\top\)</span> i korzystając z <span class="math inline">\(w^\top w=1\)</span>, otrzymujemy wartość mnożnika w punkcie optymalnym: <span class="math inline">\(\beta=\mathbb{E}\{w^\top z\,g(w^\top z)\}\)</span>.</p>
+<p><strong>Krok 4: metoda Newtona z jakobianem.</strong> Równanie <span class="math inline">\(\Phi(w)=0\)</span>, gdzie <span class="math display">\[\Phi(w)=\mathbb{E}\{z\,g(w^\top z)\}-\beta w,\]</span> rozwiązujemy metodą Newtona. Dla układu równań <span class="math inline">\(\Phi(w)=0\)</span> jedna iteracja Newtona ma postać <span class="math display">\[w^{+}=w-\big[\mathcal J_\Phi(w)\big]^{-1}\Phi(w),\]</span> gdzie <span class="math inline">\(\mathcal J_\Phi(w)=\partial\Phi/\partial w^\top\)</span> jest jakobianem, czyli macierzą <span class="math inline">\(m\times m\)</span> pochodnych cząstkowych. Różniczkując <span class="math inline">\(\Phi\)</span> (pochodna <span class="math inline">\(z\,g(w^\top z)\)</span> względem <span class="math inline">\(w^\top\)</span> to <span class="math inline">\(z\,g'(w^\top z)\,z^\top\)</span>), otrzymujemy <span class="math display">\[\mathcal J_\Phi(w)=\mathbb{E}\{z z^\top g'(w^\top z)\}-\beta I .\]</span> Odwracanie tej macierzy w każdej iteracji byłoby kosztowne (trzeba ją wyznaczyć z próby i odwrócić), dlatego stosuje się przybliżenie <span class="math display">\[\mathbb{E}\{z z^\top g'(w^\top z)\}\approx\mathbb{E}\{z z^\top\}\,\mathbb{E}\{g'(w^\top z)\}=\mathbb{E}\{g'(w^\top z)\}\,I .\]</span> Pierwsza (przybliżona) równość zakłada, że <span class="math inline">\(zz^\top\)</span> i <span class="math inline">\(g'(w^\top z)\)</span> są nieskorelowane, czyli że wartość oczekiwana iloczynu rozpada się na iloczyn wartości oczekiwanych. Jest to rozsądne w pobliżu rozwiązania, bo wtedy <span class="math inline">\(w^\top z\)</span> jest jednym źródłem, niezależnym od pozostałych kierunków, w których leży większość zmienności <span class="math inline">\(z\)</span>. Druga (dokładna) równość wynika z whiteningu: <span class="math inline">\(\mathbb{E}\{zz^\top\}=\operatorname{Cov}(z)=I\)</span>. Jakobian staje się więc macierzą skalarną <span class="math display">\[\mathcal J_\Phi(w)\approx\big(\mathbb{E}\{g'(w^\top z)\}-\beta\big)I,\qquad \big[\mathcal J_\Phi(w)\big]^{-1}\approx\frac{1}{\mathbb{E}\{g'(w^\top z)\}-\beta}\,I ,\]</span> którą odwraca się natychmiast. Podstawiając to do wzoru Newtona: <span class="math display">\[w^{+}=w-\frac{\mathbb{E}\{z\,g(w^\top z)\}-\beta w}{\mathbb{E}\{g'(w^\top z)\}-\beta}.\]</span></p>
+<p><strong>Krok 5: uproszczenie do reguły FastICA.</strong> Mnożymy obie strony przez liczbę <span class="math inline">\(-\big(\mathbb{E}\{g'(w^\top z)\}-\beta\big)=\beta-\mathbb{E}\{g'(w^\top z)\}\)</span>: <span class="math display">\[\big(\beta-\mathbb{E}\{g'(w^\top z)\}\big)w^{+}=\big(\beta-\mathbb{E}\{g'(w^\top z)\}\big)w+\mathbb{E}\{z\,g(w^\top z)\}-\beta w .\]</span> Po prawej stronie człony <span class="math inline">\(\beta w\)</span> i <span class="math inline">\(-\beta w\)</span> się skracają: <span class="math display">\[\big(\beta-\mathbb{E}\{g'(w^\top z)\}\big)w^{+}=\mathbb{E}\{z\,g(w^\top z)\}-\mathbb{E}\{g'(w^\top z)\}\,w .\]</span> Po lewej stronie stoi <span class="math inline">\(w^{+}\)</span> pomnożone przez skalar. Ponieważ po każdej iteracji wektor i tak normalizujemy, a znak <span class="math inline">\(w\)</span> nie ma znaczenia (składowe ICA są wyznaczone z dokładnością do znaku), skalar ten można pominąć. Stąd reguła stałego punktu <span class="math display">\[w \leftarrow \mathbb{E}\{z\,g(w^\top z)\}-\mathbb{E}\{g'(w^\top z)\}\,w,
 \qquad
-w\leftarrow \frac{w}{\|w\|}.\]</span> W implementacji wartości oczekiwane zastępuje się średnimi po obserwacjach. Pierwszy składnik przesuwa <span class="math inline">\(w\)</span> w stronę kierunku, w którym projekcja ma duży kontrast niegaussowskości. Drugi składnik jest korektą wynikającą z ograniczenia <span class="math inline">\(\|w\|=1\)</span> i z faktu, że pracujemy w przestrzeni o jednostkowej kowariancji. Normalizacja po każdej iteracji utrzymuje problem na sferze jednostkowej.</p>
-<p>Dla wielu składowych nie wystarczy uruchomić tej samej iteracji kilka razy, ponieważ różne wektory mogłyby zbiec do tego samego źródła. Dlatego po aktualizacji wykonuje się ortogonalizację kierunków. W wersji deflacyjnej estymuje się składowe kolejno i usuwa z kolejnych kierunków projekcję na już znalezione wektory. W wersji symetrycznej aktualizuje się wszystkie wiersze macierzy jednocześnie, a następnie stosuje przekształcenie <span class="math display">\[W \leftarrow (WW^\top)^{-1/2}W.\]</span> W tej formule <span class="math inline">\(W\)</span> oznacza macierz kierunków działającą na dane po whiteningu. Ortogonalność dotyczy zatem kierunków w przestrzeni wybielonej, a nie koniecznie składowych w oryginalnej przestrzeni zmiennych.</p>
+w\leftarrow \frac{w}{\|w\|}.\]</span> Mnożnik <span class="math inline">\(\beta\)</span> zniknął, więc nie trzeba go szacować, a metoda nie wymaga też doboru długości kroku, jak metody gradientowe. W implementacji wartości oczekiwane zastępuje się średnimi po obserwacjach. Na przykład dla <span class="math inline">\(G(u)=\frac14u^4\)</span> mamy <span class="math inline">\(g(u)=u^3\)</span>, <span class="math inline">\(g'(u)=3u^2\)</span> i <span class="math inline">\(\mathbb{E}\{g'(w^\top z)\}=3\)</span>, więc reguła przyjmuje postać <span class="math inline">\(w\leftarrow\mathbb{E}\{z\,(w^\top z)^3\}-3w\)</span>. Dla <span class="math inline">\(G(u)=\log\cosh u\)</span> mamy <span class="math inline">\(g(u)=\tanh u\)</span> i <span class="math inline">\(g'(u)=1-\tanh^2u\)</span>.</p>
+<p><strong>Krok 6: kryterium zbieżności.</strong> Iterację kończymy, gdy kierunek przestaje się zmieniać, czyli gdy <span class="math inline">\(\left|\,|w_{\text{nowe}}^\top w_{\text{stare}}|-1\right|&lt;\epsilon\)</span>. Wartość bezwzględna jest potrzebna, bo <span class="math inline">\(w\)</span> i <span class="math inline">\(-w\)</span> wyznaczają tę samą składową, a algorytm może między nimi przeskakiwać. Przy spełnionym modelu ICA zbieżność jest co najmniej kwadratowa, a dla funkcji opartej na kurtozie nawet sześcienna <span class="citation" data-cites="hyvarinen1999">(<a href="references.html#ref-hyvarinen1999" role="doc-biblioref">Hyvärinen 1999</a>)</span>, dlatego zwykle wystarcza kilka do kilkunastu iteracji.</p>
+<p><strong>Krok 7: wiele składowych, czyli dekorelacja.</strong> Dla wielu składowych nie wystarczy uruchomić tej samej iteracji kilka razy, ponieważ różne wektory mogłyby zbiec do tego samego źródła. Ponieważ niezależne źródła o wariancji 1 są nieskorelowane, macierz <span class="math inline">\(W\)</span> (o wierszach <span class="math inline">\(w_1^\top,\dots,w_m^\top\)</span>) musi spełniać <span class="math inline">\(\operatorname{Cov}(Wz)=WW^\top=I\)</span>, czyli być ortogonalna. Wymusza się to na dwa sposoby:</p>
+<ul>
+<li>
+<strong>Wersja deflacyjna:</strong> składowe estymuje się kolejno. Po każdej iteracji dla <span class="math inline">\(p\)</span>-tego wektora usuwa się z niego rzuty na już znalezione kierunki (ortogonalizacja Grama–Schmidta) i normalizuje go: <span class="math display">\[w_p\leftarrow w_p-\sum_{j=1}^{p-1}\left(w_p^\top w_j\right)w_j,\qquad w_p\leftarrow\frac{w_p}{\|w_p\|}.\]</span> Metoda jest prosta, ale błędy estymacji pierwszych składowych przenoszą się na kolejne.</li>
+<li>
+<strong>Wersja symetryczna:</strong> wszystkie wiersze aktualizuje się równolegle regułą z kroku 5, a następnie ortogonalizuje się całą macierz naraz: <span class="math display">\[W \leftarrow (WW^\top)^{-1/2}W,\]</span> gdzie przy rozkładzie <span class="math inline">\(WW^\top=EDE^\top\)</span> mamy <span class="math inline">\((WW^\top)^{-1/2}=ED^{-1/2}E^\top\)</span>. Jest to najbliższa (w normie Frobeniusa) macierz ortogonalna do <span class="math inline">\(W\)</span>. Żadna składowa nie jest uprzywilejowana, więc błędy się nie kumulują. Zbieżność sprawdza się wtedy dla wszystkich wierszy jednocześnie: <span class="math inline">\(\max_i\left|\,|(W_{\text{nowe}}W_{\text{stare}}^\top)_{ii}|-1\right|&lt;\epsilon\)</span>.</li>
+</ul>
+<p>Ortogonalność dotyczy kierunków w przestrzeni wybielonej, a nie koniecznie składowych w oryginalnej przestrzeni zmiennych.</p>
+<p><strong>Krok 8: powrót do oryginalnych zmiennych.</strong> Odzyskane składowe to <span class="math inline">\(y_t=Wz_t=WVx_t^c\)</span>, więc macierz rozdzielająca dla danych wycentrowanych ma postać <span class="math inline">\(B=WV\)</span>, a oszacowanie macierzy mieszającej (dzięki ortogonalności <span class="math inline">\(W\)</span>) to <span class="math inline">\(\hat A=V^{-1}W^\top=U\Lambda^{1/2}W^\top\)</span>. Składowe są wyznaczone z dokładnością do kolejności, znaku i skali, co wynika z samego modelu ICA, a nie z algorytmu.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Wskazówka</span>FastICA w skrócie
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>Wycentruj dane i wykonaj whitening: <span class="math inline">\(z_t=Vx_t^c\)</span>.</li>
+<li>Wybierz <span class="math inline">\(G\)</span> (zwykle <span class="math inline">\(\log\cosh\)</span>) oraz losowe, ortonormalne początkowe <span class="math inline">\(W\)</span>.</li>
+<li>Dla każdego wiersza: <span class="math inline">\(w\leftarrow\overline{z\,g(w^\top z)}-\overline{g'(w^\top z)}\,w\)</span> (kreska oznacza średnią z próby).</li>
+<li>Zortogonalizuj <span class="math inline">\(W\)</span> (deflacyjnie albo symetrycznie) i znormalizuj wiersze.</li>
+<li>Powtarzaj kroki 3–4 do spełnienia kryterium zbieżności.</li>
+<li>Wyznacz składowe <span class="math inline">\(y_t=Wz_t\)</span> i macierz mieszającą <span class="math inline">\(\hat A=V^{-1}W^\top\)</span>.</li>
+</ol>
+</div>
+</div>
 <p>ICA można też wyprowadzić z maksymalizacji wiarygodności. W przypadku kwadratowym i bez szumu zakładamy <span class="math inline">\(y_t=Wx_t^c\)</span> oraz niezależne gęstości źródeł <span class="math inline">\(p_{s_i}\)</span>. Logarytm funkcji wiarygodności ma wtedy postać <span class="math display">\[\mathcal{L}(W)=
 \sum_{t=1}^{n}\sum_{i=1}^{m}\log p_{s_i}\left((Wx_t^c)_i\right)
 + n\log|\det W|.\]</span> Pierwszy składnik nagradza takie przekształcenie, po którym każda odzyskana składowa pasuje do przyjętego rozkładu źródła. Drugi składnik jest poprawką jakobianową wynikającą ze zmiany zmiennych z <span class="math inline">\(x\)</span> na <span class="math inline">\(y=Wx\)</span>. Wybór gęstości <span class="math inline">\(p_{s_i}\)</span> prowadzi do konkretnych nieliniowości w algorytmie. Dlatego wyprowadzenia oparte na negentropii, funkcji wiarygodności i zasadzie <em>Infomax</em> prowadzą w praktyce do podobnych reguł uczenia, choć zaczynają od innych intuicji.</p>
@@ -1464,17 +1535,17 @@ Computing input similarities...
 Building tree...
 Done in 0.00 seconds (sparsity = 0.711156)!
 Learning embedding...
-Iteration 50: error is 45.359642 (50 iterations in 0.01 seconds)
-Iteration 100: error is 44.869451 (50 iterations in 0.01 seconds)
-Iteration 150: error is 45.019188 (50 iterations in 0.01 seconds)
-Iteration 200: error is 46.343958 (50 iterations in 0.01 seconds)
-Iteration 250: error is 47.775709 (50 iterations in 0.01 seconds)
-Iteration 300: error is 0.473885 (50 iterations in 0.01 seconds)
-Iteration 350: error is 0.171943 (50 iterations in 0.01 seconds)
-Iteration 400: error is 0.155514 (50 iterations in 0.01 seconds)
-Iteration 450: error is 0.154505 (50 iterations in 0.01 seconds)
-Iteration 500: error is 0.151533 (50 iterations in 0.01 seconds)
-Fitting performed in 0.07 seconds.</code></pre>
+Iteration 50: error is 45.359942 (50 iterations in 0.01 seconds)
+Iteration 100: error is 44.847760 (50 iterations in 0.01 seconds)
+Iteration 150: error is 44.375855 (50 iterations in 0.01 seconds)
+Iteration 200: error is 44.742039 (50 iterations in 0.01 seconds)
+Iteration 250: error is 44.714346 (50 iterations in 0.01 seconds)
+Iteration 300: error is 0.428836 (50 iterations in 0.00 seconds)
+Iteration 350: error is 0.149345 (50 iterations in 0.01 seconds)
+Iteration 400: error is 0.147105 (50 iterations in 0.00 seconds)
+Iteration 450: error is 0.145136 (50 iterations in 0.00 seconds)
+Iteration 500: error is 0.145771 (50 iterations in 0.00 seconds)
+Fitting performed in 0.05 seconds.</code></pre>
 </div>
 <details open="" class="code-fold"><summary>Kod</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb50"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">tsne_df</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html">data.frame</a></span><span class="op">(</span></span>
 <span>    Dim1 <span class="op">=</span> <span class="va">tsne_result</span><span class="op">$</span><span class="va">Y</span><span class="op">[</span>, <span class="fl">1</span><span class="op">]</span>,</span>
@@ -1732,6 +1803,15 @@ converged</code></pre>
 <div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
 <div id="ref-comon1994" class="csl-entry" role="listitem">
 Comon, Pierre. 1994. <span>„Independent Component Analysis, A New Concept?”</span> <em>Signal Processing</em> 36 (3): 287–314. <a href="https://doi.org/10.1016/0165-1684(94)90029-9">https://doi.org/10.1016/0165-1684(94)90029-9</a>.
+</div>
+<div id="ref-hyvarinen1998" class="csl-entry" role="listitem">
+Hyvärinen, Aapo. 1998. <span>„New Approximations of Differential Entropy for Independent Component Analysis and Projection Pursuit”</span>. <em>Advances in Neural Information Processing Systems 10</em>, 273–79.
+</div>
+<div id="ref-hyvarinen1999" class="csl-entry" role="listitem">
+Hyvärinen, Aapo. 1999. <span>„Fast and Robust Fixed-Point Algorithms for Independent Component Analysis”</span>. <em>IEEE Transactions on Neural Networks</em> 10 (3): 626–34. <a href="https://doi.org/10.1109/72.761722">https://doi.org/10.1109/72.761722</a>.
+</div>
+<div id="ref-hyvarinen2000" class="csl-entry" role="listitem">
+Hyvärinen, Aapo, i Erkki Oja. 2000. <span>„Independent Component Analysis: Algorithms and Applications”</span>. <em>Neural Networks</em> 13 (4–5): 411–30. <a href="https://doi.org/10.1016/S0893-6080(00)00026-5">https://doi.org/10.1016/S0893-6080(00)00026-5</a>.
 </div>
 <div id="ref-konopka2018" class="csl-entry" role="listitem">
 Konopka, Tomasz. 2018. <em>umap: Uniform Manifold Approximation and Projection</em>. The R Foundation. <a href="https://doi.org/10.32614/cran.package.umap">https://doi.org/10.32614/cran.package.umap</a>.

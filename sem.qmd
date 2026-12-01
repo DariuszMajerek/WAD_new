@@ -511,20 +511,26 @@ pomiaru, jak i analizę zależności przyczynowych.
 
 ## Ocena dopasowania modelu SEM
 
-| Wskaźnik | Wartość idealna | Wartość akceptowalna |
-|--------------------------|--------------------------|--------------------------|
-| Chi-kwadrat (CMIN) \* | p \> 0,05 (przy α = 0,05) | p \< 0,05 (przy α = 0,05) |
-| Standaryzowany chi-kwadrat (CMIN/df) \* | \< 3 | \< 5 |
-| GFI (Goodness of Fit Index) | \> 0,95 | \> 0,90 |
-| AGFI (Adjusted GFI) | \> 0,90 | \> 0,85 |
-| CFI (Comparative Fit Index) \* | \> 0,95 | \> 0,90 |
-| TLI (Tucker-Lewis Index, NNFI) | \> 0,90 | \> 0,85 |
-| NFI (Normed Fit Index) | \> 0,95 | \> 0,90 |
-| PGFI (Parsimonious GFI) | \> 0,50 | brak sztywnych progów |
-| PNFI (Parsimonious NFI) | \> 0,50 | brak sztywnych progów |
-| PCFI (Parsimonious CFI) | \> 0,50 | brak sztywnych progów |
-| SRMR (Standardized RMR) \* | \< 0,05 | \< 0,08 |
-| RMSEA (Root Mean Square Error of Approximation) \* | \< 0,05 \[90% CI\] | \< 0,10 \[90% CI\] |
+| Wskaźnik | Dobre dopasowanie | Akceptowalne dopasowanie |
+|---|---|---|
+| Chi-kwadrat (CMIN)\* | $p > 0{,}05$ | istotny wynik nie dyskwalifikuje modelu przy dużej próbie |
+| Normowany chi-kwadrat (CMIN/df)\* | $< 2$ | $< 3$ (liberalnie $< 5$) |
+| RMSEA\* | $< 0{,}05$ | $< 0{,}08$; górna granica 90% CI $< 0{,}08$ |
+| SRMR (Standardized RMR)\* | $< 0{,}05$ | $< 0{,}08$ |
+| CFI (Comparative Fit Index)\* | $> 0{,}95$ | $> 0{,}90$ |
+| TLI (Tucker–Lewis Index, NNFI) | $> 0{,}95$ | $> 0{,}90$ |
+| NFI (Normed Fit Index)$^\dagger$ | $> 0{,}95$ | $> 0{,}90$ |
+| GFI (Goodness of Fit Index)$^\dagger$ | $> 0{,}95$ | $> 0{,}90$ |
+| AGFI (Adjusted GFI)$^\dagger$ | $> 0{,}90$ | $> 0{,}85$ |
+| PGFI, PNFI, PCFI (wskaźniki oszczędności) | $> 0{,}50$ | brak sztywnych progów |
+| AIC, BIC | mniejsza wartość = lepszy model | tylko do porównań modeli dla tych samych danych |
+
+: Orientacyjne progi wskaźników dopasowania [@hu1999; @schermelleh2003]. {#tbl-sem-fit}
+
+\* wskaźniki zalecane do raportowania (minimalny zestaw).
+$^\dagger$ wskaźniki starszej generacji, wrażliwe na wielkość próby; obecnie traktowane pomocniczo.
+
+Progi należy traktować orientacyjnie, a nie jako sztywne reguły decyzyjne. Zależą one od liczby zmiennych, wielkości próby i złożoności modelu, a RMSEA bywa zawyżony w modelach o małej liczbie stopni swobody. Dlatego ocena dopasowania powinna opierać się na kilku wskaźnikach różnego typu (test $\chi^2$, wskaźniki przyrostowe CFI/TLI, wskaźniki błędu RMSEA/SRMR) oraz na analizie reszt i indeksów modyfikacyjnych.
 
 ::: {#exm-3}
 Zbiór `HolzingerSwineford1939` (pakietu `lavaan`) zawiera wyniki uczniów w
@@ -628,7 +634,7 @@ rozmiar próby, jak i złożoność modelu, dlatego wynik ten traktuje się racz
 jako punkt wyjścia niż rozstrzygające kryterium.
 
 Wskaźniki przyrostowe pokazują umiarkowanie słabe dopasowanie. Wartości CFI =
-0.89 i NNFI = 0.84 (znany również jako TFI) są wyraźnie poniżej rekomendowanego poziomu 0.90, a tym
+0.89 i NNFI = 0.84 (znany również jako TLI) są poniżej rekomendowanego poziomu 0.90 (CFI nieznacznie, NNFI wyraźnie), a tym
 bardziej 0.95, które zwykle przyjmuje się jako granicę bardzo dobrego
 dopasowania. To sugeruje, że model w obecnej postaci nie wyjaśnia wystarczająco
 dobrze struktury zależności obserwowanych w danych i potencjalnie wymaga
@@ -816,8 +822,8 @@ formatywny)[^sem-4], bo determinuje to dalszą metodologię.
 2.  Generowanie puli pozycji i weryfikacja treści
 
 Budujemy szeroką pulę itemów o zróżnicowanej trudności/poziomie (w testach
-osiągnięć) lub „natężeniu” treści (w skalach postaw). Zapewniać jednoznaczność
-językową, unikać sformułowań *double-barreled* („Czy jest Pan zadowolony z
+osiągnięć) lub „natężeniu” treści (w skalach postaw). Należy zapewnić jednoznaczność
+językową oraz unikać sformułowań *double-barreled* („Czy jest Pan zadowolony z
 obsługi i ceny usługi?” - pytanie jest jednocześnie o obsługę i cenę) i
 niepotrzebnych zaprzeczeń („Nie zgadzam się z tym, że nie powinno się zabraniać
 palenia w restauracjach”).
@@ -830,7 +836,7 @@ gdzie $s_i$ oznacza ocenę $i$-tego eksperta, $N$ liczbę ekspertów, a $s_{\min
 
 3.  Adaptacja językowo-kulturowa
 
-Przy przenoszeniu narzędzia między językami stosować *forward translation* (2
+Przy przenoszeniu narzędzia między językami stosuje się *forward translation* (2
 niezależne tłumaczenia), *back-translation*, konsensus zespołu i *decentering*
 (ew. korekta źródła). Wykonuje się *cognitive interviews* (parafrazy -
 powtarzanie pytań własnymi słowami, *think-aloud* - respondent mówi na głos,
@@ -844,7 +850,7 @@ W badaniu pilotażowym szacuje się własności pozycji. W klasycznej teorii tes
 kluczowe są:
 
 -   korelacja pozycja–wynik całkowity (skorygowana o daną pozycję); wartości
-    $\ge 0.30$ wskazuje satysfakcjonującą dyskryminację;
+    $\ge 0.30$ wskazują satysfakcjonującą dyskryminację;
 -   trudność pozycji[^trud] (w testach osiągnięć) jako średni wynik lub odsetek
     poprawnych odpowiedzi $p\in[0,1]$; pożądany rozkład trudności dla zakresu
     zdolności badanych;
@@ -856,40 +862,42 @@ kluczowe są:
 
 Na oddzielnej próbie wykonuje się eksploracyjną analizę czynnikową (EFA).
 Ustala się liczbę czynników stosując *parallel analysis* i kryterium MAP
-Velicera. Następnie stosuje się estymatjcę modelu za pomocą PAF lub ML, z
-rotacją ortogonalną (np. *varimax*) lub ukośną (np. *oblimin*), zależnie od
-oczekiwanej korelacji czynników. Wartości ładunków $|\lambda| \ge 0.40$ zwykle
+Velicera (szczegóły w rozdziale o analizie czynnikowej). Następnie estymuje się model metodą PAF lub ML, z
+rotacją ortogonalną (np. *varimax*) lub skośną (np. *oblimin*), zależnie od
+oczekiwanej korelacji czynników. W skalach psychologicznych czynniki są zwykle skorelowane, dlatego rotacja skośna jest najczęściej bezpieczniejszym wyborem. Wartości ładunków $|\lambda| \ge 0.40$ zwykle
 uznaje się za użyteczne; diagnozuje się ewentualne ładunki krzyżowe i jeśli
-takie wystąpią starami się je eliminować.
+takie wystąpią, dąży się do ich eliminacji (przeformułowanie lub usunięcie pozycji).
 
-6.  Konfirmacja analiza czynniowa (CFA) i model pomiarowy
+6.  Konfirmacyjna analiza czynnikowa (CFA) i model pomiarowy
 
 Ustalamy model $$
 \mathbf{x} \;=\; \Lambda \mathbf{f} \;+\; \boldsymbol{\epsilon},
 \qquad \mathrm{Cov}(\mathbf{f})=\Phi,\quad \mathrm{Cov}(\boldsymbol{\epsilon})=\Psi,
 $$ co implikuje macierz kowariancji $$
 \Sigma(\theta) \;=\; \Lambda \,\Phi\, \Lambda^\top \;+\; \Psi.
-$$ Estymujemy parametry metodą ML lub odporną (np. MLR), dla danych
-porządkowych – DWLS. Ocena globalna dopasowania opiera się na:
+$$ CFA wykonuje się na innej próbie niż EFA (np. losowo podzielona próba), aby nie potwierdzać struktury na tych samych danych, na których ją znaleziono. Estymujemy parametry metodą ML lub odporną (np. MLR), a dla danych
+porządkowych (np. skale Likerta z małą liczbą kategorii) metodą WLSMV (DWLS z poprawkami). Ocena globalna dopasowania opiera się na (progi w @tbl-sem-fit):
 
--   statystyce $\chi^2$ rozbieżności;
--   RMSEA z 90% PU;
+-   statystyce $\chi^2$ (teście dokładnego dopasowania);
+-   RMSEA z 90% przedziałem ufności;
 -   CFI i TLI (przyrostowe w stosunku do modelu niezależnego):
-    -   $\mathrm{CFI} = 1 - \frac{\max(\chi^2_{\text{model}}-df_{\text{model}},\,0)}{\max(\chi^2_{\text{baseline}}-df_{\text{baseline}},\,0)},$
+    -   $\mathrm{CFI} = 1 - \frac{\max(\chi^2_{\text{model}}-df_{\text{model}},\,0)}{\max(\chi^2_{\text{baseline}}-df_{\text{baseline}},\,\chi^2_{\text{model}}-df_{\text{model}},\,0)},$
     -   $\mathrm{TLI} = \frac{\chi^2_{\text{baseline}}/df_{\text{baseline}} - \chi^2_{\text{model}}/df_{\text{model}}}{\chi^2_{\text{baseline}}/df_{\text{baseline}} - 1};$
--   SRMR jako średni moduł reszt standaryzowanych.
+-   SRMR, czyli pierwiastku ze średniego kwadratu standaryzowanych reszt korelacyjnych.
+
+Poza dopasowaniem globalnym sprawdza się dopasowanie lokalne: standaryzowane ładunki (zwykle $\ge 0{,}50$), reszty standaryzowane oraz indeksy modyfikacyjne. Modyfikacje modelu (np. dopuszczenie korelacji błędów) wprowadza się tylko wtedy, gdy mają uzasadnienie merytoryczne.
 
 7.  Rzetelność skali
 
-W klasycznej teorii testów przyjmuje się, że wynik obserwowany $X$ składa się z dwóch składników: wyniku prawdziwego $T$ oraz błędu pomiaru $E$, czyli $X = T + E$. Wynik prawdziwy należy rozumieć jako stabilny, „rzeczywisty” poziom mierzonej cechy u osoby, natomiast błąd pomiaru obejmuje wszystkie losowe czynniki, które powodują, że pomiar w danym momencie nie jest idealnie powtarzalny (np. przypadkowe wahania uwagi, niejednoznaczność itemów, chwilowe warunki badania). W tym ujęciu rzetelność skali $\rho_{XX’}$ opisuje, na ile zmienność wyników obserwowanych w populacji wynika ze zmienności wyniku prawdziwego, a na ile jest tylko „szumem” pomiarowym.
+W klasycznej teorii testów przyjmuje się, że wynik obserwowany $X$ składa się z dwóch składników: wyniku prawdziwego $T$ oraz błędu pomiaru $E$, czyli $X = T + E$. Wynik prawdziwy należy rozumieć jako stabilny, „rzeczywisty” poziom mierzonej cechy u osoby, natomiast błąd pomiaru obejmuje wszystkie losowe czynniki, które powodują, że pomiar w danym momencie nie jest idealnie powtarzalny (np. przypadkowe wahania uwagi, niejednoznaczność itemów, chwilowe warunki badania). W tym ujęciu rzetelność skali $\rho_{XX'}$ opisuje, na ile zmienność wyników obserwowanych w populacji wynika ze zmienności wyniku prawdziwego, a na ile jest tylko „szumem” pomiarowym.
 
 Wzór
 $$
-\rho_{XX’} \;=\; \frac{\sigma_{T}^2}{\sigma_{X}^2}
+\rho_{XX'} \;=\; \frac{\sigma_{T}^2}{\sigma_{X}^2}
 $$
 mówi, że rzetelność jest ilorazem wariancji wyniku prawdziwego $\sigma_T^2$ do całkowitej wariancji wyniku obserwowanego $\sigma_X^2$. Jeżeli większość wariancji obserwowanej pochodzi z różnic w $T$, rzetelność jest wysoka, co oznacza, że skala stabilnie różnicuje osoby ze względu na mierzoną cechę. Jeżeli natomiast duża część wariancji obserwowanej pochodzi z błędu, rzetelność spada, a wyniki są mniej powtarzalne i mniej precyzyjne.
 
-Z tego wynika też intuicyjna interpretacja wartości liczbowych: $\rho_{XX’}=1$ oznaczałoby pomiar idealny (brak błędu), $\rho_{XX’}=0$ oznaczałoby, że obserwowane różnice są czystym błędem (brak informacji o prawdziwych różnicach). W praktyce wartość rzetelności interpretuje się jako „odsetek” wariancji obserwowanej, który jest sygnałem, a nie szumem. Przykładowo $\rho_{XX’}=0{,}80$ sugeruje, że około 80% wariancji wyników wynika z różnic prawdziwych, a około 20% stanowi wariancja błędu.
+Z tego wynika też intuicyjna interpretacja wartości liczbowych: $\rho_{XX'}=1$ oznaczałoby pomiar idealny (brak błędu), $\rho_{XX'}=0$ oznaczałoby, że obserwowane różnice są czystym błędem (brak informacji o prawdziwych różnicach). W praktyce wartość rzetelności interpretuje się jako „odsetek” wariancji obserwowanej, który jest sygnałem, a nie szumem. Przykładowo $\rho_{XX'}=0{,}80$ sugeruje, że około 80% wariancji wyników wynika z różnic prawdziwych, a około 20% stanowi wariancja błędu.
 
 Warto dodać, że $\sigma_T^2$ nie jest bezpośrednio obserwowalna, więc w praktyce rzetelność szacuje się przy pomocy procedur pośrednich, takich jak zgodność wewnętrzna (np. alfa Cronbacha, omega), stabilność czasowa (test–retest) lub rzetelność połówkowa. Wszystkie te metody próbują oszacować, jaka część wariancji $X$ jest powtarzalna i związana z $T$, a jaka wynika z losowych fluktuacji.
 
@@ -907,21 +915,23 @@ $$
 $$
     \omega \;=\; \frac{\left(\sum_{i=1}^{k} \lambda_i\right)^2}{\left(\sum_{i=1}^{k} \lambda_i\right)^2 + \sum_{i=1}^{k}\psi_{ii}},
     $$ 
-    gdzie $\lambda_i$ to ładunki czynnika ogólnego, a $\psi_{ii}$ wariancje
-    unikalne. Dla rozwiązań hierarchicznych używamy $\omega_h$ (udział czynnika
+    gdzie $\lambda_i$ to standaryzowane ładunki (przy wariancji czynnika równej 1), a $\psi_{ii}$ wariancje
+    unikalne. W przeciwieństwie do $\alpha$ omega nie zakłada równych ładunków (tau-równoważności), dlatego jest zalecana w modelach CFA. Dla rozwiązań hierarchicznych używamy $\omega_h$ (udział czynnika
     ogólnego).
+
+Stabilność czasową ocenia się metodą test–retest: ten sam test wykonuje się dwukrotnie w odstępie czasu, a zgodność wyników mierzy się korelacją lub współczynnikiem ICC (*intraclass correlation coefficient*).
 
 8.  Trafność
 
 W analizie CFA/SEM ocenia się nie tylko dopasowanie całego modelu, ale także jakość pomiaru poszczególnych konstruktów latentnych, w szczególności trafność zbieżną i rozbieżną. Trafność zbieżna oznacza, że wskaźniki przypisane do jednego czynnika rzeczywiście „zbiegają się” i mierzą ten sam konstrukt (czyli mają wysokie ładunki i relatywnie małe błędy). Trafność rozbieżna oznacza natomiast, że różne czynniki są od siebie empirycznie odróżnialne (czyli korelacje między konstruktami nie są tak wysokie, aby sugerować, że mierzą to samo). W tym celu wykorzystuje się zestaw indeksów opartych na ładunkach czynnikowych i wariancjach błędu.
 
-Podstawą obliczeń są ładunki czynnikowe $\lambda_i$ (czyli siła związku wskaźnika i z czynnikiem) oraz wariancje błędu $\theta_i$ (czyli wariancje reszt/unikalności wskaźników, będące częścią niewyjaśnioną przez czynnik). Zwykle zakłada się, że korzysta się z ładunków wystandaryzowanych, bo wtedy interpretacja jest bezpośrednia: $\lambda_i^2$ można traktować jako część wariancji wskaźnika wyjaśnianą przez czynnik, a $\theta_i$ jako część „błędu” lub wariancji specyficznej.
+Podstawą obliczeń są ładunki czynnikowe $\lambda_i$ (czyli siła związku wskaźnika $i$ z czynnikiem) oraz wariancje błędu $\theta_i$ (tożsame z $\psi_{ii}$ z modelu CFA, czyli wariancje reszt/unikalności wskaźników, będące częścią niewyjaśnioną przez czynnik). Zwykle zakłada się, że korzysta się z ładunków wystandaryzowanych, bo wtedy interpretacja jest bezpośrednia: $\lambda_i^2$ można traktować jako część wariancji wskaźnika wyjaśnianą przez czynnik, a $\theta_i$ jako część „błędu” lub wariancji specyficznej.
 
 Pierwszym indeksem jest *composite reliability* (CR), które opisuje spójność pomiaru czynnika podobnie jak rzetelność, ale w logice CFA (uwzględnia nierówne ładunki). Definiuje się je jako
 $$
 \mathrm{CR} \;=\; \frac{\left(\sum_{i=1}^{k} \lambda_i\right)^2}{\left(\sum_{i=1}^{k} \lambda_i\right)^2 + \sum_{i=1}^{k} \theta_i},
 $$
-gdzie $k$ oznacza liczbę wskaźników czynnika, $\lambda_i$ są ładunkami, a $\theta_i$ wariancjami błędu. W liczniku znajduje się „siła sygnału” (łączny wkład wskaźników w pomiar czynnika), a w mianowniku sygnał jest zestawiony z sumarycznym błędem pomiaru. Im większe ładunki i mniejsze $\theta_i$, tym wyższe CR. Wartości rzędu $\ge 0{,}70$ zwykle interpretuje się jako satysfakcjonującą spójność pomiaru; wartości dużo niższe sugerują, że wskaźniki są słabo związane z czynnikiem lub mają duże błędy.
+gdzie $k$ oznacza liczbę wskaźników czynnika, $\lambda_i$ są ładunkami, a $\theta_i$ wariancjami błędu. W liczniku znajduje się „siła sygnału” (łączny wkład wskaźników w pomiar czynnika), a w mianowniku sygnał jest zestawiony z sumarycznym błędem pomiaru. Im większe ładunki i mniejsze $\theta_i$, tym wyższe CR. Wzór jest identyczny jak dla omegi McDonalda, więc w modelu jednoczynnikowym CR i $\omega$ są tą samą miarą. Wartości rzędu $\ge 0{,}70$ zwykle interpretuje się jako satysfakcjonującą spójność pomiaru; wartości dużo niższe sugerują, że wskaźniki są słabo związane z czynnikiem lub mają duże błędy.
 
 Drugim indeksem jest *average variance extracted* (AVE), który mierzy, ile średnio wariancji wskaźników jest „wyciągane” przez czynnik, czyli jak duża część wariancji wskaźników jest wyjaśniana przez konstrukt latentny. AVE definiuje się jako
 $$
@@ -935,24 +945,28 @@ $$
 $$
 gdzie $\phi_{A,B}$ oznacza korelację między czynnikami $A$ i $B$. Intuicja jest taka, że $\sqrt{\mathrm{AVE}_A}$ można czytać jako miarę „typowej” siły związku czynnika z własnymi wskaźnikami, natomiast $|\phi_{A,B}|$ opisuje, jak mocno czynnik $A$ jest powiązany z innym czynnikiem. Jeżeli korelacja między dwoma czynnikami przekracza $\sqrt{\mathrm{AVE}}$, to znaczy, że czynnik jest bardziej podobny do innego konstruktu niż do własnych wskaźników, co osłabia argument o rozróżnialności konstruktów.
 
-Alternatywną i często bardziej czułą miarą trafności rozbieżnej jest HTMT (*heterotrait–monotrait ratio*). Idea polega na porównaniu przeciętnej korelacji między wskaźnikami różnych konstruktów (*heterotrait*) z przeciętną korelacją wskaźników w obrębie tego samego konstruktu (*monotrait*). W uproszczonej postaci można to zapisać jako
+Alternatywną i często bardziej czułą miarą trafności rozbieżnej jest HTMT (*heterotrait–monotrait ratio*). Idea polega na porównaniu przeciętnej korelacji między wskaźnikami różnych konstruktów (*heterotrait*) z przeciętną korelacją wskaźników w obrębie tego samego konstruktu (*monotrait*). Formalnie
 $$
-\mathrm{HTMT} \;=\; \frac{\text{średnia korelacja między wskaźnikami z różnych konstruktów}}{\text{średnia korelacja między wskaźnikami w obrębie tych konstruktów}}.
+\mathrm{HTMT}_{AB} \;=\; \frac{\bar r_{AB}}{\sqrt{\bar r_{AA}\,\bar r_{BB}}},
 $$
+gdzie $\bar r_{AB}$ to średnia korelacja między wskaźnikami konstruktu $A$ a wskaźnikami konstruktu $B$, a $\bar r_{AA}$ i $\bar r_{BB}$ to średnie korelacje między różnymi wskaźnikami w obrębie każdego z konstruktów (mianownik jest ich średnią geometryczną).
 Jeżeli konstrukty $A$ i $B$ są rozróżnialne, to korelacje „pomiędzy” konstruktami powinny być istotnie mniejsze niż korelacje „wewnątrz” konstruktów, więc HTMT powinno być wyraźnie poniżej 1. W praktyce wartości mniejsze niż około $0{,}85$ (kryterium bardziej restrykcyjne) lub $0{,}90$ (kryterium bardziej liberalne) interpretuje się jako przesłankę dobrej rozróżnialności, natomiast HTMT bliskie 1 sugeruje, że dwa konstrukty empirycznie nakładają się na siebie.
 
-9.  Skalowanie, punktacja i normy
+9.  Równoważność pomiaru
+
+Jeśli wyniki mają być porównywane między grupami (płeć, wiek, kraj, wersja językowa), sprawdza się równoważność pomiaru (*measurement invariance*) za pomocą wielogrupowej CFA. Kolejno testuje się równoważność konfiguracyjną, metryczną, skalową i ścisłą (szczegóły w @exm-4). Bez równoważności skalowej porównywanie średnich między grupami nie jest uprawnione.
+
+10. Skalowanie, punktacja i normy
 
 Decydujemy o sposobie punktowania: suma/średnia pozycji (po ewentualnym
-odwróceniu kodowania) czy punktacja czynnikowa (regresyjna/
-Bartlett’a[^sem-5]). Ustalamy również normy na podstawie np. siatki stenowej
-(niski, przeciętny i wysoki poziom skali).
+odwróceniu kodowania) czy punktacja czynnikowa (regresyjna lub
+Bartletta[^sem-5]). Ustalamy również normy, np. na skali stenowej (średnia 5,5, odchylenie standardowe 2, wartości 1–10): steny 1–3 oznaczają wynik niski, 4–7 przeciętny, a 8–10 wysoki. Normy grupowe (np. osobno dla płci) mają sens tylko wtedy, gdy wykazano co najmniej równoważność skalową.
 
 ::: {#exm-4}
 Dla ilustracji adaptacji narzędzia pomiarowego, wykorzystamy oszacowaną już
 strukturę czynnikową z @exm-1. Mieliśmy tam 13 pozycji opisujących trzy
 strategie: zapamiętywania, opracowywania i kontroli dla osób z Wielkiej
-Brytanii. Załóżmy, że tą samą strukturę chcemy przenieść na rynek Hiszpański. W
+Brytanii. Załóżmy, że tę samą strukturę chcemy przenieść na grunt hiszpański. W
 tym celu sprawdzimy dopasowanie modelu konfirmacyjnego na danych hiszpańskich.
 
 ```{r}
@@ -980,10 +994,7 @@ compare_performance(fit_cfa, fit_cfa_spa, metrics = c("p_Chi2", "GFI", "AGFI", "
     decimals = 3)
 ```
 
-Ocena jakości dopasowania modelu pokazuje, że przyjęta struktura dla Wielkiej
-Brytanii sprawdza się również dla Hiszpanii. To dopiero pierwszy (oczywiście
-pominąwszy wszystkie wcześniejsze kroki jak tłumaczenie, czy analiza
-eksploracyjna) krok do adaptacji narzędzia do nowych warunków.
+Dopasowanie modelu na danych hiszpańskich jest bardzo zbliżone do dopasowania na danych brytyjskich (CFI 0.884 wobec 0.885, RMSEA 0.079 wobec 0.081, SRMR 0.059 wobec 0.057). Struktura przenosi się więc na nową populację bez wyraźnej utraty jakości. Trzeba jednak uczciwie zaznaczyć, że w obu krajach dopasowanie jest tylko umiarkowane: SRMR mieści się w granicach akceptowalności, RMSEA jest na granicy 0,08, a CFI i TLI (NNFI) są poniżej progu 0,90 (@tbl-sem-fit). W rzeczywistej adaptacji byłby to sygnał do przejrzenia reszt i indeksów modyfikacyjnych. Jest to dopiero pierwszy krok adaptacji narzędzia do nowych warunków (pomijając wcześniejsze etapy, takie jak tłumaczenie czy analiza eksploracyjna).
 
 Teraz ocenimy rzetelność skali.
 
@@ -1001,15 +1012,14 @@ psychometrycznych uznaje się za wystarczające dla narzędzi we wczesnym etapie
 walidacji. Wskazuje to, że pozycje w każdej ze skal mierzą spójny konstrukt.
 
 Wartości korelacji między pozycjami (*mean inter-item correlation*) mieszczą
-się w zakresie 0.37–0.42, co uznaje się za optymalne (wartości zbyt niskie
-<0.20 sugerują brak spójności, natomiast zbyt wysokie >0.70 nadmiarowość).
+się w zakresie 0.37–0.42, czyli w przedziale 0.15–0.50 zalecanym dla skal mierzących
+szerszy konstrukt (wartości niższe sugerują brak spójności, natomiast wyraźnie wyższe nadmiarowość pozycji).
 Oznacza to, że pozycje są ze sobą skorelowane w stopniu umiarkowanym,
 zachowując jednocześnie różnorodność treściową.
 
 **Analiza jakości pozycji**
 
-Wszystkie pozycje mają trudność (*item difficulty*) w przedziale 0.50–0.79, co
-oznacza, że średnie odpowiedzi respondentów oscylują wokół środka skali, bez
+Wszystkie pozycje mają trudność (*item difficulty*, tu: średnia odpowiedź podzielona przez maksimum skali) w przedziale 0.50–0.79. Średnie odpowiedzi (2.01–3.17 na skali 1–4) leżą więc od środka do górnej części skali, a skośności są niewielkie (od −0.78 do 0.62), bez wyraźnych
 efektów podłogowych czy sufitowych. Pozycje mają także umiarkowane lub wysokie
 wartości dyskryminacji (*item discrimination* w przedziale 0.43–0.57),
 wskazujące, że dobrze różnicują osoby z wyższymi i niższymi wynikami ogólnymi.
@@ -1022,22 +1032,21 @@ Korelacje pomiędzy skalami są wszystkie istotne statystycznie, ale mają
 zróżnicowaną siłę. Najsilniejszy związek występuje pomiędzy Kontrolą a
 Opracowaniem (r = 0.521, p < .001). Można to interpretować tak, że osoby,
 które dbają o planowanie i monitorowanie swojego uczenia się, częściej stosują
-także strategie głębszego opracowywania materiału. Skala Zapamiętywanie
-koreluje umiarkowanie z Opracowaniem (r = 0.376, p < .001), co jest zgodne z
-intuicją: aby skutecznie zapamiętać, często trzeba wcześniej przetworzyć
-materiał. Najsłabszy, choć istotny związek obserwujemy między Kontrolą a
-Zapamiętywaniem (r = 0.222, p < .001), co sugeruje, że te dwie strategie są
-bardziej odrębne, a ich powiązanie jest ograniczone.
+także strategie głębszego opracowywania materiału. Kontrola koreluje umiarkowanie
+z Zapamiętywaniem (r = 0.376, p < .001): monitorowanie własnej nauki obejmuje też
+sprawdzanie, czy materiał został opanowany. Najsłabszy, choć istotny związek obserwujemy między Opracowaniem a
+Zapamiętywaniem (r = 0.222, p < .001). Jest to zgodne z rozróżnieniem strategii
+„powierzchownych” (pamięciowe powtarzanie) i „głębokich” (łączenie nowej wiedzy z posiadaną), które w dużej mierze stosowane są niezależnie. (W tabeli wyjściowej komponent 1 to Kontrola, 2 to Opracowanie, a 3 to Zapamiętywanie, zgodnie z kolejnością alfabetyczną nazw skal.)
 
 **Podsumowanie**
 
 Otrzymane wyniki sugerują, że narzędzie jest psychometrycznie poprawne: ma
 akceptowalną spójność wewnętrzną, zrównoważony poziom trudności pozycji, dobre
 wskaźniki dyskryminacji oraz pozwala rozróżniać trzy powiązane, ale odrębne
-strategie uczenia się. Komponent 2 wydaje się pełnić rolę centralną, ponieważ
-jest najwyraźniej powiązany zarówno z komponentem 1, jak i 3. To może sugerować
-jego bardziej ogólny charakter lub funkcję „pomostu” między dwoma innymi
-wymiarami.
+strategie uczenia się. Kontrola wydaje się pełnić rolę centralną, ponieważ
+jest najwyraźniej powiązana zarówno z Opracowaniem, jak i z Zapamiętywaniem. To może sugerować
+jej bardziej ogólny (metapoznawczy) charakter lub funkcję „pomostu” między dwoma pozostałymi
+wymiarami. Ten sam obraz daje macierz HTMT poniżej.
 
 Po wykonaniu analizy CFA i ocenie rzetelności kolejnym etapem adaptacji
 narzędzia jest przeprowadzenie rozszerzonych analiz stabilności w czasie, takich jak
@@ -1059,7 +1068,7 @@ trafności konwergencyjnej (AVE) oraz trafności dyskryminacyjnej (HTMT).
 
 -   Współczynniki *Composite Reliability* (CR) mieszczą się w przedziale od
     0.72 do 0.75. Są to wartości powyżej progu 0.70, co sugeruje akceptowalną
-    trafność wewnętrzną każdej ze skal. Oznacza to, że wskaźniki w ramach
+    rzetelność każdej ze skal. Oznacza to, że wskaźniki w ramach
     czynnika zapamiętywania, opracowywania i kontroli dostarczają relatywnie
     stabilnej informacji o zmiennej latentnej.
 -   Średnia wyjaśniona wariancja (AVE) dla wszystkich trzech czynników jest
@@ -1077,8 +1086,8 @@ trafności konwergencyjnej (AVE) oraz trafności dyskryminacyjnej (HTMT).
     przypadku:
     -   Zapamiętywanie–Opracowywanie = 0.288 – bardzo niski współczynnik, dobra
         rozróżnialność,
-    -   Zapamiętywanie–Kontrolne = 0.482 – umiarkowany, nadal bezpieczny,
-    -   Opracowywanie–Kontrolne = 0.680 – wyższy, ale poniżej progu 0.85, więc
+    -   Zapamiętywanie–Kontrola = 0.482 – umiarkowany, nadal bezpieczny,
+    -   Opracowywanie–Kontrola = 0.680 – wyższy, ale poniżej progu 0.85, więc
         rozróżnialność jest zachowana.
 
 Podsumowując, model charakteryzuje się akceptowalną rzetelnością i zadowalającą
@@ -1128,22 +1137,22 @@ fitMeasures(fit_scalar, c("cfi","rmsea","srmr"))
 fitMeasures(fit_strict, c("cfi","rmsea","srmr"))
 ```
 
-Powyższe wyniki uwidaczniają się dwie rzeczy: (1) testy różnicowe $\chi^2$ wskazują na „istotne” pogorszenie dopasowania po każdym zaostrzeniu ograniczeń, oraz (2) zmiany wskaźników przybliżonego dopasowania (CFI/RMSEA/SRMR) są małe. W praktyce, przy dużych próbach, testy $\chi^2$ są bardzo czułe i często „wychodzą istotne” nawet wtedy, gdy pogorszenie dopasowania jest znikome z punktu widzenia zastosowań. Dlatego w analizie równoważności pomiaru zwykle interpretuje się oba typy informacji, ale większą wagę przykłada się do zmian CFI, RMSEA i SRMR.
+Powyższe wyniki pokazują dwie rzeczy: (1) testy różnicowe $\chi^2$ wskazują na „istotne” pogorszenie dopasowania po każdym zaostrzeniu ograniczeń, oraz (2) zmiany wskaźników przybliżonego dopasowania (CFI/RMSEA/SRMR) są małe. W praktyce, przy dużych próbach, testy $\chi^2$ są bardzo czułe i często „wychodzą istotne” nawet wtedy, gdy pogorszenie dopasowania jest znikome z punktu widzenia zastosowań. Dlatego w analizie równoważności pomiaru zwykle interpretuje się oba typy informacji, ale większą wagę przykłada się do zmian CFI, RMSEA i SRMR. Najczęściej stosuje się kryteria zaproponowane przez @chen2007: kolejny poziom równoważności przyjmuje się, jeśli $\Delta\mathrm{CFI} \ge -0{,}01$ oraz $\Delta\mathrm{RMSEA} \le 0{,}015$, a $\Delta\mathrm{SRMR} \le 0{,}03$ dla równoważności metrycznej i $\le 0{,}01$ dla skalowej i ścisłej.
 
-Najpierw warto ocenić dopasowanie modelu bazowego (konfiguracyjnego), bo ono wyznacza „punkt startowy” całej procedury. U nas `fit_config` ma CFI = 0.886, RMSEA = 0.079, SRMR = 0.054. To oznacza dopasowanie umiarkowane: SRMR jest akceptowalne, natomiast CFI jest wyraźnie poniżej 0.90, a RMSEA jest na granicy wartości, które często uznaje się za „przeciętne” (około 0.08). Wniosek jest taki, że sama struktura pomiarowa w obu grupach działa podobnie (bo model się estymuje i ma umiarkowane dopasowanie), ale model nie opisuje danych idealnie już na poziomie bazowym. To nie przekreśla testu równoważności, ale każe ostrożnie formułować wnioski: równoważność można uznać za wspieraną, natomiast jakość samego modelu pomiarowego nadal może wymagać dopracowania.
+Najpierw warto ocenić dopasowanie modelu bazowego (konfiguracyjnego), bo ono wyznacza „punkt startowy” całej procedury. U nas `fit_config` ma CFI = 0.886, RMSEA = 0.079, SRMR = 0.054. To oznacza dopasowanie umiarkowane: SRMR jest akceptowalne, CFI jest poniżej 0.90, a RMSEA jest na granicy wartości akceptowalnych (0.08). Wniosek jest taki, że tę samą strukturę czynnikową da się przyjąć w obu grupach, ale model nie opisuje danych idealnie już na poziomie bazowym. To nie przekreśla testu równoważności, ale każe ostrożnie formułować wnioski: równoważność można uznać za wspieraną, natomiast jakość samego modelu pomiarowego nadal może wymagać dopracowania.
 
 Przejście z równoważności konfiguracyjnej do metrycznej (równe ładunki) daje: CFI 0.886 → 0.884 (spadek $\Delta CFI = −0.002$), RMSEA 0.079 → 0.076 ($\Delta RMSEA = −0.003$), SRMR 0.054 → 0.056 ($\Delta SRMR = 0.002$). To są zmiany bardzo małe, czyli ładunki czynnikowe można traktować jako zbliżone w obu grupach, a więc jednostka miary czynnika jest porównywalna. Istotny test $\chi^2$ różnic ($p \ll 0.001$) prawdopodobnie wynika tu głównie z czułości testu, bo wskaźniki przybliżonego dopasowania prawie się nie zmieniają.
 
-Przejście z metrycznej do skalowej (równe ładunki i przecięcia) daje: CFI 0.884 → 0.875 ($\Delta CFI = −0.009$), RMSEA 0.076 → 0.076 ($\Delta RMSEA \approx 0.000$), SRMR 0.056 → 0.058 ($\Delta SRMR = 0.002$). To jest najbardziej „kosztowny” krok, co jest typowe, bo przecięcia często różnią się między grupami. Jednocześnie spadek CFI o 0.009 nadal jest niewielki i zwykle mieści się w praktycznych kryteriach akceptacji. W efekcie można powiedzieć, że równoważność skalowa jest w przybliżeniu spełniona, czyli porównywanie średnich latentnych między płciami ma metodologiczne uzasadnienie (z zastrzeżeniem, że model bazowy nie jest jakoś świetnie dopasowany).
+Przejście z metrycznej do skalowej (równe ładunki i przecięcia) daje: CFI 0.884 → 0.875 ($\Delta CFI = −0.009$), RMSEA 0.076 → 0.076 ($\Delta RMSEA \approx 0.000$), SRMR 0.056 → 0.058 ($\Delta SRMR = 0.002$). To jest najbardziej „kosztowny” krok, co jest typowe, bo przecięcia często różnią się między grupami. Jednocześnie spadek CFI o 0.009 mieści się (choć blisko granicy) w kryterium $\Delta\mathrm{CFI} \ge -0{,}01$, a zmiany RMSEA i SRMR są znacznie poniżej progów. W efekcie można powiedzieć, że równoważność skalowa jest w przybliżeniu spełniona, czyli porównywanie średnich latentnych między płciami ma metodologiczne uzasadnienie (z zastrzeżeniem, że model bazowy jest dopasowany tylko umiarkowanie).
 
 Przejście do równoważności ścisłej (dodatkowo równe reszty) daje: CFI 0.875 → 0.873 ($\Delta CFI = −0.002$), RMSEA 0.076 → 0.074 ($\Delta RMSEA = −0.002$), SRMR 0.058 → 0.059 ($\Delta SRMR = 0.001$). Zmiany są minimalne, więc także ścisłość wygląda na akceptowalną w sensie praktycznym. Oznacza to, że precyzja pomiaru wskaźników (wariancje reszt) jest podobna w obu grupach, co wzmacnia argument o porównywalności narzędzia.
 
 AIC i BIC rosną wraz z narzucaniem ograniczeń, co jest normalne, bo modele stają się bardziej restrykcyjne; w testach równoważności i tak kluczowe są zmiany dopasowania oraz interpretacja merytoryczna, a nie wybór „najlepszego” modelu według AIC/BIC. Wynik anova mówi tu przede wszystkim, że każde dodatkowe ograniczenie ma wykrywalny koszt w $\chi^2$, ale wskaźniki przybliżonego dopasowania sugerują, że koszt jest mały.
 
-Podsumowując, mamy przesłanki do przyjęcia równoważności metrycznej, a skalową i ścisłą możesz uznać za spełnione w sensie przybliżonym (praktycznym). Jednocześnie warto zaznaczyć w raporcie, że dopasowanie modelu konfiguracyjnego jest umiarkowane (CFI < 0.90), więc wnioski o równoważności są tak dobre, jak dobry jest sam model pomiarowy. Jeżeli chcesz wzmocnić część pomiarową, sensownie jest przejrzeć reszty i wskaźniki modyfikacji osobno w grupach, a w razie potrzeby zastosować równoważność częściową, czyli zwolnić pojedyncze intercepty lub ładunki, które najbardziej „psują” krok skalowy, zamiast odrzucać porównywalność całego narzędzia.
+Podsumowując, mamy przesłanki do przyjęcia równoważności metrycznej, a skalową i ścisłą można uznać za spełnione w sensie przybliżonym (praktycznym). Jednocześnie warto zaznaczyć w raporcie, że dopasowanie modelu konfiguracyjnego jest umiarkowane (CFI < 0.90), więc wnioski o równoważności są tak dobre, jak dobry jest sam model pomiarowy. Aby wzmocnić część pomiarową, warto przejrzeć reszty i wskaźniki modyfikacji osobno w grupach, a w razie potrzeby zastosować równoważność częściową, czyli zwolnić pojedyncze intercepty lub ładunki, które najbardziej „psują” krok skalowy, zamiast odrzucać porównywalność całego narzędzia.
 
-Na koniec utworzymy skale, które można łatwo intepretować przez osoby, które
-nie znają narzędzia i jego konstrukcji dobrze.
+Na koniec utworzymy normy, które pozwolą łatwo interpretować wyniki osobom
+niezaznajomionym z konstrukcją narzędzia. Wyniki przeliczamy na skalę stenową i percentyle, zarówno dla całej próby, jak i osobno dla płci (normy grupowe są uprawnione, bo wykazaliśmy przybliżoną równoważność skalową).
 
 ```{r}
 # --- KLUCZE SKAL (dokładnie jak w modelu) ---
@@ -1175,7 +1184,7 @@ scores_latent <- cbind(
 
 ```{r}
 to_sten <- function(z){
-  # transformacja przybliżona; wyniki przycięte do 1..10
+  # sten = 2z + 5.5, zaokrąglony i przycięty do zakresu 1..10
   s <- round(2*z + 5.5)
   pmin(10, pmax(1, s))
 }

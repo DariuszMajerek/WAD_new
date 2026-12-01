@@ -2,17 +2,20 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="pl" xml:lang="pl"><head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.37">
+<meta name="generator" content="quarto-1.10.19">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 <title>Analiza czynnikowa – Wielowymiarowa analiza danych</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
 */
-code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -92,14 +95,14 @@ div.csl-indent {
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-d0ae9245876894da5ac7e18953ecc5cc.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-b626d73c4c936ccc3cb08be7d45d1df6.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-86779a32853f5e778d9d5dc660ec6189.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-312cec54e7a238c86a02554e82c47513.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-86779a32853f5e778d9d5dc660ec6189.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-6ac5a90e22f5b891e9b4dad798d642a5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-dec87ad703482d0f7288a9664086c51e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-6ac5a90e22f5b891e9b4dad798d642a5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><script id="quarto-search-options" type="application/json">{
@@ -128,7 +131,7 @@ div.csl-indent {
     "search-submit-button-title": "Zatwierdź",
     "search-label": "Szukaj"
   }
-}</script><script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script><script type="text/javascript">
+}</script><script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script><script type="text/javascript">
 const typesetMath = (el) => {
   if (window.MathJax) {
     // MathJax Typeset
@@ -340,7 +343,7 @@ window.Quarto = {
       <a href="./">Wielowymiarowa analiza danych</a> 
         <div class="sidebar-tools-main tools-wide">
     <a href="https://github.com/DariuszMajerek/WAD_new" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
-    <a href="https://twitter.com/intent/tweet?url=%7Curl%7C" title="Twitter" class="quarto-navigation-tool px-1" aria-label="Twitter"><i class="bi bi-twitter"></i></a>
+    <a href="https://twitter.com/intent/tweet?url=|url|" title="Twitter" class="quarto-navigation-tool px-1" aria-label="Twitter"><i class="bi bi-twitter"></i></a>
   <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Przełącz tryb ciemny"><i class="bi"></i></a>
   <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Przełącz tryb czytnika">
   <div class="quarto-reader-toggle-btn">
@@ -443,21 +446,11 @@ window.Quarto = {
   </ul>
 </li>
   <li>
-<a href="#oceny-dopasowania-modelu-i-kryteria-doboru-liczby-czynnik%C3%B3w" id="toc-oceny-dopasowania-modelu-i-kryteria-doboru-liczby-czynników" class="nav-link" data-scroll-target="#oceny-dopasowania-modelu-i-kryteria-doboru-liczby-czynnik%C3%B3w">Oceny dopasowania modelu i kryteria doboru liczby czynników</a>
+<a href="#dob%C3%B3r-liczby-czynnik%C3%B3w-i-ocena-dopasowania-modelu" id="toc-dobór-liczby-czynników-i-ocena-dopasowania-modelu" class="nav-link" data-scroll-target="#dob%C3%B3r-liczby-czynnik%C3%B3w-i-ocena-dopasowania-modelu">Dobór liczby czynników i ocena dopasowania modelu</a>
   <ul class="collapse">
-<li><a href="#proporcja-wyja%C5%9Bnionej-wariancji-przez-czynniki" id="toc-proporcja-wyjaśnionej-wariancji-przez-czynniki" class="nav-link" data-scroll-target="#proporcja-wyja%C5%9Bnionej-wariancji-przez-czynniki">Proporcja wyjaśnionej wariancji przez czynniki</a></li>
-  <li><a href="#test-chi-kwadrat" id="toc-test-chi-kwadrat" class="nav-link" data-scroll-target="#test-chi-kwadrat">Test chi-kwadrat</a></li>
-  <li><a href="#wska%C5%BAnik-rmsea" id="toc-wskaźnik-rmsea" class="nav-link" data-scroll-target="#wska%C5%BAnik-rmsea">Wskaźnik RMSEA</a></li>
-  <li><a href="#analiza-reszt" id="toc-analiza-reszt" class="nav-link" data-scroll-target="#analiza-reszt">Analiza reszt</a></li>
-  <li><a href="#kryteria-informacyjne" id="toc-kryteria-informacyjne" class="nav-link" data-scroll-target="#kryteria-informacyjne">Kryteria informacyjne</a></li>
-  <li><a href="#inne-wska%C5%BAniki-dopasowania" id="toc-inne-wskaźniki-dopasowania" class="nav-link" data-scroll-target="#inne-wska%C5%BAniki-dopasowania">Inne wskaźniki dopasowania</a></li>
-  <li><a href="#kryterium-wykresu-osypiska-scree-plot-cattell1966" id="toc-kryterium-wykresu-osypiska-scree-plot-cattell1966" class="nav-link" data-scroll-target="#kryterium-wykresu-osypiska-scree-plot-cattell1966">Kryterium wykresu osypiska (Scree plot, <span class="citation" data-cites="cattell1966">Cattell (1966)</span>)</a></li>
-  <li><a href="#analiza-r%C3%B3wnoleg%C5%82a-parallel-analysis-horn1965" id="toc-analiza-równoległa-parallel-analysis-horn1965" class="nav-link" data-scroll-target="#analiza-r%C3%B3wnoleg%C5%82a-parallel-analysis-horn1965">Analiza równoległa (Parallel analysis, <span class="citation" data-cites="horn1965">Horn (1965)</span>)</a></li>
-  <li><a href="#kryterium-map-minimum-average-partial-velicer1976" id="toc-kryterium-map-minimum-average-partial-velicer1976" class="nav-link" data-scroll-target="#kryterium-map-minimum-average-partial-velicer1976">Kryterium MAP (Minimum Average Partial, <span class="citation" data-cites="velicer1976">Velicer (1976)</span>)</a></li>
-  <li><a href="#testy-statystyczne-dopasowania-dla-ml" id="toc-testy-statystyczne-dopasowania-dla-ml" class="nav-link" data-scroll-target="#testy-statystyczne-dopasowania-dla-ml">Testy statystyczne dopasowania (dla ML)</a></li>
-  <li><a href="#kryteria-informacyjne-aic-bic-caic" id="toc-kryteria-informacyjne-aic-bic-caic" class="nav-link" data-scroll-target="#kryteria-informacyjne-aic-bic-caic">Kryteria informacyjne (AIC, BIC, CAIC)</a></li>
-  <li><a href="#analiza-reszt-i-spektrum-warto%C5%9Bci-w%C5%82asnych-macierzy-reszt" id="toc-analiza-reszt-i-spektrum-wartości-własnych-macierzy-reszt" class="nav-link" data-scroll-target="#analiza-reszt-i-spektrum-warto%C5%9Bci-w%C5%82asnych-macierzy-reszt">Analiza reszt i spektrum wartości własnych macierzy reszt</a></li>
-  <li><a href="#udzia%C5%82-wyja%C5%9Bnionej-wariancji" id="toc-udział-wyjaśnionej-wariancji" class="nav-link" data-scroll-target="#udzia%C5%82-wyja%C5%9Bnionej-wariancji">Udział wyjaśnionej wariancji</a></li>
+<li><a href="#kryteria-doboru-liczby-czynnik%C3%B3w" id="toc-kryteria-doboru-liczby-czynników" class="nav-link" data-scroll-target="#kryteria-doboru-liczby-czynnik%C3%B3w">Kryteria doboru liczby czynników</a></li>
+  <li><a href="#ocena-dopasowania-modelu" id="toc-ocena-dopasowania-modelu" class="nav-link" data-scroll-target="#ocena-dopasowania-modelu">Ocena dopasowania modelu</a></li>
+  <li><a href="#jako%C5%9B%C4%87-lokalna-rozwi%C4%85zania" id="toc-jakość-lokalna-rozwiązania" class="nav-link" data-scroll-target="#jako%C5%9B%C4%87-lokalna-rozwi%C4%85zania">Jakość lokalna rozwiązania</a></li>
   </ul>
 </li>
   <li>
@@ -862,68 +855,152 @@ Adnotacja
 <p>Istnieją również inne metody estymacji ładunków czynnikowych, jak metody bayesowskie <span class="citation" data-cites="lu2016">(<a href="references.html#ref-lu2016" role="doc-biblioref">Lu et al. 2016</a>)</span>, czy metody z regularyzacją LASSO ale nie są one częścią tego opracowania <span class="citation" data-cites="jacobucci2018">(<a href="references.html#ref-jacobucci2018" role="doc-biblioref">Jacobucci i Grimm 2018</a>)</span>.</p>
 </div>
 </div>
-</section></section></section><section id="oceny-dopasowania-modelu-i-kryteria-doboru-liczby-czynników" class="level2"><h2 class="anchored" data-anchor-id="oceny-dopasowania-modelu-i-kryteria-doboru-liczby-czynników">Oceny dopasowania modelu i kryteria doboru liczby czynników</h2>
-<p>Ocena dopasowania modelu EFA opiera się na kilku uzupełniających się perspektywach: globalnym dopasowaniu implikowanej macierzy kowariancji do macierzy empirycznej, analizie reszt korelacyjnych, doborze liczby czynników, stabilności rozwiązania oraz jakości lokalnej (ładunki i zasoby zmienności wspólnej). Poniżej przedstawiam najważniejsze procedury wraz z ich interpretacją oraz typowymi pułapkami.</p>
-<section id="proporcja-wyjaśnionej-wariancji-przez-czynniki" class="level3"><h3 class="anchored" data-anchor-id="proporcja-wyjaśnionej-wariancji-przez-czynniki">Proporcja wyjaśnionej wariancji przez czynniki</h3>
-<p>Proporcja wariancji wyjaśnionej przez model czynnikowy, czyli stosunek sumy wariancji wspólnej do całkowitej wariancji wszystkich zmiennych, stanowi podstawową miarę jakości dopasowania. W przypadku standaryzowanych zmiennych całkowita wariancja wynosi <span class="math inline">\(p\)</span>, więc proporcja wariancji wyjaśniona przez model składający się z <span class="math inline">\(m\)</span> czynników ma postać <span class="math display">\[
-\text{Proporcja wyjaśnionej wariancji} = \frac{\operatorname{tr}(\Lambda_m\Lambda_m^\top)}{\operatorname{tr}(S)}=\frac{\sum_{j=1}^p h_j^2}{p}.
-\]</span>Wyższe wartości (np. powyżej <span class="math inline">\(0,6\)</span>) wskazują na dobrą reprezentację zmiennych przez czynniki, natomiast niskie wartości (np. poniżej <span class="math inline">\(0,4\)</span>) sugerują, że model nie uchwytuje istotnej części struktury danych. Jednak sama proporcja nie uwzględnia liczby czynników ani złożoności modelu, dlatego powinna być interpretowana w kontekście innych wskaźników dopasowania.</p>
-</section><section id="test-chi-kwadrat" class="level3"><h3 class="anchored" data-anchor-id="test-chi-kwadrat">Test chi-kwadrat</h3>
-<p>W metodzie ML został przedstawiony test dopasowania oparty na <em>maximum likelihood</em>. Przy założeniu normalności wielowymiarowej i zidentyfikowanym modelu postaci <span class="math display">\[
-\Sigma=\Lambda\Lambda^\top + \Psi
-\]</span> testujemy hipotezę <span class="math inline">\(H_0\)</span>: model <span class="math inline">\(\Sigma = \Lambda\Lambda^\top + \Psi\)</span> jest poprawnie wyspecyfikowany w populacji. Statystyka <span class="math inline">\(\chi^2\)</span> rośnie wraz z pogarszającym się dopasowaniem (niestety duże próby sprzyjają odrzucaniu nawet dobrze dopasowanych modeli, a naruszenia normalności mogą zawyżać lub zaniżać wynik).</p>
-</section><section id="wskaźnik-rmsea" class="level3"><h3 class="anchored" data-anchor-id="wskaźnik-rmsea">Wskaźnik RMSEA</h3>
-<p>Wskaźnik <em>root mean square error of approximation</em> (<em>RMSEA</em>) mierzy błąd aproksymacji na jednostkę stopnia swobody i można go interpretować jako „błąd w populacji”, nie tylko w próbie. Definiujemy go jako <span class="math display">\[
-\mathrm{RMSEA}=\sqrt{\max\left\{\frac{\chi^2-df}{df(n-1)},0\right\}},
-\]</span> a ocenę uzupełniamy o przedział ufności oparty na niecentralnym rozkładzie chi-kwadrat. Wartości rzędu <span class="math inline">\(0,05-0,08\)</span> tradycyjnie uznawane są za akceptowalne, traktując progi orientacyjnie: wzrost liczby zmiennych i stopni swobody sprzyja niższym RMSEA, natomiast małe próby destabilizują oszacowanie.</p>
-</section><section id="analiza-reszt" class="level3"><h3 class="anchored" data-anchor-id="analiza-reszt">Analiza reszt</h3>
-<p>Analiza reszt macierzy korelacji stanowi podstawową kontrolę lokalnego dopasowania, niezależnie od sposobu estymacji. Wyznaczamy reszty <span class="math inline">\(r_{ij}-\hat r_{ij}\)</span> i przeglądamy rozkład wartości bezwzględnych, a dokładnie odsetek przekraczających praktyczne progi (np. <span class="math inline">\(0,05\)</span> lub <span class="math inline">\(0,1\)</span>). Wskaźniki zbiorcze, takie jak <em>RMSR</em> (<em>root mean square residual</em>) oraz <em>SRMR</em> (<em>standardized RMSR</em>), agregują wielkość reszt poza diagonalą - mniejsze wartości świadczą o lepszym dopasowaniu. Mapa ciepła reszt ułatwia wykrywanie klastrów niedopasowania sugerujących brakujący czynnik lub zbyt małą liczbę czynników.</p>
-</section><section id="kryteria-informacyjne" class="level3"><h3 class="anchored" data-anchor-id="kryteria-informacyjne">Kryteria informacyjne</h3>
-<p>Kryteria informacyjne, takie jak <em>AIC</em> i <em>BIC</em>, służą do porównywania modeli o różnej liczbie czynników, karząc nadmierną złożoność. Definiujemy je przez logarytm funkcji wiarygodności i liczbę parametrów. <em>BIC</em> silniej faworyzuje prostsze modele przy dużych próbach. Bardzo ważne jest aby używać tych metod do porównywania modeli otrzymanych tą samą metodą.</p>
-</section><section id="inne-wskaźniki-dopasowania" class="level3"><h3 class="anchored" data-anchor-id="inne-wskaźniki-dopasowania">Inne wskaźniki dopasowania</h3>
-<p>Wskaźniki „globalne” starszej generacji, takie jak <em>GFI</em> i <em>AGFI</em> (<em>goodness of fit index</em>, <em>adjusted GFI</em>), oceniają proporcję wariancji/kowariancji wyjaśnionej przez model. Są wrażliwe na rozmiar próby i liczbę zmiennych, skłonne do optymizmu w dużych modelach i do pesymizmu przy małej liczbie stopni swobody. Możemy je traktować pomocniczo, kładąc większy nacisk na RMSEA oraz analizę reszt.</p>
-<p>Analiza wartości własnych macierzy reszt uzupełnia powyższe podejścia. Po wyodrębnieniu <span class="math inline">\(m\)</span> czynników obliczamy resztową macierz korelacji <span class="math inline">\(\mathbf{R}-\hat{\mathbf{R}}\)</span> i zbadać jej wartości własne. Duże dodatnie wartości własne sygnalizują pozostawioną wspólną wariancję (niedomiar czynników) lub struktury lokalne.</p>
-<p>Jakość lokalną rozwiązania ocenia się przez zasoby zmienności wspólnej i swoistej. <span class="math display">\[
-h_j^2=\sum_{k=1}^{m}\lambda_{jk}^{2}
-\]</span> mierzą część wariancji zmiennej <span class="math inline">\(x_j\)</span> wyjaśnioną przez czynniki, bardzo niskie <span class="math inline">\(h_j^2\)</span> wskazują słabą reprezentację zmiennej, natomiast bardzo wysokie — wraz z ryzykiem ujemnych <span class="math inline">\(\Psi_j\)</span> (przypadki Haywooda) — mogą sygnalizować dopasowanie wymuszone lub niewłaściwą liczebność czynników. Sumy kwadratów ładunków per czynnik odzwierciedlają wyjaśnioną wspólną wariancję i służą do oceny równomierności wkładu czynników.</p>
-<p>W rozwiązaniach dopuszczających korelacje pomiędzy czynnikami dodatkowym aspektem dopasowania jest macierz korelacji czynników <span class="math inline">\(\Phi\)</span>. Bardzo wysokie korelacje między czynnikami sugerują nadmiarowość i potencjalne przeparametryzowanie. Wówczas warto rozważyć redukcję liczby czynników lub alternatywne struktury.</p>
-<p>Najbardziej znane kryteria doboru liczby czynników to:</p>
-</section><section id="kryterium-wykresu-osypiska-scree-plot-cattell1966" class="level3"><h3 class="anchored" data-anchor-id="kryterium-wykresu-osypiska-scree-plot-cattell1966">Kryterium wykresu osypiska (Scree plot, <span class="citation" data-cites="cattell1966">Cattell (<a href="references.html#ref-cattell1966" role="doc-biblioref">1966</a>)</span>)</h3>
-<p>Na osi poziomej odkładamy kolejne wartości własne, a na pionowej ich wielkość. Punktem granicznym jest miejsce, gdzie wykres „załamuje się” i przechodzi w „osypisko” – od tego miejsca czynniki interpretowane są jako szum.</p>
+</section></section></section><section id="dobór-liczby-czynników-i-ocena-dopasowania-modelu" class="level2"><h2 class="anchored" data-anchor-id="dobór-liczby-czynników-i-ocena-dopasowania-modelu">Dobór liczby czynników i ocena dopasowania modelu</h2>
+<p>Po wyborze metody estymacji pozostają dwa powiązane pytania: ile czynników wyodrębnić oraz czy model o danej liczbie czynników dostatecznie dobrze odtwarza macierz korelacji <span class="math inline">\(\mathbf{R}\)</span>. Kryteria doboru liczby czynników (Kaiser, osypisko, analiza równoległa, MAP) opierają się głównie na wartościach własnych i można je stosować przed estymacją modelu. Miary dopasowania (test <span class="math inline">\(\chi^2\)</span>, RMSEA, TLI, kryteria informacyjne, reszty) wymagają oszacowania modelu z <span class="math inline">\(m\)</span> czynnikami, a porównując je dla kolejnych <span class="math inline">\(m\)</span>, również wspierają decyzję o liczbie czynników. W praktyce żadne kryterium nie jest rozstrzygające samodzielnie, dlatego zestawia się kilka z nich.</p>
+<section id="kryteria-doboru-liczby-czynników" class="level3"><h3 class="anchored" data-anchor-id="kryteria-doboru-liczby-czynników">Kryteria doboru liczby czynników</h3>
+<section id="kryterium-kaisera-kaiser1960" class="level4"><h4 class="anchored" data-anchor-id="kryterium-kaisera-kaiser1960">Kryterium Kaisera <span class="citation" data-cites="kaiser1960">(<a href="references.html#ref-kaiser1960" role="doc-biblioref">Kaiser 1960</a>)</span>
+</h4>
+<p>Zatrzymujemy tyle czynników, ile wartości własnych macierzy korelacji <span class="math inline">\(\mathbf{R}\)</span> przekracza <span class="math inline">\(1\)</span>. Uzasadnienie jest takie, że czynnik powinien wyjaśniać więcej wariancji niż pojedyncza standaryzowana zmienna.</p>
+<ul>
+<li>Zalety: prostota, dostępne w każdym programie.</li>
+<li>Wady: systematycznie przeszacowuje liczbę czynników przy dużej liczbie zmiennych, a próg <span class="math inline">\(1\)</span> jest arbitralny (wartości <span class="math inline">\(1{,}01\)</span> i <span class="math inline">\(0{,}99\)</span> traktowane są zupełnie inaczej). Obecnie nie zaleca się stosowania go jako jedynego kryterium.</li>
+</ul></section><section id="wykres-osypiska-cattell1966" class="level4"><h4 class="anchored" data-anchor-id="wykres-osypiska-cattell1966">Wykres osypiska <span class="citation" data-cites="cattell1966">(<a href="references.html#ref-cattell1966" role="doc-biblioref">Cattell 1966</a>)</span>
+</h4>
+<p>Na osi poziomej odkładamy numery kolejnych wartości własnych, a na pionowej ich wielkość. Zatrzymujemy czynniki leżące przed miejscem, w którym wykres „załamuje się” i przechodzi w płaskie „osypisko”, interpretowane jako szum.</p>
 <ul>
 <li>Zalety: wizualna intuicja, łatwe zastosowanie.</li>
-<li>Wady: często subiektywność w określeniu miejsca „łokcia”, szczególnie gdy krzywa nie ma wyraźnego załamania.</li>
-</ul></section><section id="analiza-równoległa-parallel-analysis-horn1965" class="level3"><h3 class="anchored" data-anchor-id="analiza-równoległa-parallel-analysis-horn1965">Analiza równoległa (Parallel analysis, <span class="citation" data-cites="horn1965">Horn (<a href="references.html#ref-horn1965" role="doc-biblioref">1965</a>)</span>)</h3>
-<p>Polega na porównaniu wartości własnych dla danych empirycznych z wartościami własnymi uzyskanymi dla danych losowych o tej samej strukturze (ta sama liczba zmiennych i obserwacji). Zatrzymuje się te czynniki, których wartości własne przewyższają np. 95. percentyl rozkładu wartości losowych.</p>
+<li>Wady: subiektywność w określeniu miejsca „łokcia”, szczególnie gdy krzywa nie ma wyraźnego załamania lub ma ich kilka.</li>
+</ul></section><section id="analiza-równoległa-horn1965" class="level4"><h4 class="anchored" data-anchor-id="analiza-równoległa-horn1965">Analiza równoległa <span class="citation" data-cites="horn1965">(<a href="references.html#ref-horn1965" role="doc-biblioref">Horn 1965</a>)</span>
+</h4>
+<p>Wartości własne obliczone dla danych empirycznych porównujemy z wartościami własnymi macierzy korelacji danych losowych o tych samych wymiarach (<span class="math inline">\(n\)</span> obserwacji, <span class="math inline">\(p\)</span> zmiennych), ale pozbawionych struktury korelacyjnej. Zatrzymujemy te czynniki, których wartości własne przewyższają średnią lub 95. percentyl rozkładu wartości losowych. Można ją traktować jako kryterium Kaisera z progiem wyznaczonym empirycznie zamiast stałego <span class="math inline">\(1\)</span>.</p>
 <ul>
-<li>Zalety: jedna z najbardziej rekomendowanych metod, dobrze sprawdza się w praktyce.</li>
-<li>Wady: wymaga procedur symulacyjnych, większej mocy obliczeniowej.</li>
-</ul></section><section id="kryterium-map-minimum-average-partial-velicer1976" class="level3"><h3 class="anchored" data-anchor-id="kryterium-map-minimum-average-partial-velicer1976">Kryterium MAP (Minimum Average Partial, <span class="citation" data-cites="velicer1976">Velicer (<a href="references.html#ref-velicer1976" role="doc-biblioref">1976</a>)</span>)</h3>
-<p>Opiera się na analizie korelacji cząstkowych. Stopniowo usuwa się kolejne czynniki, a następnie oblicza średnią wartość kwadratu korelacji cząstkowych. Liczba czynników odpowiadająca minimum tej wartości uznawana jest za optymalną.</p>
+<li>Zalety: jedna z najbardziej rekomendowanych metod, dobrze sprawdza się w badaniach symulacyjnych.</li>
+<li>Wady: wymaga symulacji, a wynik może nieznacznie zależeć od liczby replikacji i przyjętego percentyla.</li>
+</ul></section><section id="kryterium-map-velicer1976" class="level4"><h4 class="anchored" data-anchor-id="kryterium-map-velicer1976">Kryterium MAP <span class="citation" data-cites="velicer1976">(<a href="references.html#ref-velicer1976" role="doc-biblioref">Velicer 1976</a>)</span>
+</h4>
+<p>Z macierzy korelacji kolejno wyłączamy (partializujemy) pierwszą, dwie, trzy itd. składowe główne i za każdym razem obliczamy średni kwadrat korelacji cząstkowych pomiędzy zmiennymi. Dopóki wyłączana składowa reprezentuje wspólną zmienność, średnia maleje. Gdy zaczynamy usuwać zmienność swoistą, średnia rośnie. Liczba czynników odpowiadająca minimum tej średniej uznawana jest za optymalną.</p>
 <ul>
-<li>Zalety: metoda oparta na minimalizacji resztowych zależności, obiektywna.</li>
-<li>Wady: wrażliwa na naruszenia założeń modelu, mniej intuicyjna dla początkujących.</li>
-</ul></section><section id="testy-statystyczne-dopasowania-dla-ml" class="level3"><h3 class="anchored" data-anchor-id="testy-statystyczne-dopasowania-dla-ml">Testy statystyczne dopasowania (dla ML)</h3>
-<p>Przy estymacji metodą największej wiarygodności można zastosować test <em>chi-kwadrat</em> dla porównania modelu z <span class="math inline">\(m\)</span> czynnikami z modelem pełnym. Sprawdza się, czy macierz implikowana przez model różni się istotnie od empirycznej. Liczbę czynników dobiera się tak, aby model był jeszcze akceptowalny, ale nie przeparametryzowany.</p>
-<ul>
-<li>Zalety: formalne podejście statystyczne.</li>
-<li>Wady: silna wrażliwość na liczność próby i założenie normalności wielowymiarowej; w dużych próbach nawet dobre modele mogą być odrzucane.</li>
-</ul></section><section id="kryteria-informacyjne-aic-bic-caic" class="level3"><h3 class="anchored" data-anchor-id="kryteria-informacyjne-aic-bic-caic">Kryteria informacyjne (AIC, BIC, CAIC)</h3>
-<p>Porównują modele o różnej liczbie czynników, równoważąc dopasowanie (log-wiarygodność) i złożoność (liczbę parametrów). Optymalna liczba czynników to ta, dla której wartość kryterium jest minimalna.</p>
-<ul>
-<li>Zalety: uwzględniają karę za nadmierną złożoność, dobrze sprawdzają się w porównaniach.</li>
-<li>Wady: wartości kryteriów są zależne od metody estymacji, więc porównywać można tylko modele oszacowane tą samą metodą.</li>
-</ul></section><section id="analiza-reszt-i-spektrum-wartości-własnych-macierzy-reszt" class="level3"><h3 class="anchored" data-anchor-id="analiza-reszt-i-spektrum-wartości-własnych-macierzy-reszt">Analiza reszt i spektrum wartości własnych macierzy reszt</h3>
-<p>Po przyjęciu liczby czynników oblicza się macierz reszt korelacji <span class="math inline">\(\mathbf{R}-\hat{\mathbf{R}}\)</span> . Jeśli w resztach (poza przekątną) pozostają duże (co do wartości bezwzględnej) wartości własne, oznacza to, że nie wszystkie wspólne zależności zostały uchwycone i potrzebne są dodatkowe czynniki.</p>
-<ul>
-<li>Zalety: pozwala ocenić niedopasowanie „lokalne” i strukturalne.</li>
-<li>Wady: wymaga bardziej zaawansowanej interpretacji.</li>
-</ul></section><section id="udział-wyjaśnionej-wariancji" class="level3"><h3 class="anchored" data-anchor-id="udział-wyjaśnionej-wariancji">Udział wyjaśnionej wariancji</h3>
-<p>W praktyce często wymaga się, aby całkowita wyjaśniona wariancja przekraczała określony próg (np. 50% w naukach społecznych). Dodatkowo analizuje się równomierność wkładu poszczególnych czynników.</p>
+<li>Zalety: obiektywna reguła, dobrze wypada w badaniach symulacyjnych, często niedoszacowuje zamiast przeszacowywać.</li>
+<li>Wady: oparta na składowych głównych, a nie na modelu czynnikowym, mniej intuicyjna dla początkujących.</li>
+</ul></section><section id="udział-wyjaśnionej-wariancji" class="level4"><h4 class="anchored" data-anchor-id="udział-wyjaśnionej-wariancji">Udział wyjaśnionej wariancji</h4>
+<p>Udział wariancji wyjaśnionej przez <span class="math inline">\(m\)</span> czynników to stosunek sumy zasobów zmienności wspólnej do całkowitej wariancji zmiennych. Dla zmiennych standaryzowanych całkowita wariancja wynosi <span class="math inline">\(p\)</span>, zatem <span class="math display">\[
+\text{Udział wyjaśnionej wariancji} = \frac{\operatorname{tr}(\Lambda_m\Lambda_m^\top)}{\operatorname{tr}(\mathbf{R})}=\frac{\sum_{j=1}^p h_j^2}{p}.
+\]</span> Liczbę czynników dobiera się czasem tak, aby udział przekroczył umowny próg, w naukach społecznych zwykle <span class="math inline">\(50\)</span>–<span class="math inline">\(60\%\)</span>. Analizuje się także równomierność wkładu poszczególnych czynników (sumy kwadratów ładunków w kolumnach <span class="math inline">\(\Lambda\)</span>).</p>
 <ul>
 <li>Zalety: intuicyjne i łatwe do raportowania.</li>
-<li>Wady: arbitralne progi, zależne od liczby zmiennych i kontekstu.</li>
-</ul></section></section><section id="rotacje-czynników" class="level2"><h2 class="anchored" data-anchor-id="rotacje-czynników">Rotacje czynników</h2>
+<li>Wady: progi są arbitralne i zależą od dziedziny oraz liczby zmiennych. Miara nie uwzględnia złożoności modelu (rośnie z każdym dodanym czynnikiem) i opisuje ilość wyjaśnionej wariancji, a nie to, jak dobrze model odtwarza korelacje.</li>
+</ul></section></section><section id="ocena-dopasowania-modelu" class="level3"><h3 class="anchored" data-anchor-id="ocena-dopasowania-modelu">Ocena dopasowania modelu</h3>
+<section id="test-chi-kwadrat" class="level4"><h4 class="anchored" data-anchor-id="test-chi-kwadrat">Test chi-kwadrat</h4>
+<p>Przy estymacji metodą ML i założeniu normalności wielowymiarowej testujemy <span class="math display">\[
+H_0:\ \Sigma=\Lambda\Lambda^\top+\Psi \quad\text{(model z } m \text{ czynnikami jest poprawny)}\qquad H_1:\ \Sigma \text{ dowolna}.
+\]</span> Statystyka testowa (z poprawką Bartletta) ma postać <span class="math display">\[
+\chi^2=\left(n-1-\frac{2p+5}{6}-\frac{2m}{3}\right)\left[\ln|\hat\Sigma|-\ln|\mathbf{R}|+\operatorname{tr}(\mathbf{R}\hat\Sigma^{-1})-p\right]
+\]</span> i przy <span class="math inline">\(H_0\)</span> ma w przybliżeniu rozkład <span class="math inline">\(\chi^2\)</span> o <span class="math display">\[
+df=\frac{(p-m)^2-(p+m)}{2}
+\]</span> stopniach swobody. Liczbę czynników można dobierać sekwencyjnie, zwiększając <span class="math inline">\(m\)</span> do momentu, w którym <span class="math inline">\(H_0\)</span> przestaje być odrzucana.</p>
+<ul>
+<li>Zalety: formalne podejście statystyczne.</li>
+<li>Wady: silna wrażliwość na liczność próby (w dużych próbach odrzucane są nawet modele dobrze dopasowane) i na naruszenia normalności. Dlatego test uzupełnia się opisowymi miarami dopasowania.</li>
+</ul></section><section id="wskaźnik-rmsea-steiger1980" class="level4"><h4 class="anchored" data-anchor-id="wskaźnik-rmsea-steiger1980">Wskaźnik RMSEA <span class="citation" data-cites="steiger1980">(<a href="references.html#ref-steiger1980" role="doc-biblioref">Steiger i Lind 1980</a>)</span>
+</h4>
+<p>Wskaźnik <em>root mean square error of approximation</em> mierzy błąd aproksymacji na jeden stopień swobody i można go interpretować jako niedopasowanie w populacji, a nie tylko w próbie: <span class="math display">\[
+\mathrm{RMSEA}=\sqrt{\max\left\{\frac{\chi^2-df}{df\,(n-1)},\,0\right\}}.
+\]</span> Ocenę uzupełniamy o przedział ufności oparty na niecentralnym rozkładzie <span class="math inline">\(\chi^2\)</span>. Orientacyjnie: poniżej <span class="math inline">\(0{,}05\)</span> dopasowanie bardzo dobre, <span class="math inline">\(0{,}05\)</span>–<span class="math inline">\(0{,}08\)</span> akceptowalne, powyżej <span class="math inline">\(0{,}10\)</span> słabe. Progi należy traktować umownie: duża liczba stopni swobody sprzyja niskim wartościom, a małe próby destabilizują oszacowanie.</p>
+</section><section id="wskaźnik-tli-tucker1973" class="level4"><h4 class="anchored" data-anchor-id="wskaźnik-tli-tucker1973">Wskaźnik TLI <span class="citation" data-cites="tucker1973">(<a href="references.html#ref-tucker1973" role="doc-biblioref">Tucker i Lewis 1973</a>)</span>
+</h4>
+<p>Indeks Tuckera–Lewisa porównuje model z <span class="math inline">\(m\)</span> czynnikami z modelem zerowym (zmienne nieskorelowane, <span class="math inline">\(\chi^2_0\)</span>, <span class="math inline">\(df_0\)</span>), uwzględniając liczbę stopni swobody: <span class="math display">\[
+\mathrm{TLI}=\frac{\chi^2_0/df_0-\chi^2_m/df_m}{\chi^2_0/df_0-1}.
+\]</span> Wartości powyżej <span class="math inline">\(0{,}95\)</span> uznaje się za dobre, powyżej <span class="math inline">\(0{,}90\)</span> za akceptowalne <span class="citation" data-cites="hu1999">(<a href="references.html#ref-hu1999" role="doc-biblioref">Hu i Bentler 1999</a>)</span>. Wskaźnik może wychodzić poza przedział <span class="math inline">\([0,1]\)</span>.</p>
+</section><section id="kryteria-informacyjne" class="level4"><h4 class="anchored" data-anchor-id="kryteria-informacyjne">Kryteria informacyjne</h4>
+<p>Kryteria informacyjne służą do porównywania modeli o różnej liczbie czynników, równoważąc dopasowanie i złożoność: <span class="math display">\[
+\mathrm{AIC}=-2\ell+2k,\qquad \mathrm{BIC}=-2\ell+k\ln n,
+\]</span> gdzie <span class="math inline">\(\ell\)</span> to logarytm funkcji wiarygodności, a <span class="math inline">\(k\)</span> liczba swobodnych parametrów. W pakiecie <code>psych</code> stosowana jest równoważna (dla porównań) postać <span class="math inline">\(\mathrm{BIC}=\chi^2-df\ln n\)</span>, a SABIC zastępuje <span class="math inline">\(n\)</span> przez <span class="math inline">\((n+2)/24\)</span>, co słabiej karze złożoność. Wybieramy model o najmniejszej wartości kryterium. BIC silniej faworyzuje prostsze modele, zwłaszcza przy dużych próbach.</p>
+<ul>
+<li>Zalety: jawna kara za złożoność, wygodne w porównaniach.</li>
+<li>Wady: wartości zależą od metody estymacji, więc porównywać można tylko modele oszacowane tą samą metodą na tych samych danych. Różne kryteria mogą wskazywać różne <span class="math inline">\(m\)</span>.</li>
+</ul></section><section id="analiza-reszt" class="level4"><h4 class="anchored" data-anchor-id="analiza-reszt">Analiza reszt</h4>
+<p>Analiza reszt jest podstawową kontrolą lokalnego dopasowania, niezależnie od metody estymacji. Wyznaczamy macierz reszt <span class="math inline">\(\mathbf{R}-\hat{\mathbf{R}}\)</span> i przeglądamy rozkład wartości bezwzględnych reszt poza przekątną, w szczególności odsetek przekraczających praktyczne progi (np. <span class="math inline">\(0{,}05\)</span> lub <span class="math inline">\(0{,}1\)</span>). Wskaźnik zbiorczy <span class="math display">\[
+\mathrm{RMSR}=\sqrt{\frac{2}{p(p-1)}\sum_{i&lt;j}\left(r_{ij}-\hat r_{ij}\right)^2}
+\]</span> (dla macierzy korelacji praktycznie tożsamy z SRMR) powinien być mały, orientacyjnie poniżej <span class="math inline">\(0{,}05\)</span>–<span class="math inline">\(0{,}08\)</span>. Mapa ciepła reszt ułatwia wykrycie skupisk niedopasowania, które sugerują pominięty czynnik. Uzupełnieniem są wartości własne macierzy reszt: duże dodatnie wartości wskazują, że w resztach pozostała wspólna zmienność i model ma zbyt mało czynników.</p>
+</section><section id="wskaźniki-gfi-i-agfi" class="level4"><h4 class="anchored" data-anchor-id="wskaźniki-gfi-i-agfi">Wskaźniki GFI i AGFI</h4>
+<p>Starsze wskaźniki <em>goodness of fit index</em> i <em>adjusted GFI</em> mierzą proporcję wariancji i kowariancji odtworzonej przez model. Są wrażliwe na rozmiar próby i liczbę zmiennych, dlatego traktujemy je pomocniczo, kładąc większy nacisk na RMSEA, TLI i analizę reszt.</p>
+</section></section><section id="jakość-lokalna-rozwiązania" class="level3"><h3 class="anchored" data-anchor-id="jakość-lokalna-rozwiązania">Jakość lokalna rozwiązania</h3>
+<p>Poza dopasowaniem globalnym oceniamy, jak dobrze model reprezentuje poszczególne zmienne. Zasoby zmienności wspólnej <span class="math display">\[
+h_j^2=\sum_{k=1}^{m}\lambda_{jk}^{2}
+\]</span> mierzą część wariancji zmiennej <span class="math inline">\(x_j\)</span> wyjaśnioną przez czynniki. Bardzo niskie <span class="math inline">\(h_j^2\)</span> wskazują zmienną słabo związaną z resztą zestawu. Wartości bliskie lub większe od <span class="math inline">\(1\)</span> (przypadki Haywooda, czyli <span class="math inline">\(\psi_j\le 0\)</span>) sygnalizują problem z estymacją, zwykle zbyt dużą lub zbyt małą liczbę czynników albo zbyt małą próbę.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Wskazówka
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead><tr class="header">
+<th>Kryterium</th>
+<th>Co wskazuje</th>
+<th>W R (<code>psych</code>)</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>Kaiser</td>
+<td>liczba <span class="math inline">\(\lambda_k&gt;1\)</span>
+</td>
+<td><code>eigen(R)$values</code></td>
+</tr>
+<tr class="even">
+<td>Osypisko</td>
+<td>„łokieć” wykresu wartości własnych</td>
+<td>
+<code><a href="https://rdrr.io/pkg/psych/man/VSS.scree.html">scree()</a></code>, <code><a href="https://rdrr.io/pkg/psych/man/fa.parallel.html">fa.parallel()</a></code>
+</td>
+</tr>
+<tr class="odd">
+<td>Analiza równoległa</td>
+<td>
+<span class="math inline">\(\lambda_k\)</span> powyżej wartości losowych</td>
+<td><code><a href="https://rdrr.io/pkg/psych/man/fa.parallel.html">fa.parallel()</a></code></td>
+</tr>
+<tr class="even">
+<td>MAP</td>
+<td>minimum średniego kwadratu korelacji cząstkowych</td>
+<td>
+<code><a href="https://rdrr.io/pkg/psych/man/VSS.html">VSS()</a></code>, <code><a href="https://rdrr.io/pkg/psych/man/VSS.html">nfactors()</a></code>
+</td>
+</tr>
+<tr class="odd">
+<td>
+<span class="math inline">\(\chi^2\)</span>, RMSEA, TLI</td>
+<td>dopasowanie modelu z <span class="math inline">\(m\)</span> czynnikami</td>
+<td><code><a href="https://rdrr.io/pkg/psych/man/fa.html">fa()</a></code></td>
+</tr>
+<tr class="even">
+<td>BIC, SABIC</td>
+<td>kompromis dopasowanie–złożoność</td>
+<td>
+<code><a href="https://rdrr.io/pkg/psych/man/fa.html">fa()</a></code>, <code><a href="https://rdrr.io/pkg/psych/man/VSS.html">VSS()</a></code>
+</td>
+</tr>
+<tr class="odd">
+<td>RMSR, reszty</td>
+<td>lokalne niedopasowanie</td>
+<td>
+<code>fa()$residual</code>, <code>fa()$rms</code>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section></section><section id="rotacje-czynników" class="level2"><h2 class="anchored" data-anchor-id="rotacje-czynników">Rotacje czynników</h2>
 <p>Rotacja czynników jest etapem analizy czynnikowej, którego celem jest poprawa interpretowalności rozwiązania poprzez uproszczenie struktury ładunków czynnikowych. Matematycznie polega ona na zastosowaniu transformacji liniowej do macierzy ładunków <span class="math inline">\(\Lambda\)</span>. Jeśli <span class="math inline">\(\Lambda\)</span> jest macierzą <span class="math inline">\(p \times m\)</span> ładunków (gdzie <span class="math inline">\(p\)</span> to liczba zmiennych, a <span class="math inline">\(m\)</span> liczba czynników), to po rotacji otrzymujemy nową macierz ładunków <span class="math display">\[
 \Lambda^* = \Lambda T,
 \]</span> gdzie <span class="math inline">\(T\)</span> jest macierzą transformacji rotacyjnej o wymiarach <span class="math inline">\(m \times m\)</span>. W zależności od własności macierzy <span class="math inline">\(T\)</span> wyróżnia się dwa główne typy rotacji: ortogonalne i skośne (<em>oblique</em>).</p>
@@ -959,7 +1036,9 @@ F(\Lambda^*) = \sum_{i=1}^p \sum_{j=1}^m \left(\lambda_{ij}^{*2} - \gamma \frac{
 G(\Lambda^*) = \sum_{i=1}^p \left( \prod_{j=1}^m (\lambda_{ij}^{*2} + \epsilon) \right)^{1/m},
 \]</span> gdzie <span class="math inline">\(\epsilon\)</span> to mały parametr stabilizujący.</p></li>
 <li><p>Simplimax <span class="citation" data-cites="kiers1994">(<a href="references.html#ref-kiers1994" role="doc-biblioref">Kiers 1994</a>)</span> - uogólnienie kryteriów upraszczających jak <em>varimax</em> czy <em>quartimax</em>, które minimalizuje liczbę dużych i małych ładunków w macierzy, pozwalając użytkownikowi sterować liczbą „prostych” elementów.</p></li>
-</ul></section><section id="wybór-rodzaju-rotacji" class="level3"><h3 class="anchored" data-anchor-id="wybór-rodzaju-rotacji">Wybór rodzaju rotacji</h3>
+</ul>
+<p>W rozwiązaniach skośnych warto także ocenić macierz korelacji czynników <span class="math inline">\(\Phi\)</span>. Bardzo wysokie korelacje pomiędzy czynnikami sugerują ich nadmiarowość i możliwe przeparametryzowanie. Wówczas warto rozważyć mniejszą liczbę czynników lub strukturę hierarchiczną.</p>
+</section><section id="wybór-rodzaju-rotacji" class="level3"><h3 class="anchored" data-anchor-id="wybór-rodzaju-rotacji">Wybór rodzaju rotacji</h3>
 <ul>
 <li>Rotacje ortogonalne są preferowane, gdy zakładamy, że czynniki powinny być niezależne teoretycznie.</li>
 <li>Rotacje skośne stosuje się, gdy istnieje uzasadnienie, że czynniki mogą być skorelowane (co jest częste w naukach społecznych, psychologii czy biologii).</li>
@@ -1124,12 +1203,25 @@ G(\Lambda^*) = \sum_{i=1}^p \left( \prod_{j=1}^m (\lambda_{ij}^{*2} + \epsilon) 
 </div>
 <p>Test sferyczności Bartletta dostarcza podstawowego potwierdzenia, że w zbiorze danych występują istotne statystycznie korelacje pomiędzy zmiennymi. Wynik <span class="math inline">\(\chi^2(276) = 1545.86,\ p &lt; 0.001\)</span> oznacza, że hipoteza zerowa o macierzy korelacji równej macierzy jednostkowej zostaje odrzucona. Innymi słowy, zmienne nie są niezależne, a ich struktura korelacyjna uzasadnia dalsze poszukiwanie wspólnych czynników. Gdyby test okazał się nieistotny, sugerowałby brak uzasadnienia do stosowania analizy czynnikowej, ponieważ nie byłoby wystarczających zależności między zmiennymi.</p>
 <p>Miara adekwatności próby KMO (Kaiser–Meyer–Olkin) wskazuje, na ile obserwowane korelacje mogą być wyjaśnione przez czynniki wspólne w porównaniu z korelacjami cząstkowymi. Wynik ogólny KMO = 0.88 mieści się w przedziale uznawanym za „bardzo dobry” (powyżej 0.80). Oznacza to, że dane dobrze nadają się do analizy czynnikowej i możemy oczekiwać stabilnych, interpretowalnych rozwiązań. Wartości indywidualne dla poszczególnych zmiennych mieszczą się między 0.78 a 0.93, a więc wszystkie osiągają poziom „dobry” lub „bardzo dobry”. Najwyższe wartości, takie jak Deduction (0.93), ProblemReasoning (0.93) czy ArithmeticProblems (0.92), wskazują na wyjątkowo silną reprezentację tych testów w przestrzeni czynnikowej. Z kolei najniższe, jak PaperFormBoard (0.78), są nadal akceptowalne, ale sugerują nieco słabszą integrację tej zmiennej z pozostałymi. Całościowo zarówno wynik globalny, jak i rozkład wartości cząstkowych KMO jednoznacznie potwierdzają zasadność prowadzenia analizy czynnikowej na tym zbiorze danych.</p>
+<p><strong>Wybór liczby czynników.</strong></p>
+<p>Liczbę czynników ustalimy w dwóch krokach: najpierw zbierzemy wskazania różnych kryteriów, aby zawęzić zbiór kandydatów, a następnie porównamy modele kandydujące pod względem dopasowania i interpretowalności.</p>
+<p><strong>Kryteria oparte na wartościach własnych.</strong></p>
 <div class="cell">
-<details open="" class="code-fold"><summary>Kod</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Parallel analysis</span></span>
-<span><span class="fu"><a href="https://rdrr.io/pkg/psych/man/fa.parallel.html">fa.parallel</a></span><span class="op">(</span><span class="va">Harman74.cor</span><span class="op">$</span><span class="va">cov</span>, n.obs <span class="op">=</span> <span class="fl">145</span>, fa <span class="op">=</span> <span class="st">"fa"</span><span class="op">)</span></span></code></pre></div><button title="Kopiuj do schowka" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>Kod</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">eig</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/eigen.html">eigen</a></span><span class="op">(</span><span class="va">Harman74.cor</span><span class="op">$</span><span class="va">cov</span><span class="op">)</span><span class="op">$</span><span class="va">values</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="va">eig</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">8</span><span class="op">]</span>, <span class="fl">2</span><span class="op">)</span></span></code></pre></div><button title="Kopiuj do schowka" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output cell-output-stdout">
+<pre><code>[1] 8.14 2.10 1.69 1.50 1.03 0.94 0.90 0.82</code></pre>
+</div>
+<details open="" class="code-fold"><summary>Kod</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">eig</span> <span class="op">&gt;</span> <span class="fl">1</span><span class="op">)</span>   <span class="co"># kryterium Kaisera</span></span></code></pre></div><button title="Kopiuj do schowka" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output cell-output-stdout">
+<pre><code>[1] 5</code></pre>
+</div>
+</div>
+<div class="cell">
+<details open="" class="code-fold"><summary>Kod</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/pkg/psych/man/fa.parallel.html">fa.parallel</a></span><span class="op">(</span><span class="va">Harman74.cor</span><span class="op">$</span><span class="va">cov</span>, n.obs <span class="op">=</span> <span class="fl">145</span>, fm <span class="op">=</span> <span class="st">"ml"</span>, fa <span class="op">=</span> <span class="st">"fa"</span><span class="op">)</span></span></code></pre></div><button title="Kopiuj do schowka" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div>
-<figure class="figure"><p><a href="fa_files/figure-html/unnamed-chunk-3-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="fa_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid figure-img" width="672"></a></p>
+<figure class="figure"><p><a href="fa_files/figure-html/unnamed-chunk-4-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="fa_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid figure-img" width="672"></a></p>
 </figure>
 </div>
 </div>
@@ -1137,259 +1229,243 @@ G(\Lambda^*) = \sum_{i=1}^p \left( \prod_{j=1}^m (\lambda_{ij}^{*2} + \epsilon) 
 <pre><code>Parallel analysis suggests that the number of factors =  4  and the number of components =  NA </code></pre>
 </div>
 </div>
-<p>Samo kryterium paralelne wskazuje na 4 czynniki, choć gdyby brać pod uwagę samo kryterium osypiska to rozwiązanie z 5 czynnikami też wydaje się być właściwe.</p>
+<p>Pierwsza wartość własna (8.14) wyraźnie dominuje, co wskazuje na silny czynnik ogólny, typowy dla testów zdolności. Kryterium Kaisera wskazuje 5 czynników, ale wiadomo, że przy 24 zmiennych przeszacowuje ono ich liczbę. Wykres osypiska nie ma jednoznacznego „łokcia”: załamanie można dostrzec po 4. lub 5. wartości. Analiza równoległa, uznawana za najbardziej wiarygodne z tych kryteriów, wskazuje 4 czynniki.</p>
+<p><strong>MAP i miary dopasowania dla kolejnych liczb czynników.</strong></p>
 <div class="cell">
-<details open="" class="code-fold"><summary>Kod</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Kryterium MAP</span></span>
-<span><span class="fu"><a href="https://rdrr.io/pkg/psych/man/VSS.html">VSS</a></span><span class="op">(</span><span class="va">Harman74.cor</span><span class="op">$</span><span class="va">cov</span>, n.obs <span class="op">=</span> <span class="fl">145</span>, plot <span class="op">=</span> <span class="cn">F</span><span class="op">)</span></span></code></pre></div><button title="Kopiuj do schowka" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div class="cell-output cell-output-stdout">
-<pre><code>
-Very Simple Structure
-Call: vss(x = x, n = n, rotate = rotate, diagonal = diagonal, fm = fm, 
-    n.obs = n.obs, plot = plot, title = title, use = use, cor = cor)
-VSS complexity 1 achieves a maximimum of 0.8  with  1  factors
-VSS complexity 2 achieves a maximimum of 0.85  with  2  factors
-
-The Velicer MAP achieves a minimum of 0.02  with  4  factors 
-BIC achieves a minimum of  -731.36  with  3  factors
-Sample Size adjusted BIC achieves a minimum of  -112  with  5  factors
-
-Statistics by number of factors 
-  vss1 vss2   map dof chisq    prob sqresid  fit RMSEA  BIC SABIC complex
-1 0.80 0.00 0.025 252   626 8.0e-34    16.8 0.80 0.101 -628   170     1.0
-2 0.55 0.85 0.022 229   428 3.1e-14    12.7 0.85 0.077 -711    13     1.5
-3 0.46 0.79 0.017 207   299 3.0e-05    10.0 0.88 0.055 -731   -76     1.8
-4 0.42 0.74 0.017 186   228 1.9e-02     8.0 0.90 0.039 -698  -109     1.9
-5 0.40 0.71 0.021 166   189 1.1e-01     7.2 0.91 0.030 -637  -112     2.0
-6 0.40 0.71 0.024 147   162 1.8e-01     6.3 0.92 0.026 -569  -104     2.0
-7 0.40 0.70 0.028 129   138 2.7e-01     5.6 0.93 0.021 -504   -95     2.2
-8 0.41 0.70 0.030 112   111 5.0e-01     5.0 0.94 0.000 -446   -92     2.3
-  eChisq  SRMR eCRMS eBIC
-1    748 0.097 0.101 -506
-2    422 0.073 0.080 -718
-3    240 0.055 0.063 -790
-4    133 0.041 0.050 -792
-5    105 0.036 0.047 -721
-6     81 0.032 0.044 -651
-7     62 0.028 0.041 -580
-8     44 0.023 0.037 -514</code></pre>
-</div>
-</div>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 34%">
-<col style="width: 65%">
-</colgroup>
+<details open="" class="code-fold"><summary>Kod</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">vss_res</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/psych/man/VSS.html">VSS</a></span><span class="op">(</span><span class="va">Harman74.cor</span><span class="op">$</span><span class="va">cov</span>, n <span class="op">=</span> <span class="fl">8</span>, n.obs <span class="op">=</span> <span class="fl">145</span>, fm <span class="op">=</span> <span class="st">"ml"</span>, plot <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">vss_res</span><span class="op">$</span><span class="va">vss.stats</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/transmute.html">transmute</a></span><span class="op">(</span>m <span class="op">=</span> <span class="fl">1</span><span class="op">:</span><span class="fl">8</span>, MAP <span class="op">=</span> <span class="va">vss_res</span><span class="op">$</span><span class="va">map</span>, <span class="va">chisq</span>, df <span class="op">=</span> <span class="va">dof</span>, p <span class="op">=</span> <span class="va">prob</span>,</span>
+<span>            <span class="va">RMSEA</span>, <span class="va">SRMR</span>, <span class="va">BIC</span>, <span class="va">SABIC</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div><button title="Kopiuj do schowka" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
 <thead><tr class="header">
-<th>Wskaźnik</th>
-<th>Interpretacja</th>
+<th style="text-align: right;">m</th>
+<th style="text-align: right;">MAP</th>
+<th style="text-align: right;">chisq</th>
+<th style="text-align: right;">df</th>
+<th style="text-align: right;">p</th>
+<th style="text-align: right;">RMSEA</th>
+<th style="text-align: right;">SRMR</th>
+<th style="text-align: right;">BIC</th>
+<th style="text-align: right;">SABIC</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td><strong>vss1</strong></td>
-<td>Dopasowanie Very Simple Structure przy założeniu jednego czynnika na zmienną; wyższe = lepsze.</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.025</td>
+<td style="text-align: right;">622.907</td>
+<td style="text-align: right;">252</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.101</td>
+<td style="text-align: right;">0.069</td>
+<td style="text-align: right;">-631.230</td>
+<td style="text-align: right;">166.187</td>
 </tr>
 <tr class="even">
-<td><strong>vss2</strong></td>
-<td>Dopasowanie VSS przy założeniu maksymalnie dwóch czynników na zmienną; wyższe = lepsze.</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.022</td>
+<td style="text-align: right;">420.235</td>
+<td style="text-align: right;">229</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.076</td>
+<td style="text-align: right;">0.052</td>
+<td style="text-align: right;">-719.437</td>
+<td style="text-align: right;">5.200</td>
 </tr>
 <tr class="odd">
-<td><strong>map</strong></td>
-<td>Kryterium Velicera; minimum wskazuje optymalną liczbę czynników (eliminuje korelacje cząstkowe).</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0.017</td>
+<td style="text-align: right;">295.591</td>
+<td style="text-align: right;">207</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.054</td>
+<td style="text-align: right;">0.039</td>
+<td style="text-align: right;">-734.593</td>
+<td style="text-align: right;">-79.571</td>
 </tr>
 <tr class="even">
-<td><strong>dof</strong></td>
-<td>Stopnie swobody testu dopasowania chi-kwadrat.</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0.017</td>
+<td style="text-align: right;">226.684</td>
+<td style="text-align: right;">186</td>
+<td style="text-align: right;">0.022</td>
+<td style="text-align: right;">0.038</td>
+<td style="text-align: right;">0.029</td>
+<td style="text-align: right;">-698.989</td>
+<td style="text-align: right;">-110.419</td>
 </tr>
 <tr class="odd">
-<td><strong>chisq</strong></td>
-<td>Wartość statystyki chi-kwadrat; niska w relacji do df sugeruje dobre dopasowanie.</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0.021</td>
+<td style="text-align: right;">186.820</td>
+<td style="text-align: right;">166</td>
+<td style="text-align: right;">0.128</td>
+<td style="text-align: right;">0.029</td>
+<td style="text-align: right;">0.026</td>
+<td style="text-align: right;">-639.317</td>
+<td style="text-align: right;">-114.035</td>
 </tr>
 <tr class="even">
-<td><strong>prob</strong></td>
-<td>Wartość p testu chi-kwadrat; wysoka oznacza brak podstaw do odrzucenia poprawnego dopasowania.</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0.024</td>
+<td style="text-align: right;">157.318</td>
+<td style="text-align: right;">147</td>
+<td style="text-align: right;">0.265</td>
+<td style="text-align: right;">0.021</td>
+<td style="text-align: right;">0.023</td>
+<td style="text-align: right;">-574.262</td>
+<td style="text-align: right;">-109.102</td>
 </tr>
 <tr class="odd">
-<td><strong>sqresid</strong></td>
-<td>Suma kwadratów reszt (różnice R − R̂); niższe wartości = lepsze odwzorowanie danych.</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">0.028</td>
+<td style="text-align: right;">132.651</td>
+<td style="text-align: right;">129</td>
+<td style="text-align: right;">0.395</td>
+<td style="text-align: right;">0.012</td>
+<td style="text-align: right;">0.020</td>
+<td style="text-align: right;">-509.348</td>
+<td style="text-align: right;">-101.146</td>
 </tr>
 <tr class="even">
-<td><strong>fit</strong></td>
-<td>Proporcja wyjaśnionej wariancji w macierzy korelacji; wyższe wartości = lepsze dopasowanie.</td>
-</tr>
-<tr class="odd">
-<td><strong>RMSEA</strong></td>
-<td>Błąd aproksymacji w populacji; &lt; 0.05 bardzo dobre, 0.05–0.08 akceptowalne, &gt; 0.10 słabe.</td>
-</tr>
-<tr class="even">
-<td><strong>BIC</strong></td>
-<td>Kryterium informacyjne; niższe wartości = lepszy kompromis dopasowania i prostoty.</td>
-</tr>
-<tr class="odd">
-<td><strong>SABIC</strong></td>
-<td>Wersja BIC korygowana o wielkość próby; lepsza przy mniejszych próbach.</td>
-</tr>
-<tr class="even">
-<td><strong>complex</strong></td>
-<td>Średnia liczba czynników na które ładują się zmienne; niższe = prostsza struktura.</td>
-</tr>
-<tr class="odd">
-<td><strong>eChisq</strong></td>
-<td>Estymowana statystyka chi-kwadrat w alternatywnej estymacji; interpretacja analogiczna jak chisq.</td>
-</tr>
-<tr class="even">
-<td><strong>SRMR</strong></td>
-<td>Standardized Root Mean Square Residual; niski poziom (&lt; 0.08) wskazuje dobre dopasowanie.</td>
-</tr>
-<tr class="odd">
-<td><strong>eCRMS</strong></td>
-<td>Estymowany błąd resztowy analogiczny do RMSEA; mniejsze wartości = lepsze dopasowanie.</td>
-</tr>
-<tr class="even">
-<td><strong>eBIC</strong></td>
-<td>Estymowana wersja kryterium BIC; niższe wartości = lepszy model.</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">0.030</td>
+<td style="text-align: right;">105.913</td>
+<td style="text-align: right;">112</td>
+<td style="text-align: right;">0.644</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.019</td>
+<td style="text-align: right;">-451.482</td>
+<td style="text-align: right;">-97.074</td>
 </tr>
 </tbody>
 </table>
-<p>Kryterium MAP Velicera wskazuje, że minimalna wartość statystyki została osiągnięta przy czterech czynnikach (MAP = 0.017). Oznacza to, że w ujęciu tego kryterium, czynniki te najlepiej redukują korelacje cząstkowe między zmiennymi – czyli eliminują największą część wariancji niepowiązanej ze wspólną strukturą czynnikową. Innymi słowy, przy czterech czynnikach model najefektywniej odwzorowuje wspólne zależności bez pozostawiania nadmiernych reszt.</p>
-<p>Warto jednak zauważyć, że różne kryteria sugerują odmienne liczby czynników. Kryterium BIC wskazuje na trzy czynniki jako najbardziej oczekiwane rozwiązanie, natomiast skorygowany BIC (SABIC) preferuje pięć czynników. Z kolei wskaźniki VSS (Very Simple Structure) sugerują jedno– lub dwuczynnikowe rozwiązania, maksymalizujące prostotę struktury. Ostateczna decyzja wymaga zatem kompromisu: MAP sugeruje cztery czynniki jako najpełniej oddające wspólną strukturę zmiennych, BIC preferuje trzy jako prostsze, a SABIC wskazuje na pięć. Interpretacja powinna uwzględniać nie tylko statystyki, lecz także sensowność teoretyczną i interpretowalność uzyskanych czynników w kontekście badanego materiału.</p>
-<div class="cell">
-<details open="" class="code-fold"><summary>Kod</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Analiza czynnikowa</span></span>
-<span><span class="va">fa_model</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/psych/man/fa.html">fa</a></span><span class="op">(</span><span class="va">Harman74.cor</span><span class="op">$</span><span class="va">cov</span>, nfactors <span class="op">=</span> <span class="fl">4</span>, n.obs <span class="op">=</span> <span class="fl">145</span>, </span>
-<span>               fm <span class="op">=</span> <span class="st">"ml"</span>, rotate <span class="op">=</span> <span class="st">"varimax"</span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">fa_model</span></span></code></pre></div><button title="Kopiuj do schowka" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div class="cell-output cell-output-stdout">
-<pre><code>Factor Analysis using method =  ml
-Call: fa(r = Harman74.cor$cov, nfactors = 4, n.obs = 145, rotate = "varimax", 
-    fm = "ml")
-Standardized loadings (pattern matrix) based upon correlation matrix
-                        ML1   ML3   ML2  ML4   h2   u2 com
-VisualPerception       0.16  0.69  0.19 0.16 0.56 0.44 1.4
-Cubes                  0.12  0.44  0.08 0.10 0.22 0.78 1.3
-PaperFormBoard         0.14  0.57 -0.02 0.11 0.36 0.64 1.2
-Flags                  0.23  0.53  0.10 0.08 0.35 0.65 1.5
-GeneralInformation     0.74  0.19  0.21 0.15 0.65 0.35 1.4
-PargraphComprehension  0.77  0.20  0.07 0.23 0.69 0.31 1.4
-SentenceCompletion     0.81  0.20  0.15 0.07 0.72 0.28 1.2
-WordClassification     0.57  0.34  0.24 0.13 0.51 0.49 2.2
-WordMeaning            0.81  0.20  0.04 0.23 0.74 0.26 1.3
-Addition               0.17 -0.12  0.83 0.17 0.76 0.24 1.2
-Code                   0.18  0.12  0.51 0.37 0.45 0.55 2.2
-CountingDots           0.02  0.21  0.72 0.09 0.56 0.44 1.2
-StraightCurvedCapitals 0.19  0.44  0.53 0.08 0.51 0.49 2.3
-WordRecognition        0.20  0.05  0.08 0.55 0.35 0.65 1.3
-NumberRecognition      0.12  0.12  0.07 0.52 0.30 0.70 1.3
-FigureRecognition      0.07  0.41  0.06 0.53 0.45 0.55 2.0
-ObjectNumber           0.14  0.06  0.22 0.57 0.40 0.60 1.4
-NumberFigure           0.03  0.29  0.34 0.46 0.41 0.59 2.6
-FigureWord             0.15  0.24  0.16 0.37 0.24 0.76 2.6
-Deduction              0.38  0.40  0.12 0.30 0.41 0.59 3.0
-NumericalPuzzles       0.17  0.38  0.44 0.22 0.42 0.58 2.8
-ProblemReasoning       0.37  0.40  0.12 0.30 0.40 0.60 3.1
-SeriesCompletion       0.37  0.50  0.24 0.24 0.50 0.50 2.9
-ArithmeticProblems     0.37  0.16  0.50 0.30 0.50 0.50 2.8
-
-                       ML1  ML3  ML2  ML4
-SS loadings           3.65 2.87 2.66 2.29
-Proportion Var        0.15 0.12 0.11 0.10
-Cumulative Var        0.15 0.27 0.38 0.48
-Proportion Explained  0.32 0.25 0.23 0.20
-Cumulative Proportion 0.32 0.57 0.80 1.00
-
-Mean item complexity =  1.9
-Test of the hypothesis that 4 factors are sufficient.
-
-df null model =  276  with the objective function =  11.44 with Chi Square =  1545.86
-df of  the model are 186  and the objective function was  1.71 
-
-The root mean square of the residuals (RMSR) is  0.04 
-The df corrected root mean square of the residuals is  0.05 
-
-The harmonic n.obs is  145 with the empirical chi square  135.74  with prob &lt;  1 
-The total n.obs was  145  with Likelihood Chi Square =  226.68  with prob &lt;  0.022 
-
-Tucker Lewis Index of factoring reliability =  0.951
-RMSEA index =  0.038  and the 90 % confidence intervals are  0.016 0.056
-BIC =  -698.99
-Fit based upon off diagonal values = 0.98
-Measures of factor score adequacy             
-                                                   ML1  ML3  ML2  ML4
-Correlation of (regression) scores with factors   0.93 0.87 0.91 0.82
-Multiple R square of scores with factors          0.87 0.76 0.83 0.68
-Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pre>
 </div>
 </div>
-<p>Model czteroczynnikowy oszacowany metodą największej wiarygodności na macierzy korelacji <code>Harman74.cor$cov</code> dobrze odwzorowuje strukturę danych i dostarcza interpretowalnych wyników.</p>
-<p>Pierwszy czynnik (<code>ML1</code>) skupia się na kompetencjach werbalnych i wiedzy ogólnej. Najwyższe ładunki uzyskano dla zmiennych takich jak <code>WordMeaning</code> (0.81), <code>SentenceCompletion</code> (0.81), <code>ParagraphComprehension</code> (0.77) czy <code>GeneralInformation</code> (0.74). Wskazuje to, że ML1 reprezentuje wymiar wiedzy językowej i rozumienia tekstu. Zasoby zmienności wspólej dla tych zmiennych są wysokie (powyżej 0.65), co oznacza, że znaczna część ich wariancji została uchwycona przez model.</p>
-<p>Drugi czynnik (<code>ML2</code>) odzwierciedla zdolności arytmetyczne i numeryczne. Najsilniejsze ładunki dotyczą zmiennych <code>Addition</code> (0.83), <code>CountingDots</code> (0.72) i <code>ArithmeticProblems</code> (0.50). Oznacza to, że <code>ML2</code> reprezentuje wymiar obliczeniowy, obejmujący zarówno proste działania matematyczne, jak i bardziej złożone zadania wymagające operowania na liczbach. Wysokie wartości <span class="math inline">\(h_j^2\)</span> (np. 0.76 dla <code>Addition</code>) sugerują dobrą reprezentację tych zmiennych.</p>
-<p>Trzeci czynnik (<code>ML3</code>) można interpretować jako zdolności wzrokowo-przestrzenne i percepcyjne. Najsilniejsze ładunki wystąpiły dla <code>VisualPerception</code> (0.69), <code>PaperFormBoard</code> (0.57), <code>Flags</code> (0.53) oraz <code>SeriesCompletion</code> (0.50). Grupa ta obejmuje zadania związane z manipulacją figurami, rozpoznawaniem wzorów i orientacją przestrzenną.</p>
-<p>Czwarty czynnik (<code>ML4</code>) wydaje się związany z rozpoznawaniem wzrokowym i pamięcią wzrokową. Największe ładunki dotyczą zmiennych takich jak <code>WordRecognition</code> (0.55), <code>NumberRecognition</code> (0.52), <code>FigureRecognition</code> (0.53) czy <code>ObjectNumber</code> (0.57). Sugeruje to wymiar rozpoznawania i szybkiego identyfikowania bodźców wzrokowych.</p>
-<p>Łącznie cztery czynniki wyjaśniają 48% wariancji całkowitej, co w psychometrii jest uznawane za wartość akceptowalną przy tego typu danych. Dopasowanie globalne modelu również jest dobre: RMSEA = 0.038 (z przedziałem ufności 0.016–0.056) wskazuje na bardzo dobre dopasowanie, a Tucker-Lewis Index wynosi 0.951, co również świadczy o wysokiej jakości modelu. Niskie wartości RMSR (0.04) oraz wysoka zgodność dopasowania poza przekątną (0.98) potwierdzają, że model trafnie odwzorowuje strukturę korelacji między zmiennymi.</p>
-<p>Ostatecznie wyniki wskazują, że struktura czteroczynnikowa jest dobrze uzasadniona empirycznie i teoretycznie. Każdy czynnik odpowiada odmiennym zdolnościom poznawczym – werbalnym, numerycznym, przestrzennym i percepcyjno-pamięciowym – a ich interpretacje są zgodne z psychologicznymi ujęciami inteligencji wielowymiarowej.</p>
-<p>Poniżej została przedstawiona macierz wartości bezwzględnych reszt. Jak widać warunek <span class="math inline">\(|R-\hat{R}|&lt;0{,}1\)</span> jest spełniony dla prawie wszystkich reszt.</p>
+<p>Tabela zestawia dla <span class="math inline">\(m = 1, \dots, 8\)</span> kryterium MAP oraz miary dopasowania modelu ML (ich definicje omówiono w podrozdziale o ocenie dopasowania):</p>
+<ul>
+<li>
+<strong>MAP</strong> osiąga minimum przy 4 czynnikach (wartość przy 3 czynnikach jest bardzo zbliżona).</li>
+<li>
+<strong>BIC</strong> jest najmniejszy przy 3, a <strong>SABIC</strong>, który słabiej karze złożoność, przy 5 czynnikach.</li>
+<li>
+<strong>Test <span class="math inline">\(\chi^2\)</span></strong> odrzuca modele z 1–4 czynnikami na poziomie <span class="math inline">\(\alpha = 0{,}05\)</span> (dla <span class="math inline">\(m = 4\)</span>: <span class="math inline">\(p \approx 0{,}02\)</span>), a pierwszy nieodrzucony jest model 5-czynnikowy. Przy <span class="math inline">\(n = 145\)</span> i 186 stopniach swobody jest to jednak test bardzo surowy.</li>
+<li>
+<strong>RMSEA</strong> spada poniżej <span class="math inline">\(0{,}05\)</span> dopiero od <span class="math inline">\(m = 4\)</span> (<span class="math inline">\(0{,}054\)</span> przy trzech i <span class="math inline">\(0{,}038\)</span> przy czterech czynnikach), a dalsze czynniki poprawiają go już nieznacznie. <strong>SRMR</strong> jest poniżej <span class="math inline">\(0{,}05\)</span> już od <span class="math inline">\(m = 3\)</span>, więc w tych danych słabo różnicuje modele kandydujące.</li>
+</ul>
+<p>Kryteria VSS pomijamy, bo zakładają, że każda zmienna ładuje tylko jeden (lub dwa) czynniki. Przy silnym czynniku ogólnym prowadzi to do rozwiązań 1–2-czynnikowych, które nie oddają struktury danych.</p>
+<table class="caption-top table">
+<thead><tr class="header">
+<th>Kryterium</th>
+<th style="text-align: center;">Wskazana liczba czynników</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>Kaiser (<span class="math inline">\(\lambda &gt; 1\)</span>)</td>
+<td style="text-align: center;">5</td>
+</tr>
+<tr class="even">
+<td>Wykres osypiska</td>
+<td style="text-align: center;">4–5</td>
+</tr>
+<tr class="odd">
+<td>Analiza równoległa</td>
+<td style="text-align: center;"><strong>4</strong></td>
+</tr>
+<tr class="even">
+<td>MAP</td>
+<td style="text-align: center;">
+<strong>4</strong> (3 bardzo blisko)</td>
+</tr>
+<tr class="odd">
+<td>BIC</td>
+<td style="text-align: center;">3</td>
+</tr>
+<tr class="even">
+<td>SABIC</td>
+<td style="text-align: center;">5</td>
+</tr>
+<tr class="odd">
+<td>Test <span class="math inline">\(\chi^2\)</span> (<span class="math inline">\(\alpha=0{,}05\)</span>)</td>
+<td style="text-align: center;">5</td>
+</tr>
+<tr class="even">
+<td>RMSEA <span class="math inline">\(&lt; 0{,}05\)</span>
+</td>
+<td style="text-align: center;">od <strong>4</strong>
+</td>
+</tr>
+</tbody>
+</table>
+<p>Kryteria nie są zgodne, ale wyraźnie zawężają wybór do <strong>3, 4 lub 5 czynników</strong>. Dwa kryteria uznawane w literaturze za najbardziej trafne (analiza równoległa i MAP) wskazują 4. Rozstrzygnięcie przyniesie porównanie trzech modeli kandydujących.</p>
+<p><strong>Porównanie modeli kandydujących.</strong></p>
 <div class="cell">
-<details open="" class="code-fold"><summary>Kod</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># macierz reszt (R - R_hat)</span></span>
-<span><span class="va">res_mat</span> <span class="op">&lt;-</span> <span class="va">fa_model</span><span class="op">$</span><span class="va">residual</span></span>
+<details open="" class="code-fold"><summary>Kod</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">modele</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://purrr.tidyverse.org/reference/map.html">map</a></span><span class="op">(</span><span class="fl">3</span><span class="op">:</span><span class="fl">5</span>, \<span class="op">(</span><span class="va">m</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/pkg/psych/man/fa.html">fa</a></span><span class="op">(</span><span class="va">Harman74.cor</span><span class="op">$</span><span class="va">cov</span>, nfactors <span class="op">=</span> <span class="va">m</span>, n.obs <span class="op">=</span> <span class="fl">145</span>,</span>
+<span>                           fm <span class="op">=</span> <span class="st">"ml"</span>, rotate <span class="op">=</span> <span class="st">"varimax"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/names.html">names</a></span><span class="op">(</span><span class="va">modele</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste0</a></span><span class="op">(</span><span class="st">"m = "</span>, <span class="fl">3</span><span class="op">:</span><span class="fl">5</span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># interesuje nas |R - R_hat|</span></span>
-<span><span class="va">res_abs</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">abs</a></span><span class="op">(</span><span class="va">res_mat</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># diagonalna nie jest informacyjna</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/diag.html">diag</a></span><span class="op">(</span><span class="va">res_abs</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="cn">NA</span></span>
-<span></span>
-<span><span class="co"># ramka danych w formacie długim</span></span>
-<span><span class="va">res_df</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/as.data.frame.html">as.data.frame</a></span><span class="op">(</span><span class="va">res_abs</span><span class="op">)</span></span>
-<span><span class="va">res_df</span><span class="op">$</span><span class="va">var1</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/colnames.html">rownames</a></span><span class="op">(</span><span class="va">res_df</span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">res_long</span> <span class="op">&lt;-</span> <span class="va">res_df</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_longer.html">pivot_longer</a></span><span class="op">(</span></span>
-<span>    cols      <span class="op">=</span> <span class="op">-</span><span class="va">var1</span>,</span>
-<span>    names_to  <span class="op">=</span> <span class="st">"var2"</span>,</span>
-<span>    values_to <span class="op">=</span> <span class="st">"resid"</span></span>
-<span>  <span class="op">)</span></span>
-<span></span>
-<span><span class="co"># heatmap</span></span>
-<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">res_long</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">var1</span>, y <span class="op">=</span> <span class="va">var2</span>, fill <span class="op">=</span> <span class="va">resid</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_tile.html">geom_tile</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_text.html">geom_text</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>label <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html">ifelse</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">resid</span><span class="op">)</span>, <span class="st">""</span>, <span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="va">resid</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span><span class="op">)</span>, size <span class="op">=</span> <span class="fl">3</span><span class="op">)</span><span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_gradient.html">scale_fill_gradient</a></span><span class="op">(</span>low <span class="op">=</span> <span class="st">"white"</span>, high <span class="op">=</span> <span class="st">"red"</span>, na.value <span class="op">=</span> <span class="st">"grey90"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/coord_fixed.html">coord_equal</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_discrete.html">scale_x_discrete</a></span><span class="op">(</span>position <span class="op">=</span> <span class="st">"bottom"</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_minimal</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span></span>
-<span>    axis.text.x <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html">element_text</a></span><span class="op">(</span>angle <span class="op">=</span> <span class="fl">45</span>, hjust <span class="op">=</span> <span class="fl">0</span>, vjust <span class="op">=</span> <span class="op">-</span><span class="fl">0.1</span><span class="op">)</span>,</span>
-<span>    axis.title  <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html">element_blank</a></span><span class="op">(</span><span class="op">)</span></span>
-<span>  <span class="op">)</span> <span class="op">+</span></span>
-<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>fill <span class="op">=</span> <span class="fu">latex2exp</span><span class="fu">::</span><span class="fu"><a href="https://www.stefanom.io/latex2exp/reference/TeX.html">TeX</a></span><span class="op">(</span><span class="st">"$|R - \\hat{R}|$"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Kopiuj do schowka" class="code-copy-button"><i class="bi"></i></button></div>
+<span><span class="fu"><a href="https://purrr.tidyverse.org/reference/map_dfr.html">map_dfr</a></span><span class="op">(</span><span class="va">modele</span>, \<span class="op">(</span><span class="va">f</span><span class="op">)</span> <span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html">tibble</a></span><span class="op">(</span></span>
+<span>  `wyj. wariancja` <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">f</span><span class="op">$</span><span class="va">Vaccounted</span><span class="op">[</span><span class="st">"Proportion Var"</span>, <span class="op">]</span><span class="op">)</span>,</span>
+<span>  RMSEA <span class="op">=</span> <span class="va">f</span><span class="op">$</span><span class="va">RMSEA</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span>, TLI <span class="op">=</span> <span class="va">f</span><span class="op">$</span><span class="va">TLI</span>, BIC <span class="op">=</span> <span class="va">f</span><span class="op">$</span><span class="va">BIC</span><span class="op">)</span>,</span>
+<span>  .id <span class="op">=</span> <span class="st">"model"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html">kable</a></span><span class="op">(</span>digits <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div><button title="Kopiuj do schowka" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
-<div>
-<figure class="figure"><p><a href="fa_files/figure-html/unnamed-chunk-6-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img src="fa_files/figure-html/unnamed-chunk-6-1.png" class="img-fluid figure-img" width="1152"></a></p>
-</figure>
+<table class="caption-top table table-sm table-striped small">
+<thead><tr class="header">
+<th style="text-align: left;">model</th>
+<th style="text-align: right;">wyj. wariancja</th>
+<th style="text-align: right;">RMSEA</th>
+<th style="text-align: right;">TLI</th>
+<th style="text-align: right;">BIC</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">m = 3</td>
+<td style="text-align: right;">0.436</td>
+<td style="text-align: right;">0.054</td>
+<td style="text-align: right;">0.905</td>
+<td style="text-align: right;">-734.593</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">m = 4</td>
+<td style="text-align: right;">0.478</td>
+<td style="text-align: right;">0.038</td>
+<td style="text-align: right;">0.951</td>
+<td style="text-align: right;">-698.989</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">m = 5</td>
+<td style="text-align: right;">0.503</td>
+<td style="text-align: right;">0.029</td>
+<td style="text-align: right;">0.972</td>
+<td style="text-align: right;">-639.317</td>
+</tr>
+</tbody>
+</table>
 </div>
 </div>
-</div>
-<p>Dla większej czytelności przedstawiamy ładunki czynnikowe po rotacji varimax w formie tabelarycznej, z wyciętymi ładunkami o niskich wartościach.</p>
 <div class="cell">
-<details open="" class="code-fold"><summary>Kod</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">model_parameters</span><span class="op">(</span><span class="va">fa_model</span>, sort <span class="op">=</span> <span class="cn">TRUE</span>, threshold <span class="op">=</span> <span class="st">"max"</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span> </span>
-<span>  <span class="fu"><a href="https://easystats.github.io/insight/reference/display.html">print_html</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Kopiuj do schowka" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>Kod</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">model_parameters</span><span class="op">(</span><span class="va">modele</span><span class="op">[[</span><span class="st">"m = 3"</span><span class="op">]</span><span class="op">]</span>, sort <span class="op">=</span> <span class="cn">TRUE</span>, threshold <span class="op">=</span> <span class="st">"max"</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://easystats.github.io/insight/reference/display.html">print_html</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Kopiuj do schowka" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
-<div id="vuoyfhbwnp" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#vuoyfhbwnp table {
+<div id="vesuudvljo" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#vesuudvljo table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#vuoyfhbwnp thead, #vuoyfhbwnp tbody, #vuoyfhbwnp tfoot, #vuoyfhbwnp tr, #vuoyfhbwnp td, #vuoyfhbwnp th {
+#vesuudvljo thead, #vesuudvljo tbody, #vesuudvljo tfoot, #vesuudvljo tr, #vesuudvljo td, #vesuudvljo th {
   border-style: none;
 }
 
-#vuoyfhbwnp p {
+#vesuudvljo p {
   margin: 0;
   padding: 0;
 }
 
-#vuoyfhbwnp .gt_table {
+#vesuudvljo .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1415,12 +1491,12 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   border-left-color: #D3D3D3;
 }
 
-#vuoyfhbwnp .gt_caption {
+#vesuudvljo .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#vuoyfhbwnp .gt_title {
+#vesuudvljo .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1432,7 +1508,7 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   border-bottom-width: 0;
 }
 
-#vuoyfhbwnp .gt_subtitle {
+#vesuudvljo .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1444,7 +1520,7 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   border-top-width: 0;
 }
 
-#vuoyfhbwnp .gt_heading {
+#vesuudvljo .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1456,13 +1532,13 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   border-right-color: #D3D3D3;
 }
 
-#vuoyfhbwnp .gt_bottom_border {
+#vesuudvljo .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#vuoyfhbwnp .gt_col_headings {
+#vesuudvljo .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1477,7 +1553,7 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   border-right-color: #D3D3D3;
 }
 
-#vuoyfhbwnp .gt_col_heading {
+#vesuudvljo .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1497,7 +1573,7 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   overflow-x: hidden;
 }
 
-#vuoyfhbwnp .gt_column_spanner_outer {
+#vesuudvljo .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1509,15 +1585,15 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   padding-right: 4px;
 }
 
-#vuoyfhbwnp .gt_column_spanner_outer:first-child {
+#vesuudvljo .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#vuoyfhbwnp .gt_column_spanner_outer:last-child {
+#vesuudvljo .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#vuoyfhbwnp .gt_column_spanner {
+#vesuudvljo .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1529,11 +1605,11 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   width: 100%;
 }
 
-#vuoyfhbwnp .gt_spanner_row {
+#vesuudvljo .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#vuoyfhbwnp .gt_group_heading {
+#vesuudvljo .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1559,7 +1635,7 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   text-align: left;
 }
 
-#vuoyfhbwnp .gt_empty_group_heading {
+#vesuudvljo .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1574,15 +1650,15 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   vertical-align: middle;
 }
 
-#vuoyfhbwnp .gt_from_md > :first-child {
+#vesuudvljo .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#vuoyfhbwnp .gt_from_md > :last-child {
+#vesuudvljo .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#vuoyfhbwnp .gt_row {
+#vesuudvljo .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1601,7 +1677,7 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   overflow-x: hidden;
 }
 
-#vuoyfhbwnp .gt_stub {
+#vesuudvljo .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1614,7 +1690,7 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   padding-right: 5px;
 }
 
-#vuoyfhbwnp .gt_stub_row_group {
+#vesuudvljo .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1628,15 +1704,15 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   vertical-align: top;
 }
 
-#vuoyfhbwnp .gt_row_group_first td {
+#vesuudvljo .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#vuoyfhbwnp .gt_row_group_first th {
+#vesuudvljo .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#vuoyfhbwnp .gt_summary_row {
+#vesuudvljo .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1646,16 +1722,16 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   padding-right: 5px;
 }
 
-#vuoyfhbwnp .gt_first_summary_row {
+#vesuudvljo .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#vuoyfhbwnp .gt_first_summary_row.thick {
+#vesuudvljo .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#vuoyfhbwnp .gt_last_summary_row {
+#vesuudvljo .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1665,7 +1741,7 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   border-bottom-color: #D3D3D3;
 }
 
-#vuoyfhbwnp .gt_grand_summary_row {
+#vesuudvljo .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1675,7 +1751,7 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   padding-right: 5px;
 }
 
-#vuoyfhbwnp .gt_first_grand_summary_row {
+#vesuudvljo .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1685,7 +1761,7 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   border-top-color: #D3D3D3;
 }
 
-#vuoyfhbwnp .gt_last_grand_summary_row_top {
+#vesuudvljo .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1695,11 +1771,11 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   border-bottom-color: #D3D3D3;
 }
 
-#vuoyfhbwnp .gt_striped {
+#vesuudvljo .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#vuoyfhbwnp .gt_table_body {
+#vesuudvljo .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1708,7 +1784,7 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   border-bottom-color: #D3D3D3;
 }
 
-#vuoyfhbwnp .gt_footnotes {
+#vesuudvljo .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1722,7 +1798,7 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   border-right-color: #D3D3D3;
 }
 
-#vuoyfhbwnp .gt_footnote {
+#vesuudvljo .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1731,7 +1807,7 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   padding-right: 5px;
 }
 
-#vuoyfhbwnp .gt_sourcenotes {
+#vesuudvljo .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1745,7 +1821,7 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   border-right-color: #D3D3D3;
 }
 
-#vuoyfhbwnp .gt_sourcenote {
+#vesuudvljo .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1753,86 +1829,85 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   padding-right: 5px;
 }
 
-#vuoyfhbwnp .gt_left {
+#vesuudvljo .gt_left {
   text-align: left;
 }
 
-#vuoyfhbwnp .gt_center {
+#vesuudvljo .gt_center {
   text-align: center;
 }
 
-#vuoyfhbwnp .gt_right {
+#vesuudvljo .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#vuoyfhbwnp .gt_font_normal {
+#vesuudvljo .gt_font_normal {
   font-weight: normal;
 }
 
-#vuoyfhbwnp .gt_font_bold {
+#vesuudvljo .gt_font_bold {
   font-weight: bold;
 }
 
-#vuoyfhbwnp .gt_font_italic {
+#vesuudvljo .gt_font_italic {
   font-style: italic;
 }
 
-#vuoyfhbwnp .gt_super {
+#vesuudvljo .gt_super {
   font-size: 65%;
 }
 
-#vuoyfhbwnp .gt_footnote_marks {
+#vesuudvljo .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#vuoyfhbwnp .gt_asterisk {
+#vesuudvljo .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#vuoyfhbwnp .gt_indent_1 {
+#vesuudvljo .gt_indent_1 {
   text-indent: 5px;
 }
 
-#vuoyfhbwnp .gt_indent_2 {
+#vesuudvljo .gt_indent_2 {
   text-indent: 10px;
 }
 
-#vuoyfhbwnp .gt_indent_3 {
+#vesuudvljo .gt_indent_3 {
   text-indent: 15px;
 }
 
-#vuoyfhbwnp .gt_indent_4 {
+#vesuudvljo .gt_indent_4 {
   text-indent: 20px;
 }
 
-#vuoyfhbwnp .gt_indent_5 {
+#vesuudvljo .gt_indent_5 {
   text-indent: 25px;
 }
 
-#vuoyfhbwnp .katex-display {
+#vesuudvljo .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#vuoyfhbwnp div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#vesuudvljo div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
 <table class="gt_table caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
 <thead>
 <tr class="gt_heading header">
-<td colspan="7" class="gt_heading gt_title gt_font_normal gt_bottom_border">Rotated loadings from Factor Analysis (varimax-rotation)</td>
+<td colspan="6" class="gt_heading gt_title gt_font_normal gt_bottom_border">Rotated loadings from Factor Analysis (varimax-rotation)</td>
 </tr>
 <tr class="gt_col_headings even">
 <th id="Variable" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Variable</th>
 <th id="ML1" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col">ML1</th>
 <th id="ML3" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col">ML3</th>
 <th id="ML2" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col">ML2</th>
-<th id="ML4" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col">ML4</th>
 <th id="Complexity" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col">Complexity</th>
 <th id="Uniqueness" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col">Uniqueness</th>
 </tr>
@@ -1840,38 +1915,34 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
 <tbody class="gt_table_body">
 <tr class="odd">
 <td class="gt_row gt_left" headers="Variable">WordMeaning</td>
-<td class="gt_row gt_center" headers="ML1">0.81</td>
+<td class="gt_row gt_center" headers="ML1">0.82</td>
 <td class="gt_row gt_center" headers="ML3"></td>
 <td class="gt_row gt_center" headers="ML2"></td>
-<td class="gt_row gt_center" headers="ML4"></td>
-<td class="gt_row gt_center" headers="Complexity">1.30</td>
+<td class="gt_row gt_center" headers="Complexity">1.21</td>
 <td class="gt_row gt_center" headers="Uniqueness">0.26</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="Variable">SentenceCompletion</td>
-<td class="gt_row gt_center" headers="ML1">0.81</td>
+<td class="gt_row gt_center" headers="ML1">0.80</td>
 <td class="gt_row gt_center" headers="ML3"></td>
 <td class="gt_row gt_center" headers="ML2"></td>
-<td class="gt_row gt_center" headers="ML4"></td>
-<td class="gt_row gt_center" headers="Complexity">1.21</td>
-<td class="gt_row gt_center" headers="Uniqueness">0.28</td>
+<td class="gt_row gt_center" headers="Complexity">1.18</td>
+<td class="gt_row gt_center" headers="Uniqueness">0.30</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="Variable">PargraphComprehension</td>
-<td class="gt_row gt_center" headers="ML1">0.77</td>
+<td class="gt_row gt_center" headers="ML1">0.78</td>
 <td class="gt_row gt_center" headers="ML3"></td>
 <td class="gt_row gt_center" headers="ML2"></td>
-<td class="gt_row gt_center" headers="ML4"></td>
-<td class="gt_row gt_center" headers="Complexity">1.35</td>
-<td class="gt_row gt_center" headers="Uniqueness">0.31</td>
+<td class="gt_row gt_center" headers="Complexity">1.25</td>
+<td class="gt_row gt_center" headers="Uniqueness">0.32</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="Variable">GeneralInformation</td>
-<td class="gt_row gt_center" headers="ML1">0.74</td>
+<td class="gt_row gt_center" headers="ML1">0.75</td>
 <td class="gt_row gt_center" headers="ML3"></td>
 <td class="gt_row gt_center" headers="ML2"></td>
-<td class="gt_row gt_center" headers="ML4"></td>
-<td class="gt_row gt_center" headers="Complexity">1.39</td>
+<td class="gt_row gt_center" headers="Complexity">1.34</td>
 <td class="gt_row gt_center" headers="Uniqueness">0.35</td>
 </tr>
 <tr class="odd">
@@ -1879,223 +1950,187 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
 <td class="gt_row gt_center" headers="ML1">0.57</td>
 <td class="gt_row gt_center" headers="ML3"></td>
 <td class="gt_row gt_center" headers="ML2"></td>
-<td class="gt_row gt_center" headers="ML4"></td>
-<td class="gt_row gt_center" headers="Complexity">2.17</td>
-<td class="gt_row gt_center" headers="Uniqueness">0.49</td>
+<td class="gt_row gt_center" headers="Complexity">2.04</td>
+<td class="gt_row gt_center" headers="Uniqueness">0.50</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="Variable">VisualPerception</td>
 <td class="gt_row gt_center" headers="ML1"></td>
-<td class="gt_row gt_center" headers="ML3">0.69</td>
+<td class="gt_row gt_center" headers="ML3">0.66</td>
 <td class="gt_row gt_center" headers="ML2"></td>
-<td class="gt_row gt_center" headers="ML4"></td>
-<td class="gt_row gt_center" headers="Complexity">1.38</td>
-<td class="gt_row gt_center" headers="Uniqueness">0.44</td>
+<td class="gt_row gt_center" headers="Complexity">1.34</td>
+<td class="gt_row gt_center" headers="Uniqueness">0.50</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="Variable">PaperFormBoard</td>
 <td class="gt_row gt_center" headers="ML1"></td>
-<td class="gt_row gt_center" headers="ML3">0.57</td>
+<td class="gt_row gt_center" headers="ML3">0.56</td>
 <td class="gt_row gt_center" headers="ML2"></td>
-<td class="gt_row gt_center" headers="ML4"></td>
-<td class="gt_row gt_center" headers="Complexity">1.20</td>
-<td class="gt_row gt_center" headers="Uniqueness">0.64</td>
+<td class="gt_row gt_center" headers="Complexity">1.13</td>
+<td class="gt_row gt_center" headers="Uniqueness">0.66</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="Variable">Flags</td>
+<td class="gt_row gt_left" headers="Variable">FigureRecognition</td>
 <td class="gt_row gt_center" headers="ML1"></td>
-<td class="gt_row gt_center" headers="ML3">0.53</td>
+<td class="gt_row gt_center" headers="ML3">0.56</td>
 <td class="gt_row gt_center" headers="ML2"></td>
-<td class="gt_row gt_center" headers="ML4"></td>
-<td class="gt_row gt_center" headers="Complexity">1.51</td>
-<td class="gt_row gt_center" headers="Uniqueness">0.65</td>
+<td class="gt_row gt_center" headers="Complexity">1.30</td>
+<td class="gt_row gt_center" headers="Uniqueness">0.64</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="Variable">SeriesCompletion</td>
 <td class="gt_row gt_center" headers="ML1"></td>
-<td class="gt_row gt_center" headers="ML3">0.50</td>
+<td class="gt_row gt_center" headers="ML3">0.53</td>
 <td class="gt_row gt_center" headers="ML2"></td>
-<td class="gt_row gt_center" headers="ML4"></td>
-<td class="gt_row gt_center" headers="Complexity">2.87</td>
+<td class="gt_row gt_center" headers="Complexity">2.41</td>
 <td class="gt_row gt_center" headers="Uniqueness">0.50</td>
 </tr>
 <tr class="even">
-<td class="gt_row gt_left" headers="Variable">Cubes</td>
+<td class="gt_row gt_left" headers="Variable">Flags</td>
 <td class="gt_row gt_center" headers="ML1"></td>
-<td class="gt_row gt_center" headers="ML3">0.44</td>
+<td class="gt_row gt_center" headers="ML3">0.49</td>
 <td class="gt_row gt_center" headers="ML2"></td>
-<td class="gt_row gt_center" headers="ML4"></td>
-<td class="gt_row gt_center" headers="Complexity">1.33</td>
-<td class="gt_row gt_center" headers="Uniqueness">0.78</td>
+<td class="gt_row gt_center" headers="Complexity">1.57</td>
+<td class="gt_row gt_center" headers="Uniqueness">0.69</td>
 </tr>
 <tr class="odd">
-<td class="gt_row gt_left" headers="Variable">Deduction</td>
-<td class="gt_row gt_center" headers="ML1"></td>
-<td class="gt_row gt_center" headers="ML3">0.40</td>
-<td class="gt_row gt_center" headers="ML2"></td>
-<td class="gt_row gt_center" headers="ML4"></td>
-<td class="gt_row gt_center" headers="Complexity">3.05</td>
-<td class="gt_row gt_center" headers="Uniqueness">0.59</td>
-</tr>
-<tr class="even">
 <td class="gt_row gt_left" headers="Variable">ProblemReasoning</td>
 <td class="gt_row gt_center" headers="ML1"></td>
-<td class="gt_row gt_center" headers="ML3">0.40</td>
+<td class="gt_row gt_center" headers="ML3">0.47</td>
 <td class="gt_row gt_center" headers="ML2"></td>
-<td class="gt_row gt_center" headers="ML4"></td>
-<td class="gt_row gt_center" headers="Complexity">3.08</td>
+<td class="gt_row gt_center" headers="Complexity">2.24</td>
 <td class="gt_row gt_center" headers="Uniqueness">0.60</td>
 </tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Variable">Deduction</td>
+<td class="gt_row gt_center" headers="ML1"></td>
+<td class="gt_row gt_center" headers="ML3">0.47</td>
+<td class="gt_row gt_center" headers="ML2"></td>
+<td class="gt_row gt_center" headers="Complexity">2.25</td>
+<td class="gt_row gt_center" headers="Uniqueness">0.59</td>
+</tr>
 <tr class="odd">
+<td class="gt_row gt_left" headers="Variable">Cubes</td>
+<td class="gt_row gt_center" headers="ML1"></td>
+<td class="gt_row gt_center" headers="ML3">0.43</td>
+<td class="gt_row gt_center" headers="ML2"></td>
+<td class="gt_row gt_center" headers="Complexity">1.27</td>
+<td class="gt_row gt_center" headers="Uniqueness">0.79</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Variable">NumberFigure</td>
+<td class="gt_row gt_center" headers="ML1"></td>
+<td class="gt_row gt_center" headers="ML3">0.43</td>
+<td class="gt_row gt_center" headers="ML2"></td>
+<td class="gt_row gt_center" headers="Complexity">2.03</td>
+<td class="gt_row gt_center" headers="Uniqueness">0.64</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Variable">FigureWord</td>
+<td class="gt_row gt_center" headers="ML1"></td>
+<td class="gt_row gt_center" headers="ML3">0.35</td>
+<td class="gt_row gt_center" headers="ML2"></td>
+<td class="gt_row gt_center" headers="Complexity">2.24</td>
+<td class="gt_row gt_center" headers="Uniqueness">0.79</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Variable">NumberRecognition</td>
+<td class="gt_row gt_center" headers="ML1"></td>
+<td class="gt_row gt_center" headers="ML3">0.30</td>
+<td class="gt_row gt_center" headers="ML2"></td>
+<td class="gt_row gt_center" headers="Complexity">2.31</td>
+<td class="gt_row gt_center" headers="Uniqueness">0.85</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Variable">WordRecognition</td>
+<td class="gt_row gt_center" headers="ML1"></td>
+<td class="gt_row gt_center" headers="ML3">0.25</td>
+<td class="gt_row gt_center" headers="ML2"></td>
+<td class="gt_row gt_center" headers="Complexity">2.93</td>
+<td class="gt_row gt_center" headers="Uniqueness">0.84</td>
+</tr>
+<tr class="even">
 <td class="gt_row gt_left" headers="Variable">Addition</td>
 <td class="gt_row gt_center" headers="ML1"></td>
 <td class="gt_row gt_center" headers="ML3"></td>
-<td class="gt_row gt_center" headers="ML2">0.83</td>
-<td class="gt_row gt_center" headers="ML4"></td>
-<td class="gt_row gt_center" headers="Complexity">1.21</td>
-<td class="gt_row gt_center" headers="Uniqueness">0.24</td>
+<td class="gt_row gt_center" headers="ML2">0.87</td>
+<td class="gt_row gt_center" headers="Complexity">1.11</td>
+<td class="gt_row gt_center" headers="Uniqueness">0.20</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td class="gt_row gt_left" headers="Variable">CountingDots</td>
 <td class="gt_row gt_center" headers="ML1"></td>
 <td class="gt_row gt_center" headers="ML3"></td>
-<td class="gt_row gt_center" headers="ML2">0.72</td>
-<td class="gt_row gt_center" headers="ML4"></td>
-<td class="gt_row gt_center" headers="Complexity">1.21</td>
-<td class="gt_row gt_center" headers="Uniqueness">0.44</td>
-</tr>
-<tr class="odd">
-<td class="gt_row gt_left" headers="Variable">StraightCurvedCapitals</td>
-<td class="gt_row gt_center" headers="ML1"></td>
-<td class="gt_row gt_center" headers="ML3"></td>
-<td class="gt_row gt_center" headers="ML2">0.53</td>
-<td class="gt_row gt_center" headers="ML4"></td>
-<td class="gt_row gt_center" headers="Complexity">2.27</td>
+<td class="gt_row gt_center" headers="ML2">0.69</td>
+<td class="gt_row gt_center" headers="Complexity">1.14</td>
 <td class="gt_row gt_center" headers="Uniqueness">0.49</td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_left" headers="Variable">Code</td>
 <td class="gt_row gt_center" headers="ML1"></td>
 <td class="gt_row gt_center" headers="ML3"></td>
-<td class="gt_row gt_center" headers="ML2">0.51</td>
-<td class="gt_row gt_center" headers="ML4"></td>
-<td class="gt_row gt_center" headers="Complexity">2.25</td>
-<td class="gt_row gt_center" headers="Uniqueness">0.55</td>
+<td class="gt_row gt_center" headers="ML2">0.57</td>
+<td class="gt_row gt_center" headers="Complexity">1.55</td>
+<td class="gt_row gt_center" headers="Uniqueness">0.59</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="Variable">ArithmeticProblems</td>
 <td class="gt_row gt_center" headers="ML1"></td>
 <td class="gt_row gt_center" headers="ML3"></td>
-<td class="gt_row gt_center" headers="ML2">0.50</td>
-<td class="gt_row gt_center" headers="ML4"></td>
-<td class="gt_row gt_center" headers="Complexity">2.83</td>
+<td class="gt_row gt_center" headers="ML2">0.55</td>
+<td class="gt_row gt_center" headers="Complexity">2.14</td>
 <td class="gt_row gt_center" headers="Uniqueness">0.50</td>
 </tr>
 <tr class="even">
+<td class="gt_row gt_left" headers="Variable">StraightCurvedCapitals</td>
+<td class="gt_row gt_center" headers="ML1"></td>
+<td class="gt_row gt_center" headers="ML3"></td>
+<td class="gt_row gt_center" headers="ML2">0.50</td>
+<td class="gt_row gt_center" headers="Complexity">2.19</td>
+<td class="gt_row gt_center" headers="Uniqueness">0.57</td>
+</tr>
+<tr class="odd">
 <td class="gt_row gt_left" headers="Variable">NumericalPuzzles</td>
 <td class="gt_row gt_center" headers="ML1"></td>
 <td class="gt_row gt_center" headers="ML3"></td>
-<td class="gt_row gt_center" headers="ML2">0.44</td>
-<td class="gt_row gt_center" headers="ML4"></td>
-<td class="gt_row gt_center" headers="Complexity">2.84</td>
+<td class="gt_row gt_center" headers="ML2">0.47</td>
+<td class="gt_row gt_center" headers="Complexity">2.26</td>
 <td class="gt_row gt_center" headers="Uniqueness">0.58</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td class="gt_row gt_left" headers="Variable">ObjectNumber</td>
 <td class="gt_row gt_center" headers="ML1"></td>
 <td class="gt_row gt_center" headers="ML3"></td>
-<td class="gt_row gt_center" headers="ML2"></td>
-<td class="gt_row gt_center" headers="ML4">0.57</td>
-<td class="gt_row gt_center" headers="Complexity">1.45</td>
-<td class="gt_row gt_center" headers="Uniqueness">0.60</td>
-</tr>
-<tr class="even">
-<td class="gt_row gt_left" headers="Variable">WordRecognition</td>
-<td class="gt_row gt_center" headers="ML1"></td>
-<td class="gt_row gt_center" headers="ML3"></td>
-<td class="gt_row gt_center" headers="ML2"></td>
-<td class="gt_row gt_center" headers="ML4">0.55</td>
-<td class="gt_row gt_center" headers="Complexity">1.32</td>
-<td class="gt_row gt_center" headers="Uniqueness">0.65</td>
-</tr>
-<tr class="odd">
-<td class="gt_row gt_left" headers="Variable">FigureRecognition</td>
-<td class="gt_row gt_center" headers="ML1"></td>
-<td class="gt_row gt_center" headers="ML3"></td>
-<td class="gt_row gt_center" headers="ML2"></td>
-<td class="gt_row gt_center" headers="ML4">0.53</td>
-<td class="gt_row gt_center" headers="Complexity">1.96</td>
-<td class="gt_row gt_center" headers="Uniqueness">0.55</td>
-</tr>
-<tr class="even">
-<td class="gt_row gt_left" headers="Variable">NumberRecognition</td>
-<td class="gt_row gt_center" headers="ML1"></td>
-<td class="gt_row gt_center" headers="ML3"></td>
-<td class="gt_row gt_center" headers="ML2"></td>
-<td class="gt_row gt_center" headers="ML4">0.52</td>
-<td class="gt_row gt_center" headers="Complexity">1.26</td>
-<td class="gt_row gt_center" headers="Uniqueness">0.70</td>
-</tr>
-<tr class="odd">
-<td class="gt_row gt_left" headers="Variable">NumberFigure</td>
-<td class="gt_row gt_center" headers="ML1"></td>
-<td class="gt_row gt_center" headers="ML3"></td>
-<td class="gt_row gt_center" headers="ML2"></td>
-<td class="gt_row gt_center" headers="ML4">0.46</td>
-<td class="gt_row gt_center" headers="Complexity">2.62</td>
-<td class="gt_row gt_center" headers="Uniqueness">0.59</td>
-</tr>
-<tr class="even">
-<td class="gt_row gt_left" headers="Variable">FigureWord</td>
-<td class="gt_row gt_center" headers="ML1"></td>
-<td class="gt_row gt_center" headers="ML3"></td>
-<td class="gt_row gt_center" headers="ML2"></td>
-<td class="gt_row gt_center" headers="ML4">0.37</td>
-<td class="gt_row gt_center" headers="Complexity">2.56</td>
-<td class="gt_row gt_center" headers="Uniqueness">0.76</td>
+<td class="gt_row gt_center" headers="ML2">0.34</td>
+<td class="gt_row gt_center" headers="Complexity">2.44</td>
+<td class="gt_row gt_center" headers="Uniqueness">0.78</td>
 </tr>
 </tbody>
 <tfoot><tr class="gt_sourcenotes odd">
-<td colspan="7" class="gt_sourcenote">The 4 latent factors (varimax rotation) accounted for 47.78% of the total variance of the original data (ML1 = 15.20%, ML3 = 11.97%, ML2 = 11.07%, ML4 = 9.54%).</td>
+<td colspan="6" class="gt_sourcenote">The 3 latent factors (varimax rotation) accounted for 43.65% of the total variance of the original data (ML1 = 15.84%, ML3 = 14.53%, ML2 = 13.28%).</td>
 </tr></tfoot>
 </table>
 </div>
 </div>
-</div>
-<p>Możemy też przedstawić model graficznie.</p>
-<div class="cell">
-<details open="" class="code-fold"><summary>Kod</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/pkg/psych/man/fa.diagram.html">fa.diagram</a></span><span class="op">(</span><span class="va">fa_model</span>, marg <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">1</span>,<span class="fl">5</span>,<span class="fl">1</span>,<span class="fl">1</span><span class="op">)</span>, rsize <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></code></pre></div><button title="Kopiuj do schowka" class="code-copy-button"><i class="bi"></i></button></div>
+<details open="" class="code-fold"><summary>Kod</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">model_parameters</span><span class="op">(</span><span class="va">modele</span><span class="op">[[</span><span class="st">"m = 5"</span><span class="op">]</span><span class="op">]</span>, sort <span class="op">=</span> <span class="cn">TRUE</span>, threshold <span class="op">=</span> <span class="st">"max"</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu"><a href="https://easystats.github.io/insight/reference/display.html">print_html</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Kopiuj do schowka" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
-<div>
-<figure class="figure"><p><a href="fa_files/figure-html/unnamed-chunk-8-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3"><img src="fa_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid figure-img" width="1152"></a></p>
-</figure>
-</div>
-</div>
-</div>
-<p>Można spróbować estymować model z pięcioma czynnikami, co odpowiadałoby pierwotnemu rozpoznaniu obszarów.</p>
-<div class="cell">
-<details open="" class="code-fold"><summary>Kod</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">fa_model_5</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/psych/man/fa.html">fa</a></span><span class="op">(</span><span class="va">Harman74.cor</span><span class="op">$</span><span class="va">cov</span>, nfactors <span class="op">=</span> <span class="fl">5</span>, n.obs <span class="op">=</span> <span class="fl">145</span>, </span>
-<span>                 fm <span class="op">=</span> <span class="st">"ml"</span>, rotate <span class="op">=</span> <span class="st">"varimax"</span><span class="op">)</span></span>
-<span><span class="fu">model_parameters</span><span class="op">(</span><span class="va">fa_model_5</span>, sort <span class="op">=</span> <span class="cn">TRUE</span>, threshold <span class="op">=</span> <span class="st">"max"</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span> </span>
-<span>  <span class="fu"><a href="https://easystats.github.io/insight/reference/display.html">print_html</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Kopiuj do schowka" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div class="cell-output-display">
-<div id="wkvwbswxbj" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#wkvwbswxbj table {
+<div id="vzuiyorwdy" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#vzuiyorwdy table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#wkvwbswxbj thead, #wkvwbswxbj tbody, #wkvwbswxbj tfoot, #wkvwbswxbj tr, #wkvwbswxbj td, #wkvwbswxbj th {
+#vzuiyorwdy thead, #vzuiyorwdy tbody, #vzuiyorwdy tfoot, #vzuiyorwdy tr, #vzuiyorwdy td, #vzuiyorwdy th {
   border-style: none;
 }
 
-#wkvwbswxbj p {
+#vzuiyorwdy p {
   margin: 0;
   padding: 0;
 }
 
-#wkvwbswxbj .gt_table {
+#vzuiyorwdy .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -2121,12 +2156,12 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   border-left-color: #D3D3D3;
 }
 
-#wkvwbswxbj .gt_caption {
+#vzuiyorwdy .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#wkvwbswxbj .gt_title {
+#vzuiyorwdy .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -2138,7 +2173,7 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   border-bottom-width: 0;
 }
 
-#wkvwbswxbj .gt_subtitle {
+#vzuiyorwdy .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -2150,7 +2185,7 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   border-top-width: 0;
 }
 
-#wkvwbswxbj .gt_heading {
+#vzuiyorwdy .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -2162,13 +2197,13 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   border-right-color: #D3D3D3;
 }
 
-#wkvwbswxbj .gt_bottom_border {
+#vzuiyorwdy .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#wkvwbswxbj .gt_col_headings {
+#vzuiyorwdy .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2183,7 +2218,7 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   border-right-color: #D3D3D3;
 }
 
-#wkvwbswxbj .gt_col_heading {
+#vzuiyorwdy .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2203,7 +2238,7 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   overflow-x: hidden;
 }
 
-#wkvwbswxbj .gt_column_spanner_outer {
+#vzuiyorwdy .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2215,15 +2250,15 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   padding-right: 4px;
 }
 
-#wkvwbswxbj .gt_column_spanner_outer:first-child {
+#vzuiyorwdy .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#wkvwbswxbj .gt_column_spanner_outer:last-child {
+#vzuiyorwdy .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#wkvwbswxbj .gt_column_spanner {
+#vzuiyorwdy .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -2235,11 +2270,11 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   width: 100%;
 }
 
-#wkvwbswxbj .gt_spanner_row {
+#vzuiyorwdy .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#wkvwbswxbj .gt_group_heading {
+#vzuiyorwdy .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2265,7 +2300,7 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   text-align: left;
 }
 
-#wkvwbswxbj .gt_empty_group_heading {
+#vzuiyorwdy .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -2280,15 +2315,15 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   vertical-align: middle;
 }
 
-#wkvwbswxbj .gt_from_md > :first-child {
+#vzuiyorwdy .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#wkvwbswxbj .gt_from_md > :last-child {
+#vzuiyorwdy .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#wkvwbswxbj .gt_row {
+#vzuiyorwdy .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2307,7 +2342,7 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   overflow-x: hidden;
 }
 
-#wkvwbswxbj .gt_stub {
+#vzuiyorwdy .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2320,7 +2355,7 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   padding-right: 5px;
 }
 
-#wkvwbswxbj .gt_stub_row_group {
+#vzuiyorwdy .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2334,15 +2369,15 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   vertical-align: top;
 }
 
-#wkvwbswxbj .gt_row_group_first td {
+#vzuiyorwdy .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#wkvwbswxbj .gt_row_group_first th {
+#vzuiyorwdy .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#wkvwbswxbj .gt_summary_row {
+#vzuiyorwdy .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2352,16 +2387,16 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   padding-right: 5px;
 }
 
-#wkvwbswxbj .gt_first_summary_row {
+#vzuiyorwdy .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#wkvwbswxbj .gt_first_summary_row.thick {
+#vzuiyorwdy .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#wkvwbswxbj .gt_last_summary_row {
+#vzuiyorwdy .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2371,7 +2406,7 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   border-bottom-color: #D3D3D3;
 }
 
-#wkvwbswxbj .gt_grand_summary_row {
+#vzuiyorwdy .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2381,7 +2416,7 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   padding-right: 5px;
 }
 
-#wkvwbswxbj .gt_first_grand_summary_row {
+#vzuiyorwdy .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2391,7 +2426,7 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   border-top-color: #D3D3D3;
 }
 
-#wkvwbswxbj .gt_last_grand_summary_row_top {
+#vzuiyorwdy .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2401,11 +2436,11 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   border-bottom-color: #D3D3D3;
 }
 
-#wkvwbswxbj .gt_striped {
+#vzuiyorwdy .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#wkvwbswxbj .gt_table_body {
+#vzuiyorwdy .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2414,7 +2449,7 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   border-bottom-color: #D3D3D3;
 }
 
-#wkvwbswxbj .gt_footnotes {
+#vzuiyorwdy .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2428,7 +2463,7 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   border-right-color: #D3D3D3;
 }
 
-#wkvwbswxbj .gt_footnote {
+#vzuiyorwdy .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -2437,7 +2472,7 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   padding-right: 5px;
 }
 
-#wkvwbswxbj .gt_sourcenotes {
+#vzuiyorwdy .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2451,7 +2486,7 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   border-right-color: #D3D3D3;
 }
 
-#wkvwbswxbj .gt_sourcenote {
+#vzuiyorwdy .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -2459,72 +2494,72 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
   padding-right: 5px;
 }
 
-#wkvwbswxbj .gt_left {
+#vzuiyorwdy .gt_left {
   text-align: left;
 }
 
-#wkvwbswxbj .gt_center {
+#vzuiyorwdy .gt_center {
   text-align: center;
 }
 
-#wkvwbswxbj .gt_right {
+#vzuiyorwdy .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#wkvwbswxbj .gt_font_normal {
+#vzuiyorwdy .gt_font_normal {
   font-weight: normal;
 }
 
-#wkvwbswxbj .gt_font_bold {
+#vzuiyorwdy .gt_font_bold {
   font-weight: bold;
 }
 
-#wkvwbswxbj .gt_font_italic {
+#vzuiyorwdy .gt_font_italic {
   font-style: italic;
 }
 
-#wkvwbswxbj .gt_super {
+#vzuiyorwdy .gt_super {
   font-size: 65%;
 }
 
-#wkvwbswxbj .gt_footnote_marks {
+#vzuiyorwdy .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#wkvwbswxbj .gt_asterisk {
+#vzuiyorwdy .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#wkvwbswxbj .gt_indent_1 {
+#vzuiyorwdy .gt_indent_1 {
   text-indent: 5px;
 }
 
-#wkvwbswxbj .gt_indent_2 {
+#vzuiyorwdy .gt_indent_2 {
   text-indent: 10px;
 }
 
-#wkvwbswxbj .gt_indent_3 {
+#vzuiyorwdy .gt_indent_3 {
   text-indent: 15px;
 }
 
-#wkvwbswxbj .gt_indent_4 {
+#vzuiyorwdy .gt_indent_4 {
   text-indent: 20px;
 }
 
-#wkvwbswxbj .gt_indent_5 {
+#vzuiyorwdy .gt_indent_5 {
   text-indent: 25px;
 }
 
-#wkvwbswxbj .katex-display {
+#vzuiyorwdy .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#wkvwbswxbj div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#vzuiyorwdy div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -2793,7 +2828,835 @@ Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pr
 </div>
 </div>
 </div>
-<p>Choć wzrósł nieco poziom wyjaśnionej wariancji przez czynniki, to jednak rozwiązanie, w którym występują pojedyncze zmienne jako czynnik nie są pożądane. Dlatego pozostaniemy przy rozwiązaniu z czterema czynnikami.</p>
+<ul>
+<li>
+<strong>Model 5-czynnikowy</strong> wyjaśnia 50% wariancji wobec 48% w modelu 4-czynnikowym, ale piąty czynnik tworzy praktycznie jedna zmienna (StraightCurvedCapitals, ładunek <span class="math inline">\(0{,}56\)</span>) i wyjaśnia zaledwie 2,8% wariancji. Czynnik oparty na jednej zmiennej nie jest czynnikiem wspólnym, więc to objaw nadmiarowej liczby czynników. Nie powstaje też oczekiwany czynnik rozumowania: testy Deduction, ProblemReasoning i SeriesCompletion nadal ładują czynnik przestrzenny.</li>
+<li>
+<strong>Model 3-czynnikowy</strong> ma wyraźnie gorsze dopasowanie (RMSEA <span class="math inline">\(0{,}054\)</span>, TLI <span class="math inline">\(0{,}905\)</span> wobec <span class="math inline">\(0{,}951\)</span>, <span class="math inline">\(\chi^2\)</span> odrzucany z <span class="math inline">\(p &lt; 0{,}001\)</span>). Przede wszystkim znika w nim czynnik rozpoznawania: testy WordRecognition i NumberRecognition nie mają żadnego ładunku powyżej <span class="math inline">\(0{,}3\)</span>, a FigureRecognition i ObjectNumber zostają rozproszone po czynnikach przestrzennym i numerycznym. Struktura traci więc wymiar, który w modelu 4-czynnikowym jest wyraźnie widoczny.</li>
+<li>
+<strong>Model 4-czynnikowy</strong> ma dopasowanie dobre (RMSEA <span class="math inline">\(0{,}038\)</span>, TLI <span class="math inline">\(0{,}951\)</span>), a każdy z czterech czynników ma co najmniej cztery wyraźne ładunki i jasną interpretację merytoryczną.</li>
+</ul>
+<p><strong>Decyzja:</strong> przyjmujemy model z 4 czynnikami. Wskazują go dwa najbardziej wiarygodne kryteria (analiza równoległa i MAP). Jest to najmniejsza liczba czynników, przy której RMSEA i TLI osiągają dobre wartości. Daje też interpretowalną strukturę, której nie poprawia ani dodanie piątego czynnika (czynnik jednej zmiennej), ani usunięcie jednego (pogorszenie dopasowania). Odrzucenie modelu przez test <span class="math inline">\(\chi^2\)</span> odnotowujemy, ale przy 186 stopniach swobody i braku możliwości sprawdzenia normalności (dysponujemy jedynie macierzą korelacji) traktujemy je jako mniej istotne niż zgodny obraz pozostałych miar.</p>
+<div class="cell">
+<details open="" class="code-fold"><summary>Kod</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># Analiza czynnikowa</span></span>
+<span><span class="va">fa_model</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/psych/man/fa.html">fa</a></span><span class="op">(</span><span class="va">Harman74.cor</span><span class="op">$</span><span class="va">cov</span>, nfactors <span class="op">=</span> <span class="fl">4</span>, n.obs <span class="op">=</span> <span class="fl">145</span>, </span>
+<span>               fm <span class="op">=</span> <span class="st">"ml"</span>, rotate <span class="op">=</span> <span class="st">"varimax"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">fa_model</span></span></code></pre></div><button title="Kopiuj do schowka" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output cell-output-stdout">
+<pre><code>Factor Analysis using method =  ml
+Call: fa(r = Harman74.cor$cov, nfactors = 4, n.obs = 145, rotate = "varimax", 
+    fm = "ml")
+Standardized loadings (pattern matrix) based upon correlation matrix
+                        ML1   ML3   ML2  ML4   h2   u2 com
+VisualPerception       0.16  0.69  0.19 0.16 0.56 0.44 1.4
+Cubes                  0.12  0.44  0.08 0.10 0.22 0.78 1.3
+PaperFormBoard         0.14  0.57 -0.02 0.11 0.36 0.64 1.2
+Flags                  0.23  0.53  0.10 0.08 0.35 0.65 1.5
+GeneralInformation     0.74  0.19  0.21 0.15 0.65 0.35 1.4
+PargraphComprehension  0.77  0.20  0.07 0.23 0.69 0.31 1.4
+SentenceCompletion     0.81  0.20  0.15 0.07 0.72 0.28 1.2
+WordClassification     0.57  0.34  0.24 0.13 0.51 0.49 2.2
+WordMeaning            0.81  0.20  0.04 0.23 0.74 0.26 1.3
+Addition               0.17 -0.12  0.83 0.17 0.76 0.24 1.2
+Code                   0.18  0.12  0.51 0.37 0.45 0.55 2.2
+CountingDots           0.02  0.21  0.72 0.09 0.56 0.44 1.2
+StraightCurvedCapitals 0.19  0.44  0.53 0.08 0.51 0.49 2.3
+WordRecognition        0.20  0.05  0.08 0.55 0.35 0.65 1.3
+NumberRecognition      0.12  0.12  0.07 0.52 0.30 0.70 1.3
+FigureRecognition      0.07  0.41  0.06 0.53 0.45 0.55 2.0
+ObjectNumber           0.14  0.06  0.22 0.57 0.40 0.60 1.4
+NumberFigure           0.03  0.29  0.34 0.46 0.41 0.59 2.6
+FigureWord             0.15  0.24  0.16 0.37 0.24 0.76 2.6
+Deduction              0.38  0.40  0.12 0.30 0.41 0.59 3.0
+NumericalPuzzles       0.17  0.38  0.44 0.22 0.42 0.58 2.8
+ProblemReasoning       0.37  0.40  0.12 0.30 0.40 0.60 3.1
+SeriesCompletion       0.37  0.50  0.24 0.24 0.50 0.50 2.9
+ArithmeticProblems     0.37  0.16  0.50 0.30 0.50 0.50 2.8
+
+                       ML1  ML3  ML2  ML4
+SS loadings           3.65 2.87 2.66 2.29
+Proportion Var        0.15 0.12 0.11 0.10
+Cumulative Var        0.15 0.27 0.38 0.48
+Proportion Explained  0.32 0.25 0.23 0.20
+Cumulative Proportion 0.32 0.57 0.80 1.00
+
+Mean item complexity =  1.9
+Test of the hypothesis that 4 factors are sufficient.
+
+df null model =  276  with the objective function =  11.44 with Chi Square =  1545.86
+df of  the model are 186  and the objective function was  1.71 
+
+The root mean square of the residuals (RMSR) is  0.03 
+The df corrected root mean square of the residuals is  0.04 
+
+The harmonic n.obs is  145 with the empirical chi square  67.87  with prob &lt;  1 
+The total n.obs was  145  with Likelihood Chi Square =  226.68  with prob &lt;  0.022 
+
+Tucker Lewis Index of factoring reliability =  0.951
+RMSEA index =  0.038  and the 90 % confidence intervals are  0.016 0.056
+BIC =  -698.99
+Fit based upon off diagonal values = 0.99
+Measures of factor score adequacy             
+                                                   ML1  ML3  ML2  ML4
+Correlation of (regression) scores with factors   0.93 0.87 0.91 0.82
+Multiple R square of scores with factors          0.87 0.76 0.83 0.68
+Minimum correlation of possible factor scores     0.73 0.52 0.66 0.36</code></pre>
+</div>
+</div>
+<p>Model czteroczynnikowy oszacowany metodą największej wiarygodności na macierzy korelacji <code>Harman74.cor$cov</code> dobrze odwzorowuje strukturę danych i dostarcza interpretowalnych wyników.</p>
+<p>Pierwszy czynnik (<code>ML1</code>) skupia się na kompetencjach werbalnych i wiedzy ogólnej. Najwyższe ładunki uzyskano dla zmiennych takich jak <code>WordMeaning</code> (0.81), <code>SentenceCompletion</code> (0.81), <code>ParagraphComprehension</code> (0.77) czy <code>GeneralInformation</code> (0.74). Wskazuje to, że ML1 reprezentuje wymiar wiedzy językowej i rozumienia tekstu. Zasoby zmienności wspólej dla tych zmiennych są wysokie (powyżej 0.65), co oznacza, że znaczna część ich wariancji została uchwycona przez model.</p>
+<p>Drugi czynnik (<code>ML2</code>) odzwierciedla zdolności arytmetyczne i numeryczne. Najsilniejsze ładunki dotyczą zmiennych <code>Addition</code> (0.83), <code>CountingDots</code> (0.72) i <code>ArithmeticProblems</code> (0.50). Oznacza to, że <code>ML2</code> reprezentuje wymiar obliczeniowy, obejmujący zarówno proste działania matematyczne, jak i bardziej złożone zadania wymagające operowania na liczbach. Wysokie wartości <span class="math inline">\(h_j^2\)</span> (np. 0.76 dla <code>Addition</code>) sugerują dobrą reprezentację tych zmiennych.</p>
+<p>Trzeci czynnik (<code>ML3</code>) można interpretować jako zdolności wzrokowo-przestrzenne i percepcyjne. Najsilniejsze ładunki wystąpiły dla <code>VisualPerception</code> (0.69), <code>PaperFormBoard</code> (0.57), <code>Flags</code> (0.53) oraz <code>SeriesCompletion</code> (0.50). Grupa ta obejmuje zadania związane z manipulacją figurami, rozpoznawaniem wzorów i orientacją przestrzenną.</p>
+<p>Czwarty czynnik (<code>ML4</code>) wydaje się związany z rozpoznawaniem wzrokowym i pamięcią wzrokową. Największe ładunki dotyczą zmiennych takich jak <code>WordRecognition</code> (0.55), <code>NumberRecognition</code> (0.52), <code>FigureRecognition</code> (0.53) czy <code>ObjectNumber</code> (0.57). Sugeruje to wymiar rozpoznawania i szybkiego identyfikowania bodźców wzrokowych.</p>
+<p>Łącznie cztery czynniki wyjaśniają 48% wariancji całkowitej, czyli nieco poniżej często przyjmowanego progu 50%, co przy 24 heterogenicznych testach zdolności można uznać za wartość akceptowalną. Dopasowanie globalne modelu również jest dobre: RMSEA = 0.038 (z przedziałem ufności 0.016–0.056) wskazuje na bardzo dobre dopasowanie, a Tucker-Lewis Index wynosi 0.951, co również świadczy o wysokiej jakości modelu. Niskie wartości RMSR (0.04) oraz wysoka zgodność dopasowania poza przekątną (0.98) potwierdzają, że model trafnie odwzorowuje strukturę korelacji między zmiennymi.</p>
+<p>Ostatecznie wyniki wskazują, że struktura czteroczynnikowa jest dobrze uzasadniona empirycznie i teoretycznie. Każdy czynnik odpowiada odmiennym zdolnościom poznawczym – werbalnym, numerycznym, przestrzennym i percepcyjno-pamięciowym – a ich interpretacje są zgodne z psychologicznymi ujęciami inteligencji wielowymiarowej.</p>
+<p>Poniżej została przedstawiona macierz wartości bezwzględnych reszt. Jak widać warunek <span class="math inline">\(|R-\hat{R}|&lt;0{,}1\)</span> jest spełniony dla prawie wszystkich reszt.</p>
+<div class="cell">
+<details open="" class="code-fold"><summary>Kod</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># macierz reszt (R - R_hat)</span></span>
+<span><span class="va">res_mat</span> <span class="op">&lt;-</span> <span class="va">fa_model</span><span class="op">$</span><span class="va">residual</span></span>
+<span></span>
+<span><span class="co"># interesuje nas |R - R_hat|</span></span>
+<span><span class="va">res_abs</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">abs</a></span><span class="op">(</span><span class="va">res_mat</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># diagonalna nie jest informacyjna</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/diag.html">diag</a></span><span class="op">(</span><span class="va">res_abs</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="cn">NA</span></span>
+<span></span>
+<span><span class="co"># ramka danych w formacie długim</span></span>
+<span><span class="va">res_df</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/as.data.frame.html">as.data.frame</a></span><span class="op">(</span><span class="va">res_abs</span><span class="op">)</span></span>
+<span><span class="va">res_df</span><span class="op">$</span><span class="va">var1</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/colnames.html">rownames</a></span><span class="op">(</span><span class="va">res_df</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">res_long</span> <span class="op">&lt;-</span> <span class="va">res_df</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://tidyr.tidyverse.org/reference/pivot_longer.html">pivot_longer</a></span><span class="op">(</span></span>
+<span>    cols      <span class="op">=</span> <span class="op">-</span><span class="va">var1</span>,</span>
+<span>    names_to  <span class="op">=</span> <span class="st">"var2"</span>,</span>
+<span>    values_to <span class="op">=</span> <span class="st">"resid"</span></span>
+<span>  <span class="op">)</span></span>
+<span></span>
+<span><span class="co"># heatmap</span></span>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html">ggplot</a></span><span class="op">(</span><span class="va">res_long</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">var1</span>, y <span class="op">=</span> <span class="va">var2</span>, fill <span class="op">=</span> <span class="va">resid</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_tile.html">geom_tile</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_text.html">geom_text</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html">aes</a></span><span class="op">(</span>label <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html">ifelse</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html">is.na</a></span><span class="op">(</span><span class="va">resid</span><span class="op">)</span>, <span class="st">""</span>, <span class="fu"><a href="https://rdrr.io/r/base/Round.html">round</a></span><span class="op">(</span><span class="va">resid</span>, <span class="fl">2</span><span class="op">)</span><span class="op">)</span><span class="op">)</span>, size <span class="op">=</span> <span class="fl">3</span><span class="op">)</span><span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_gradient.html">scale_fill_gradient</a></span><span class="op">(</span>low <span class="op">=</span> <span class="st">"white"</span>, high <span class="op">=</span> <span class="st">"red"</span>, na.value <span class="op">=</span> <span class="st">"grey90"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/coord_fixed.html">coord_equal</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/scale_discrete.html">scale_x_discrete</a></span><span class="op">(</span>position <span class="op">=</span> <span class="st">"bottom"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html">theme_minimal</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html">theme</a></span><span class="op">(</span></span>
+<span>    axis.text.x <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html">element_text</a></span><span class="op">(</span>angle <span class="op">=</span> <span class="fl">45</span>, hjust <span class="op">=</span> <span class="fl">0</span>, vjust <span class="op">=</span> <span class="op">-</span><span class="fl">0.1</span><span class="op">)</span>,</span>
+<span>    axis.title  <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html">element_blank</a></span><span class="op">(</span><span class="op">)</span></span>
+<span>  <span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html">labs</a></span><span class="op">(</span>fill <span class="op">=</span> <span class="fu">latex2exp</span><span class="fu">::</span><span class="fu"><a href="https://www.stefanom.io/latex2exp/reference/TeX.html">TeX</a></span><span class="op">(</span><span class="st">"$|R - \\hat{R}|$"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Kopiuj do schowka" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div>
+<figure class="figure"><p><a href="fa_files/figure-html/unnamed-chunk-9-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img src="fa_files/figure-html/unnamed-chunk-9-1.png" class="img-fluid figure-img" width="1152"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Dla większej czytelności przedstawiamy ładunki czynnikowe po rotacji varimax w formie tabelarycznej, z wyciętymi ładunkami o niskich wartościach.</p>
+<div class="cell">
+<details open="" class="code-fold"><summary>Kod</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">model_parameters</span><span class="op">(</span><span class="va">fa_model</span>, sort <span class="op">=</span> <span class="cn">TRUE</span>, threshold <span class="op">=</span> <span class="st">"max"</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html">%&gt;%</a></span> </span>
+<span>  <span class="fu"><a href="https://easystats.github.io/insight/reference/display.html">print_html</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Kopiuj do schowka" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div id="tabejehwjt" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#tabejehwjt table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#tabejehwjt thead, #tabejehwjt tbody, #tabejehwjt tfoot, #tabejehwjt tr, #tabejehwjt td, #tabejehwjt th {
+  border-style: none;
+}
+
+#tabejehwjt p {
+  margin: 0;
+  padding: 0;
+}
+
+#tabejehwjt .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#tabejehwjt .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#tabejehwjt .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#tabejehwjt .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#tabejehwjt .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#tabejehwjt .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#tabejehwjt .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#tabejehwjt .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#tabejehwjt .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#tabejehwjt .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#tabejehwjt .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#tabejehwjt .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#tabejehwjt .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#tabejehwjt .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#tabejehwjt .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#tabejehwjt .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#tabejehwjt .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#tabejehwjt .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#tabejehwjt .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#tabejehwjt .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#tabejehwjt .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#tabejehwjt .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#tabejehwjt .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#tabejehwjt .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#tabejehwjt .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#tabejehwjt .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#tabejehwjt .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#tabejehwjt .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#tabejehwjt .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#tabejehwjt .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#tabejehwjt .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#tabejehwjt .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#tabejehwjt .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#tabejehwjt .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#tabejehwjt .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#tabejehwjt .gt_left {
+  text-align: left;
+}
+
+#tabejehwjt .gt_center {
+  text-align: center;
+}
+
+#tabejehwjt .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#tabejehwjt .gt_font_normal {
+  font-weight: normal;
+}
+
+#tabejehwjt .gt_font_bold {
+  font-weight: bold;
+}
+
+#tabejehwjt .gt_font_italic {
+  font-style: italic;
+}
+
+#tabejehwjt .gt_super {
+  font-size: 65%;
+}
+
+#tabejehwjt .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#tabejehwjt .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#tabejehwjt .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#tabejehwjt .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#tabejehwjt .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#tabejehwjt .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#tabejehwjt .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#tabejehwjt .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#tabejehwjt div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+<table class="gt_table caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
+<thead>
+<tr class="gt_heading header">
+<td colspan="7" class="gt_heading gt_title gt_font_normal gt_bottom_border">Rotated loadings from Factor Analysis (varimax-rotation)</td>
+</tr>
+<tr class="gt_col_headings even">
+<th id="Variable" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col">Variable</th>
+<th id="ML1" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col">ML1</th>
+<th id="ML3" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col">ML3</th>
+<th id="ML2" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col">ML2</th>
+<th id="ML4" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col">ML4</th>
+<th id="Complexity" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col">Complexity</th>
+<th id="Uniqueness" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col">Uniqueness</th>
+</tr>
+</thead>
+<tbody class="gt_table_body">
+<tr class="odd">
+<td class="gt_row gt_left" headers="Variable">WordMeaning</td>
+<td class="gt_row gt_center" headers="ML1">0.81</td>
+<td class="gt_row gt_center" headers="ML3"></td>
+<td class="gt_row gt_center" headers="ML2"></td>
+<td class="gt_row gt_center" headers="ML4"></td>
+<td class="gt_row gt_center" headers="Complexity">1.30</td>
+<td class="gt_row gt_center" headers="Uniqueness">0.26</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Variable">SentenceCompletion</td>
+<td class="gt_row gt_center" headers="ML1">0.81</td>
+<td class="gt_row gt_center" headers="ML3"></td>
+<td class="gt_row gt_center" headers="ML2"></td>
+<td class="gt_row gt_center" headers="ML4"></td>
+<td class="gt_row gt_center" headers="Complexity">1.21</td>
+<td class="gt_row gt_center" headers="Uniqueness">0.28</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Variable">PargraphComprehension</td>
+<td class="gt_row gt_center" headers="ML1">0.77</td>
+<td class="gt_row gt_center" headers="ML3"></td>
+<td class="gt_row gt_center" headers="ML2"></td>
+<td class="gt_row gt_center" headers="ML4"></td>
+<td class="gt_row gt_center" headers="Complexity">1.35</td>
+<td class="gt_row gt_center" headers="Uniqueness">0.31</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Variable">GeneralInformation</td>
+<td class="gt_row gt_center" headers="ML1">0.74</td>
+<td class="gt_row gt_center" headers="ML3"></td>
+<td class="gt_row gt_center" headers="ML2"></td>
+<td class="gt_row gt_center" headers="ML4"></td>
+<td class="gt_row gt_center" headers="Complexity">1.39</td>
+<td class="gt_row gt_center" headers="Uniqueness">0.35</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Variable">WordClassification</td>
+<td class="gt_row gt_center" headers="ML1">0.57</td>
+<td class="gt_row gt_center" headers="ML3"></td>
+<td class="gt_row gt_center" headers="ML2"></td>
+<td class="gt_row gt_center" headers="ML4"></td>
+<td class="gt_row gt_center" headers="Complexity">2.17</td>
+<td class="gt_row gt_center" headers="Uniqueness">0.49</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Variable">VisualPerception</td>
+<td class="gt_row gt_center" headers="ML1"></td>
+<td class="gt_row gt_center" headers="ML3">0.69</td>
+<td class="gt_row gt_center" headers="ML2"></td>
+<td class="gt_row gt_center" headers="ML4"></td>
+<td class="gt_row gt_center" headers="Complexity">1.38</td>
+<td class="gt_row gt_center" headers="Uniqueness">0.44</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Variable">PaperFormBoard</td>
+<td class="gt_row gt_center" headers="ML1"></td>
+<td class="gt_row gt_center" headers="ML3">0.57</td>
+<td class="gt_row gt_center" headers="ML2"></td>
+<td class="gt_row gt_center" headers="ML4"></td>
+<td class="gt_row gt_center" headers="Complexity">1.20</td>
+<td class="gt_row gt_center" headers="Uniqueness">0.64</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Variable">Flags</td>
+<td class="gt_row gt_center" headers="ML1"></td>
+<td class="gt_row gt_center" headers="ML3">0.53</td>
+<td class="gt_row gt_center" headers="ML2"></td>
+<td class="gt_row gt_center" headers="ML4"></td>
+<td class="gt_row gt_center" headers="Complexity">1.51</td>
+<td class="gt_row gt_center" headers="Uniqueness">0.65</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Variable">SeriesCompletion</td>
+<td class="gt_row gt_center" headers="ML1"></td>
+<td class="gt_row gt_center" headers="ML3">0.50</td>
+<td class="gt_row gt_center" headers="ML2"></td>
+<td class="gt_row gt_center" headers="ML4"></td>
+<td class="gt_row gt_center" headers="Complexity">2.87</td>
+<td class="gt_row gt_center" headers="Uniqueness">0.50</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Variable">Cubes</td>
+<td class="gt_row gt_center" headers="ML1"></td>
+<td class="gt_row gt_center" headers="ML3">0.44</td>
+<td class="gt_row gt_center" headers="ML2"></td>
+<td class="gt_row gt_center" headers="ML4"></td>
+<td class="gt_row gt_center" headers="Complexity">1.33</td>
+<td class="gt_row gt_center" headers="Uniqueness">0.78</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Variable">Deduction</td>
+<td class="gt_row gt_center" headers="ML1"></td>
+<td class="gt_row gt_center" headers="ML3">0.40</td>
+<td class="gt_row gt_center" headers="ML2"></td>
+<td class="gt_row gt_center" headers="ML4"></td>
+<td class="gt_row gt_center" headers="Complexity">3.05</td>
+<td class="gt_row gt_center" headers="Uniqueness">0.59</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Variable">ProblemReasoning</td>
+<td class="gt_row gt_center" headers="ML1"></td>
+<td class="gt_row gt_center" headers="ML3">0.40</td>
+<td class="gt_row gt_center" headers="ML2"></td>
+<td class="gt_row gt_center" headers="ML4"></td>
+<td class="gt_row gt_center" headers="Complexity">3.08</td>
+<td class="gt_row gt_center" headers="Uniqueness">0.60</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Variable">Addition</td>
+<td class="gt_row gt_center" headers="ML1"></td>
+<td class="gt_row gt_center" headers="ML3"></td>
+<td class="gt_row gt_center" headers="ML2">0.83</td>
+<td class="gt_row gt_center" headers="ML4"></td>
+<td class="gt_row gt_center" headers="Complexity">1.21</td>
+<td class="gt_row gt_center" headers="Uniqueness">0.24</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Variable">CountingDots</td>
+<td class="gt_row gt_center" headers="ML1"></td>
+<td class="gt_row gt_center" headers="ML3"></td>
+<td class="gt_row gt_center" headers="ML2">0.72</td>
+<td class="gt_row gt_center" headers="ML4"></td>
+<td class="gt_row gt_center" headers="Complexity">1.21</td>
+<td class="gt_row gt_center" headers="Uniqueness">0.44</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Variable">StraightCurvedCapitals</td>
+<td class="gt_row gt_center" headers="ML1"></td>
+<td class="gt_row gt_center" headers="ML3"></td>
+<td class="gt_row gt_center" headers="ML2">0.53</td>
+<td class="gt_row gt_center" headers="ML4"></td>
+<td class="gt_row gt_center" headers="Complexity">2.27</td>
+<td class="gt_row gt_center" headers="Uniqueness">0.49</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Variable">Code</td>
+<td class="gt_row gt_center" headers="ML1"></td>
+<td class="gt_row gt_center" headers="ML3"></td>
+<td class="gt_row gt_center" headers="ML2">0.51</td>
+<td class="gt_row gt_center" headers="ML4"></td>
+<td class="gt_row gt_center" headers="Complexity">2.25</td>
+<td class="gt_row gt_center" headers="Uniqueness">0.55</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Variable">ArithmeticProblems</td>
+<td class="gt_row gt_center" headers="ML1"></td>
+<td class="gt_row gt_center" headers="ML3"></td>
+<td class="gt_row gt_center" headers="ML2">0.50</td>
+<td class="gt_row gt_center" headers="ML4"></td>
+<td class="gt_row gt_center" headers="Complexity">2.83</td>
+<td class="gt_row gt_center" headers="Uniqueness">0.50</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Variable">NumericalPuzzles</td>
+<td class="gt_row gt_center" headers="ML1"></td>
+<td class="gt_row gt_center" headers="ML3"></td>
+<td class="gt_row gt_center" headers="ML2">0.44</td>
+<td class="gt_row gt_center" headers="ML4"></td>
+<td class="gt_row gt_center" headers="Complexity">2.84</td>
+<td class="gt_row gt_center" headers="Uniqueness">0.58</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Variable">ObjectNumber</td>
+<td class="gt_row gt_center" headers="ML1"></td>
+<td class="gt_row gt_center" headers="ML3"></td>
+<td class="gt_row gt_center" headers="ML2"></td>
+<td class="gt_row gt_center" headers="ML4">0.57</td>
+<td class="gt_row gt_center" headers="Complexity">1.45</td>
+<td class="gt_row gt_center" headers="Uniqueness">0.60</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Variable">WordRecognition</td>
+<td class="gt_row gt_center" headers="ML1"></td>
+<td class="gt_row gt_center" headers="ML3"></td>
+<td class="gt_row gt_center" headers="ML2"></td>
+<td class="gt_row gt_center" headers="ML4">0.55</td>
+<td class="gt_row gt_center" headers="Complexity">1.32</td>
+<td class="gt_row gt_center" headers="Uniqueness">0.65</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Variable">FigureRecognition</td>
+<td class="gt_row gt_center" headers="ML1"></td>
+<td class="gt_row gt_center" headers="ML3"></td>
+<td class="gt_row gt_center" headers="ML2"></td>
+<td class="gt_row gt_center" headers="ML4">0.53</td>
+<td class="gt_row gt_center" headers="Complexity">1.96</td>
+<td class="gt_row gt_center" headers="Uniqueness">0.55</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Variable">NumberRecognition</td>
+<td class="gt_row gt_center" headers="ML1"></td>
+<td class="gt_row gt_center" headers="ML3"></td>
+<td class="gt_row gt_center" headers="ML2"></td>
+<td class="gt_row gt_center" headers="ML4">0.52</td>
+<td class="gt_row gt_center" headers="Complexity">1.26</td>
+<td class="gt_row gt_center" headers="Uniqueness">0.70</td>
+</tr>
+<tr class="odd">
+<td class="gt_row gt_left" headers="Variable">NumberFigure</td>
+<td class="gt_row gt_center" headers="ML1"></td>
+<td class="gt_row gt_center" headers="ML3"></td>
+<td class="gt_row gt_center" headers="ML2"></td>
+<td class="gt_row gt_center" headers="ML4">0.46</td>
+<td class="gt_row gt_center" headers="Complexity">2.62</td>
+<td class="gt_row gt_center" headers="Uniqueness">0.59</td>
+</tr>
+<tr class="even">
+<td class="gt_row gt_left" headers="Variable">FigureWord</td>
+<td class="gt_row gt_center" headers="ML1"></td>
+<td class="gt_row gt_center" headers="ML3"></td>
+<td class="gt_row gt_center" headers="ML2"></td>
+<td class="gt_row gt_center" headers="ML4">0.37</td>
+<td class="gt_row gt_center" headers="Complexity">2.56</td>
+<td class="gt_row gt_center" headers="Uniqueness">0.76</td>
+</tr>
+</tbody>
+<tfoot><tr class="gt_sourcenotes odd">
+<td colspan="7" class="gt_sourcenote">The 4 latent factors (varimax rotation) accounted for 47.78% of the total variance of the original data (ML1 = 15.20%, ML3 = 11.97%, ML2 = 11.07%, ML4 = 9.54%).</td>
+</tr></tfoot>
+</table>
+</div>
+</div>
+</div>
+<p>Możemy też przedstawić model graficznie.</p>
+<div class="cell">
+<details open="" class="code-fold"><summary>Kod</summary><div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/pkg/psych/man/fa.diagram.html">fa.diagram</a></span><span class="op">(</span><span class="va">fa_model</span>, marg <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">1</span>,<span class="fl">5</span>,<span class="fl">1</span>,<span class="fl">1</span><span class="op">)</span>, rsize <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></code></pre></div><button title="Kopiuj do schowka" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div>
+<figure class="figure"><p><a href="fa_files/figure-html/unnamed-chunk-11-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3"><img src="fa_files/figure-html/unnamed-chunk-11-1.png" class="img-fluid figure-img" width="1152"></a></p>
+</figure>
+</div>
+</div>
+</div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -2836,6 +3699,9 @@ Horn, John L. 1965. <span>„A Rationale and Test for the Number of Factors in F
 <div id="ref-horn1969" class="csl-entry" role="listitem">
 Horn, John L. 1969. <span>„Harry H. Harman Modern Factor Analysis (Second Edition, Revised). Chicago and London: University of Chicago Press, 1967. Pp. Xx + 474. <span>$</span>12.50”</span>. <em>Psychometrika</em> 34 (1): 134–38. <a href="https://doi.org/10.1017/s0033312300004580">https://doi.org/10.1017/s0033312300004580</a>.
 </div>
+<div id="ref-hu1999" class="csl-entry" role="listitem">
+Hu, Li-tze, i Peter M. Bentler. 1999. <span>„Cutoff Criteria for Fit Indexes in Covariance Structure Analysis: Conventional Criteria Versus New Alternatives”</span>. <em>Structural Equation Modeling</em> 6 (1): 1–55. <a href="https://doi.org/10.1080/10705519909540118">https://doi.org/10.1080/10705519909540118</a>.
+</div>
 <div id="ref-introduc2020" class="csl-entry" role="listitem">
 <em>Introduction to Factor Analysis</em>. 2020. SAGE Publications, Inc. <a href="https://doi.org/10.4135/9781544339900.n4">https://doi.org/10.4135/9781544339900.n4</a>.
 </div>
@@ -2851,6 +3717,9 @@ Jöreskog, Karl G., i Arthur S. Goldberger. 1972. <span>„Factor Analysis by Ge
 <div id="ref-kaiser1958" class="csl-entry" role="listitem">
 Kaiser, Henry F. 1958. <span>„The Varimax Criterion for Analytic Rotation in Factor Analysis”</span>. <em>Psychometrika</em> 23 (3): 187–200. <a href="https://doi.org/10.1007/bf02289233">https://doi.org/10.1007/bf02289233</a>.
 </div>
+<div id="ref-kaiser1960" class="csl-entry" role="listitem">
+Kaiser, Henry F. 1960. <span>„The Application of Electronic Computers to Factor Analysis”</span>. <em>Educational and Psychological Measurement</em> 20 (1): 141–51. <a href="https://doi.org/10.1177/001316446002000116">https://doi.org/10.1177/001316446002000116</a>.
+</div>
 <div id="ref-kaiser1970" class="csl-entry" role="listitem">
 Kaiser, Henry F. 1970. <span>„A Second Generation Little Jiffy”</span>. <em>Psychometrika</em> 35 (4): 401–15. <a href="https://doi.org/10.1007/bf02291817">https://doi.org/10.1007/bf02291817</a>.
 </div>
@@ -2862,6 +3731,12 @@ Lawley, D. N. 1940. <span>„VI.<span></span>The Estimation of Factor Loadings b
 </div>
 <div id="ref-lu2016" class="csl-entry" role="listitem">
 Lu, Zhao-Hua, Sy-Miin Chow, i Eric Loken. 2016. <span>„Bayesian Factor Analysis as a Variable-Selection Problem: Alternative Priors and Consequences”</span>. <em>Multivariate Behavioral Research</em> 51 (4): 519–39. <a href="https://doi.org/10.1080/00273171.2016.1168279">https://doi.org/10.1080/00273171.2016.1168279</a>.
+</div>
+<div id="ref-steiger1980" class="csl-entry" role="listitem">
+Steiger, James H., i John C. Lind. 1980. <span>„Statistically Based Tests for the Number of Common Factors”</span>. <em>Annual Meeting of the Psychometric Society</em> (Iowa City, IA).
+</div>
+<div id="ref-tucker1973" class="csl-entry" role="listitem">
+Tucker, Ledyard R., i Charles Lewis. 1973. <span>„A Reliability Coefficient for Maximum Likelihood Factor Analysis”</span>. <em>Psychometrika</em> 38 (1): 1–10. <a href="https://doi.org/10.1007/BF02291170">https://doi.org/10.1007/BF02291170</a>.
 </div>
 <div id="ref-velicer1976" class="csl-entry" role="listitem">
 Velicer, Wayne F. 1976. <span>„Determining the Number of Components from the Matrix of Partial Correlations”</span>. <em>Psychometrika</em> 41 (3): 321–27. <a href="https://doi.org/10.1007/bf02293557">https://doi.org/10.1007/bf02293557</a>.
